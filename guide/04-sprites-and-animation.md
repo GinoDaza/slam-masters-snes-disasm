@@ -90,7 +90,7 @@ Rules checked on the original code (all script entries of all characters were ru
 - durations `78`-`FE` are long waits that other code cuts short. Throw scripts use them, and
   the throw code writes `+27` to move on;
 - `FF` is not special to the interpreter: it waits 255 frames unless something else writes
-  `+27`. In practice it marks the held last pose of a move.
+  `+27`. In move scripts it marks the end: the move's state ends one frame after it loads.
 
 Script tables are word pointers in bank `C4`. A character has 237-255 entries, the referee 53.
 The first ~65 entries are the same action for every wrestler (stand, walk, jump, punch ...).
@@ -112,13 +112,8 @@ step, `C200EB` tick) with 2-byte steps:
 
 It serves the title screen, menus and VS screens as well as in-match effects.
 
-## Drawing
-
-`C1F780` draws almost every wrestler piece. The OBJ pass `C1F5A2` sorts the objects by depth
-and calls the metasprite drawers (see [Engine](02-engine.md)).
-
 ## Palettes
 
 Character colours are at `CBEA20 + 0x180 * c` (c = 0-10): rows of 16 BGR555 colours, colour 0
-transparent. `C18B7D` copies the wrestler's row to OBJ palette 4 + slot. In team play the
-second member of a team takes another row (the alternate colours).
+transparent. `C18B7D` copies the wrestler's row to OBJ palette 4 + slot. In team play each slot
+takes a different row (alternate colours).

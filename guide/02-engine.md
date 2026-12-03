@@ -89,18 +89,5 @@ Two jobs prepare the OBJ layer for the next frame:
 
 ## Random numbers
 
-`C007EB` is the random-number routine. Its state is at `$03C3`.
-
-## Main routines
-
-| routine | job |
-|---|---|
-| `C00000` | reset |
-| `C000F8` | scheduler frame head |
-| `C001B5` / `C001CA` | task wait (A frames) / yield (one frame) |
-| `C0023A` | video IRQ |
-| `C00971` | OBJ tile DMA list builder |
-| `C01038` | pad reading |
-| `C0120B` | boot task |
-| `C01D19` | main task, game state dispatch |
-| `C1F5A2` | OBJ pass (sort and draw) |
+`C007EB` returns a random byte. With s = the word at `$03C3`: `$03C4` = high byte of 3s, then
+`$03C3` = that + the low byte of s.

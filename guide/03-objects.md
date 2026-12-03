@@ -96,8 +96,8 @@ Items are the throwable ringside objects. `C2032D` runs the four slots at `$1000
 their body:
 
 - they fall and bounce with their own physics (`C205EB`, landing height `0x38`),
-- they can be held (they then follow the holder's hands through offset tables in bank `C3`, and
-  export an attack box to the holder),
+- they can be held: they then follow the holder through offset tables in bank `C3`, and give
+  the holder an attack box,
 - they wear out: `C20847` lowers the durability `+79`. At 0 the item breaks into debris
   (`C20877`: up to five types, records at `C0:C8C1` / `C0:C8D5`).
 

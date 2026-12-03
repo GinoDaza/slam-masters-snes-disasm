@@ -1,8 +1,8 @@
 # Saturday Night Slam Masters (SNES): how it works
 
-Documentation of the inside of **Saturday Night Slam Masters** (Capcom, 1994, SNES, USA
-version). It covers a map of the whole ROM, the formats of its data, the job of its routines
-and of its RAM, and the rules of the game as the code implements them.
+How **Saturday Night Slam Masters** (Capcom, 1994, SNES, USA version) works inside: a map of
+the whole ROM, the formats of its data, what its routines and RAM variables do, and the rules
+of the game as the code implements them.
 
 This repository holds **documentation only**: no ROM, no code or graphics from the game, no
 disassembly listing. To use it you need your own copy of the ROM:
@@ -22,7 +22,10 @@ disassembly listing. To use it you need your own copy of the ROM:
 How the findings were checked: [VERIFICATION.md](VERIFICATION.md). What is still unknown:
 [OPEN.md](OPEN.md).
 
-![ROM map: one row per bank, one cell per KB](images/rom-map.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/rom-map-dark.svg">
+  <img alt="ROM map: one row per bank, one cell per KB" src="images/rom-map-light.svg">
+</picture>
 
 ## Contents
 
@@ -45,8 +48,8 @@ How the findings were checked: [VERIFICATION.md](VERIFICATION.md). What is still
 grapple commands, screens and per-character frame data. Columns are described in
 [tables/README.md](tables/README.md).
 
-**[symbols/](symbols/)**: labels for emulator debuggers: Mesen 2 (`.mlb`, with a comment on each
-routine), bsnes / WLA-DX (`.sym`) and a BizHawk RAM watch list (`.wch`).
+**[symbols/](symbols/)**: labels for emulator debuggers: Mesen 2 (`.mlb`, with the routines' jobs as
+comments), bsnes / WLA-DX (`.sym`) and a BizHawk RAM watch list (`.wch`).
 
 ## Using it with a debugger
 

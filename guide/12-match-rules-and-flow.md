@@ -18,7 +18,7 @@ In the code, a set of global flags records how the round ended. The round-end me
 | `$1ACC` | tie break pending | 4 |
 | otherwise | normal finish (pin, time) | 5 |
 
-`$1A61` marks a fall (a pin counted to three). When the referee's pin count (state `0A`) sees it,
+`$1A61` marks a fall (pin). When the referee's pin count (state `0A`) sees it,
 the referee names the winner through `C10663`, and the round-end message is skipped.
 
 ### Time over
@@ -84,7 +84,7 @@ rematch, a player who keeps the same wrestler gets level 17 instead of 16 (`C06B
 **Game bug.** `C06BEE` computes the object page of player 2 wrongly. The increase lands on
 `$097A` (inside player 1's object) instead of `$0A7A`, so player 2 never gets the bonus. And
 since `$1B81` is a single byte, when both players keep their wrestlers only the later one
-counts, so nobody gains.
+(player 2) counts, so nobody gains.
 
 ## Team Battle Royal
 

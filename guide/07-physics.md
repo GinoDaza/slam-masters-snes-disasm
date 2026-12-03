@@ -34,8 +34,8 @@ On the ring (`+71` ≠ 0) the limits come from the character block (`+5D`):
 - x in [`[+02]` + s, `[+00]` − s] with s = (368 − depth) / 2.
 
 With Biff's values (480, 160, 312, 360), x runs 188-452 at the back (depth 312) and 164-476 at the
-front (depth 360). Wider wrestlers have narrower limits (Oni and Scorpion 488 / 152, Tim 486 /
-154, Stingray 492 / 148). The contact flags `+A1` tell which edge was touched (ropes).
+front (depth 360). A few wrestlers get slightly wider limits (Oni and Scorpion 488 / 152,
+Tim 486 / 154, Stingray 492 / 148). The contact flags `+A1` tell which edge was touched (ropes).
 
 Outside the ring the arena walls form a second trapezoid, with s' = (408 − depth) / 2, plus
 the ring post columns.
@@ -74,10 +74,10 @@ position.
 
 | routine | job |
 |---|---|
-| `C1A49D` | aerial motion wrapper; dives from the top rope use a clamp through the ring geometry |
+| `C1A49D` | aerial motion wrapper (with a ring clamp for some air states) |
 | `C19FA8` | top-rope dive test (single match only) |
 | `C1A07F` / `C1A0AA` | rope and outside tests |
 | `C14A16` | knock-back of a hit reaction |
-| `C1A161` | per-step displacement from the script (throws) |
+| `C1A161` | per-step displacement from the script |
 | `C1A10C` | 24-step division helper |
 | `C222CA` | projectile physics |

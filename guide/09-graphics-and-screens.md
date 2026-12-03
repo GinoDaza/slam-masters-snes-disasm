@@ -5,7 +5,7 @@ the HUD).
 
 ## Load lists
 
-Backgrounds are built from three kinds of lists, all in bank `C0` and read with DB = `80`:
+Backgrounds are built from three kinds of lists (pointer tables in bank `C0`):
 
 | list | pointer table | count | loader | entry |
 |---|---|---:|---|---|
@@ -29,8 +29,7 @@ The data is a sequence of 16-byte blocks. The stream is decoded floor(size / 16)
 - a fill byte F, then a 16-bit mask (first byte first, most significant bit first): a 1 bit takes
   the next literal byte, a 0 bit writes F.
 
-This is a simple scheme for tiles with lots of repeated colour. All packed streams in the ROM
-tables decode with it.
+All packed streams in the ROM tables decode with it.
 
 ## The arenas
 

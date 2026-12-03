@@ -27,11 +27,10 @@ with a name and a level for each range, is [`tables/rom-map.tsv`](../tables/rom-
 | `C4` | wrestler animation scripts (one script table per character) |
 | `C5` | OBJ chunk lists (graphics tables), base damage table, AI policy cells and state tables |
 | `C6`-`CB` | sound: SPC700 driver and upload lists (`C6`), BRR samples (`C6`-`C9`), music and effect banks (`C9`-`CB`); colours (`CB`) |
-| `CC`-`CF` | background graphics (mostly compressed), fonts, portrait tile maps |
+| `CC`-`D0` | background graphics (mostly compressed), fonts, portrait tile maps |
 | `D1`-`D4` | metasprite frame tables of the wrestlers and the referee, auxiliary frames |
 | `D4`-`EE` | uncompressed OBJ tile graphics of the characters, one run of banks each |
 
-About 36 KB are `FF` fill (unused space at the ends of banks).
 
 ## Progress
 
@@ -41,7 +40,6 @@ Every byte of the ROM is in the map (100%). By level:
 |---|---:|---:|
 | verified | 3,098,970 | 98.5% |
 | plausible | 46,758 | 1.5% |
-| open | 0 | 0% |
 
 36,183 of the plausible bytes are `FF` fill, which no code reads; the rest are small pieces of
 data or code no play session or forced run reaches. "Verified" for a data byte means
@@ -63,8 +61,8 @@ touch (31,861 bytes), in 2,204 rows:
 - `stack`: the stack page `$011F`-`$02FF`.
 
 Each row has a width (byte, word, longer). It also has counts of the routines that read and
-write it, and a meaning where one is known (266 rows). The width and access columns are verified against
-a full trace. A meaning carries its own level.
+write it, and a meaning where one is known (266 rows). The ranges and widths are verified
+against a full memory trace; each meaning has its own level.
 
 Main areas:
 
@@ -86,11 +84,5 @@ Main areas:
 
 The fields of the big objects are described in [Objects](03-objects.md).
 
-## Emulator symbol files
-
-[`symbols/`](../symbols/) has the same names in formats emulators read:
-
-- `ssm.mlb`: Mesen 2 labels. 703 ROM labels with a comment (the routine's job and level) and
-  2,167 WRAM labels. Mesen shows the comment next to the routine in its debugger.
-- `ssm.sym`: `BB:AAAA name` (bsnes / WLA-DX style).
-- `ssm.wch`: BizHawk RAM watch list of the 1,639 verified WRAM variables.
+The same names are in the emulator label files of [`symbols/`](../symbols/) (703 ROM labels,
+2,167 WRAM labels).

@@ -12,7 +12,7 @@ every script step the box loader `C201C4` reads byte 3 of the step (`+4D`).
 - Box k = geometry `[dx s16, dz s16, d u8]` + attributes `[w, h, p]` from the attribute table
   (word at `C0:D51C + 2c`) + 3 x id.
 
-So a box is an offset (`dx` forward, `dz` up, `d` into the depth) and a size (`w` wide, `h` high,
+So a box is an offset (`dx` along x, `dz` up, `d` into the depth) and a size (`w` wide, `h` high,
 `p` deep). Slot 0 is the attack box; slots 3, 4 and 5 are the body boxes that can be hit.
 Each wrestler uses 66-108 box sets, 15-32 of them with an attack box. The referee has none.
 
@@ -21,7 +21,7 @@ Each wrestler uses 66-108 box sets, 15-32 of them with an attack box. The refere
 `C1AC2B` tests the attacker's slot 0 against the defender's slots 3, 4 and 5, in that order. The
 first overlap wins.
 
-- Left edge = x + dx when the object faces right (`+0B` = 0), else x − dx − w.
+- Left edge = x + dx when `+0B` is 0, else x − dx − w (mirrored).
 - Bottom = height + dz. Near depth = depth − d.
 - Per axis, with diff = attacker low − defender low: on x, a hit when 0 ≤ diff < defender w,
   or 0 < −diff < attacker w. **Height and depth use the other extents**: 0 ≤ diff < attacker h
@@ -36,8 +36,8 @@ Each frame the contact roots `C1A90C` (singles) or `C1A9C7` (team) choose the or
 pairs. In singles, if exactly one wrestler is attacking, that one is tested first; otherwise
 bit 0 of the frame counter decides. A pending grapple takes priority over strikes.
 
-A second attack box at `+13C` is used by held items and some special attacks. It is tested
-against the same three body boxes.
+A second attack box at `+13C`, set by a held item, is tested against the same three body
+boxes.
 
 ## What a hit does
 
@@ -71,9 +71,9 @@ Then the shared reaction code `C1AFAA`:
 3. Modifiers from `+FA` / `+FB` (tables `C0:C0EB`, `C0:C0F1`), and x 1.5 when `+C4` / `+C5` is set.
 4. Guard: if the defender's guard category `+131` equals the hit's category, a factor from the
    defender's block (no play session reaches this step; it was forced).
-5. **Variance**: add a signed byte from `C0:C107`. The row comes from the attack record's
-   variance byte: the high nibble while the **attacker's** life is ≥ 50, the low nibble below.
-   The column is random (`C007EB & 1F`).
+5. **Variance**: add a signed byte from `C0:C107`. The attack record's variance byte packs two
+   row numbers: one used while the **attacker's** life is ≥ 50, the other below. The column is
+   random (`C007EB & 1F`).
 6. Defence: a cut is computed from `C5:0000 + 32 x defender character + level`, but the result
    is **not stored**. It only matters when the cut is larger than the damage, and the largest
    byte in the shipped table is 18. So defence has no effect in the released game.
@@ -84,10 +84,7 @@ Then the shared reaction code `C1AFAA`:
 
 Throws use `C1B632`, the same routine with three changes: the variance floor is 1, there is no
 defence step, and the damage goes to the defender's **pending damage** `+14F` instead of to its
-life. The throw code applies it later (see [Moves](06-moves-and-states.md#throws)).
-
-The random-number routine `C007EB` (state word at `$03C3`): `$03C4` = high byte of 3s, then
-`$03C3` = that + the low byte of s.
+life. The throw code applies it later (see [Moves](06-moves-and-states.md#grapples-and-throws)).
 
 ## Frame data
 

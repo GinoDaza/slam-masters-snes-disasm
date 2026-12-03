@@ -35,14 +35,14 @@ All 1,468 table cells were run once through the original lookup and reach the ex
 [`tables/state-tables.tsv`](../tables/state-tables.tsv) lists every cell with its entry and
 frame handlers and the scripts it starts.
 
-## Common states and scripts
+## Common scripts
 
 Script entries that mean the same for every wrestler (from play):
 
 | script | action |
 |---|---|
 | 4 / 5 | stand |
-| 13 / 14 / 20 | walk (down / forward / back) |
+| 14 / 20 | walk forward / back |
 | 31 | run |
 | 32-35, 42-44, 37-40 | jump start, airborne, landing |
 | 58 / 59 | grapple tie-up (grabber / grabbed) |
