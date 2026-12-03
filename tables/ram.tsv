@@ -1,0 +1,2205 @@
+start	end	kind	name	width	access_level	readers	writers	labels_inside	meaning	meaning_level
+7E0000	7E0001	var	dp_scratch	2	verified	106	60			
+7E0002	7E0003	var	dp_scratch_2	2	verified	24	17			
+7E0004	7E0005	var	state_continue_ptr	2	verified	75	62		global direct-page word `$0004`: the continuation address a state copies from +AC, then jumps through (`JMP ($0004)` in C12405 at C1431D / C14A2F and in C100C4 at C149D5 / C149FC / C19721); also set by boss bodies (`$0004`, `$0008`); the bank-C0 loaders C00643 / C00C41 / C00E47 use the same word as a data pointer (`LDA [$04],Y`; C00662 stores it to VMADDL)	verified
+7E0006	7E0007	var	dp_scratch_6	2	verified	5	4			
+7E0008	7E0009	var	dp_scratch_8	2	verified	68	35			
+7E000A	7E000B	var	dp_scratch_A	2	verified	12	4			
+7E000C	7E000D	var	dp_scratch_C	2	verified	13	4			
+7E000E	7E000E	var	dp_scratch_E	1	verified	6	2			
+7E000F	7E000F	buf	dp_scratch_F	1	verified	0	1			
+7E0010	7E0011	var	dp_scratch_10	2	verified	6	4			
+7E0012	7E0012	buf	dp_scratch_12	1	verified	0	1			
+7E0013	7E0014	buf	dp_scratch_13	2	verified	1	1			
+7E0015	7E0016	buf	dp_scratch_15	2	verified	0	1			
+7E0017	7E0018	buf	dp_scratch_17	2	verified	0	1			
+7E0019	7E001A	buf	dp_scratch_19	2	verified	0	1			
+7E001B	7E001B	buf	dp_scratch_1B	1	verified	1	1			
+7E001C	7E001D	var	dp_scratch_1C	2	verified	3	2			
+7E001E	7E001E	buf	dp_scratch_1E	1	verified	0	1			
+7E001F	7E001F	buf	dp_scratch_1F	1	verified	0	1			
+7E0020	7E0023	var	scratch_20	4	verified	212	225		direct-page scratch word, reused by every routine (aim x, depth-list key, copied +48 ...)	plausible
+7E0024	7E0027	var	scratch_24	4	verified	81	75		direct-page scratch word (aim depth in C1A774, sum / save in others)	plausible
+7E0028	7E0029	var	ai_target_a	2	verified	63	56		`$28`: AI scratch word, in C15A81 / C15AD8 the slot offset of the first target (`$A7`, with `$30` the second)	plausible
+7E002A	7E002B	var	dp_scratch_2A	2	verified	11	9			
+7E002C	7E002D	var	ai_dist_a	2	verified	66	40		`$2C`: AI scratch word; in C15A81 distance measure |dx| / 4 + |dy| to the first target, compared with `$34` (second); other routines use it as a general temporary	plausible
+7E002E	7E0031	var	pair_pen_depth_hi	4	verified	103	99		pair geometry C11xxx: high word of the 32-bit depth penetration `$2C:$2E`; the whole row is scratch of the C11 / C12 routines	plausible
+7E0032	7E0033	var	dp_scratch_32	2	verified	4	7			
+7E0034	7E0035	var	ai_step_result	2	verified	39	48		AI test result: 0 / 1 (2 in some tests), nonzero ends the opcode; also scratch `$34` in other routines	plausible
+7E0036	7E0037	var	dp_scratch_36	2	verified	3	5			
+7E0038	7E0039	var	dp_scratch_38	2	verified	10	16			
+7E003A	7E003A	buf	dp_scratch_3A	1	verified	0	1			
+7E003B	7E003B	buf	dp_scratch_3B	1	verified	0	1			
+7E003C	7E003D	var	dp_scratch_3C	2	verified	29	18			
+7E003E	7E003F	var	dp_scratch_3E	2	verified	4	6			
+7E0040	7E0040	buf	task0_state	1	verified	1	7		state byte of task record 0 (records at $40 + 10h * k, k = 0..6, scan C00167-C00183): 01 = start, 40 = timed wait, 02 = running (C0018D); set to 40 by the wait C001BF (LDA #40) or to 0140 by the yield C001D1	verified
+7E0041	7E0041	buf	task0_timer	1	verified	1	5		timer byte of task record 0: the wait count (C001B5 stores A), DEC at C00178 each frame, 0 resumes the task (C0019E)	verified
+7E0042	7E0045	buf	task0_start_sp	4	verified	5	6			
+7E0046	7E0046	var	scr_phase	1	verified	13	17		screen sub-state of the bank-C0 menu / attract tasks (`$46` + 1 moves to the next screen); read by the title loop C01419 (C01434: `$46` x 2 indexes the screen jump table C0:144C)	verified
+7E0047	7E0047	var	scr_step	1	verified	36	39		step inside a screen sub-state: cell index of the C0173E / C017D6 jump tables	verified
+7E0048	7E0049	var	scr_timer	2	verified	20	31		frame timer of a screen step (78 = an attract screen held 120 frames); also a cursor in the options editor; read by C01583 (title flash: the step advances when it reaches 0) and C016CF (intro row: `$48` x 32 + 60 forms a WMADD address)	verified
+7E004A	7E004A	var	title_input_delay	1	verified	5	7		frames the title input-wait step C01830 ignores the pads: FF at title start (C01419), 1E when the title phase restarts (C01464), counted down by C01830	verified
+7E004B	7E004B	var	title_start_pads	1	verified	7	6		pad bits (C0:8000[pad]) of the pads that pressed Start, accumulated by C01830; C01592 copies it to mode_pads (`$1BA0`)	verified
+7E004C	7E004C	var	title_choice	1	verified	6	4		title menu choice (toggled by `$4C` ^= 02): index of the jump table C0:15A5 in C01592 and of the cursor OBJ record at 7E:33F0 (84 + 8 * `$4C`)	verified
+7E004D	7E004D	var	scr_counter	1	verified	7	8		per-screen counter: rows drawn on the title screen (C01657, to 0C), attract index added to `$03C2` (C02A8B), set 1 at C02BBE	verified
+7E004E	7E004F	var	profile_index	2	verified	8	3		profile screen card index: C02A8D stores `$03C2` demo index + `$4D`, then 35 + `$4E` selects the profile list (V45) and C02B19 / C02B22 build the list rows; also reused for a record base in the select screen code	verified
+7E0050	7E0051	var	task1_state	2	verified	2	10		state byte (and timer, word access) of task record 1 ($40 + 10h); the screen setups C014AF / C01776 / C029A8 clear it (STZ) to drop the task; read by the scheduler scan C00167 (C0016E: LDA `$40,X` per 10h record; 01 starts, 40 counts down `$41,X`; the readers row lists the scan as C001B5)	verified
+7E0052	7E0053	buf	task1_start	2	verified	2	2		task record 1: word $52 = start address - 1 of the task (same layout as task0_start_sp); read by the scheduler start C00167 (C00197 / C0019A: pushed to start the task; listed as C001B5 in the readers row)	verified
+7E0054	7E0055	buf	task1_sp	2	verified	3	3		task record 1: word $54 = saved stack pointer of the task (same layout as task0_start_sp); read by the scheduler C00167 / C0019E (C00191 / C00194 / C001A6: loaded into S with TCS; listed as C001B5 in the readers row)	verified
+7E0056	7E0057	var	game_state	2	verified	49	30	7E0057 hud_last_state	game state: even index of the HUD job table C05CF1 and of the screen-flow dispatch (1A = the match)	verified
+7E0058	7E0058	var	intro_skipped	1	verified	2	5		flag of the attract / logo screen task C04730: cleared at C0474A, set (INC C0478F) when the 300-frame wait loop C0474C-C04758 ends early through the quiet scan C04859 (carry set); C047B4 tests it to send sound F0 and wait 8 frames	verified
+7E0059	7E005C	buf	task1_locals	4	verified	0	5			
+7E005D	7E005D	var	flow_delay	1	verified	2	4		frame delay counted down by C0252F; at 0 it sets `$5F`	verified
+7E005E	7E005E	var	pause_pads	1	verified	5	4		pad bit of the player who paused; only that pad's Start resumes	verified
+7E005F	7E005F	var	flow_done	1	verified	22	32		"completion flag polled by the screen-flow parents (""until `$5F`""), cleared after; read (LDA) by C01DF1, C01EAD and the match loop C02114 (C02135: nonzero clears `$5F`, match_running and flow_substep and sets flow_delay = 78)"	verified
+7E0060	7E0060	var	task2_state	1	verified	1	8		state byte of task record 2 ($40 + 20h); cleared by the screen setups C013AF / C014B1 (STZ); the same listing symbol with ,X in bank C1 is slot field +60, not this byte	verified
+7E0061	7E0065	buf	task2_timer_start_sp	5	verified	6	7			
+7E0066	7E0067	var	both_win	2	verified	4	5		both-win flag of the match-result task; read by C057F1 (C05876: nonzero plays sound 04 and waits 1E frames) and C059B6 (C059D3: loaded into X for the team count step)	verified
+7E0068	7E0069	var	result_slot_b	2	verified	1	2		slot address 0A00 stored by C05A4F for the team result count-up (C05A40-C05A59: both_win $66 = 0800, $68 = 0A00, $6A = 0C00, $6C = 0E00 when team_pairing is 0); C059F4 passes it as X to rules_team_count_step	verified
+7E006A	7E006B	var	result_slot_c	2	verified	1	2		word $6A: slot address 0C00 stored by C05A54 (see result_slot_b $68); C059D5 passes it as Y to rules_team_count_step	verified
+7E006C	7E006D	var	result_slot_d	2	verified	1	2		word $6C: slot address 0E00 stored by C05A59 (see result_slot_b $68); C059F6 passes it as Y to rules_team_count_step	verified
+7E006E	7E006E	buf	task2_local_e	1	verified	0	1		byte $6E of task record 2 ($60 + 0E): zeroed by C00225-C00237 (STZ $46,X .. $4F,X) when the task starts; no reader	verified
+7E006F	7E006F	buf	task2_local_f	1	verified	0	1		byte $6F of task record 2 ($60 + 0F): zeroed by C00225-C00237; no reader	verified
+7E0070	7E0071	var	task3_state	2	verified	2	8		state byte of task record 3 ($40 + 30h); cleared by the screen setups C014B3 / C01778 (STZ)	verified
+7E0072	7E0073	buf	task3_start	2	verified	2	2		task record 3: word $72 = start address - 1 (same layout as task0_start_sp); read by the scheduler start C00167 (C00197 / C0019A; listed as C001B5 in the readers row)	verified
+7E0074	7E0075	buf	task3_sp	2	verified	3	3		task record 3: word $74 = saved stack pointer (same layout as task0_start_sp); read by the scheduler C00167 / C0019E (TCS; listed as C001B5 in the readers row)	verified
+7E0076	7E0076	var	flow_substep	1	verified	4	21		step counter of the pre-match flow tasks: cleared, +1 per step, set to 0F / 0C with `$56`; read (INC) by C01F33, C01FA4 and C030BC, and tested by the pause check C02943 (C0294D: zero skips)	verified
+7E0077	7E0077	var	humans_at_start	1	verified	2	3		human_count at the start of the match setup (C0203B in t032_matchsetup C02029); the single-player selection C03C98 compares human_count with it (stays while human_count is not above it) and C0326E (CMP #03) tests it	verified
+7E0078	7E0078	var	joined_mask	1	verified	2	4		bit mask of the pad slots that just joined: C027A9-C027AC TSB with the table C0:8000[Y]; C02968-C0296E ORs it into mode_pads (TSB) and clears it (c0_padjoin_C0295B)	verified
+7E0079	7E0079	var	multitap_first	1	verified	2	4		written with `$7A` at C026D2 (A, minus 1 when `$D2` bit 7), bit 7 tested at C026DB; second half of the multitap pad scan	verified
+7E007A	7E007A	var	multitap_flags	1	verified	21	4		pad-set flags set from `$79` (C029AF, C026D4): bit 7 = four pads / multitap (team route, four-slot layouts, `$1BC5` identity pick), bit 0 tested with BIT in the team referee; read by 21 routines	verified
+7E007B	7E007B	buf	task3_local_b	1	verified	0	2		byte $7B of task record 3 ($70 + 0B): zeroed by C0022F (STZ $4B,X); no reader	verified
+7E007C	7E007C	buf	task3_local_c	1	verified	0	2		byte $7C of task record 3: zeroed by C00231 (STZ $4C,X); no reader	verified
+7E007D	7E007D	buf	task3_local_d	1	verified	0	2		byte $7D of task record 3: zeroed by C00233 (STZ $4D,X); no reader	verified
+7E007E	7E007E	buf	task3_local_e	1	verified	0	2		byte $7E of task record 3: zeroed by C00235 (STZ $4E,X); no reader	verified
+7E007F	7E007F	buf	task3_local_f	1	verified	0	2		byte $7F of task record 3: zeroed by C00237 (STZ $4F,X); no reader	verified
+7E0080	7E0080	var	task4_state	1	verified	2	7		state byte of task record 4 ($40 + 40h); cleared at C014B5; C02B15 waits for it to be 0 (LDA $80 / BNE) before the next screen step	verified
+7E0081	7E0083	buf	task4_timer_start	3	verified	3	5			
+7E0084	7E0084	buf	task4_sp_lo	1	verified	2	3		task record 4: low byte of the saved stack word $84; read by the scheduler (C00194 / C001A6; listed as C001B5 in the readers row)	verified
+7E0085	7E0085	buf	task4_sp_hi	1	verified	2	3		task record 4: byte $85 = high byte of the saved stack word $84 (TCS reads LDA $45,X of the record, XBA); read by the scheduler (C00191: LDA `$45,X`, XBA, then LDA `$44,X`, TCS; C001A6; listed as C001B5 in the readers row)	verified
+7E0086	7E0087	var	text_ptr	2	verified	12	4		24-bit pointer [$86] (word $86, bank $88) to a text / message record: C02D1A..C02D22 load it from the word C0:D534 and the bank word C0:D536, C02D24 reads [$86],Y	verified
+7E0088	7E0089	var	text_ptr_bank	2	verified	11	2		bank word of the text record pointer: C02D1F-C02D22 store the word C0:D536 here, so [$86],Y at C02D24 reads in that bank (text_ptr $86)	verified
+7E008A	7E008A	buf	task4_local_a	1	verified	0	1		byte $8A of task record 4 ($80 + 0A): zeroed by the task start C00225-C00237 / the DP clear; no reader	verified
+7E008B	7E008C	var	dlg_cursor	2	verified	3	6		dialogue text cursor: byte offset into the 7E2000 map buffer, advances two per character	verified
+7E008D	7E008F	var	dlg_line_len	3	verified	9	10		byte length of the dialogue line written since the last line break; commands 06 / 12 subtract it from the cursor; read by C02D11 (C02D9D / C02D9F: INC per character written) and by command 06 C02E13 (C02E15) and command 12 C02E2D (C02E2F)	verified
+7E0090	7E0091	var	task5_state	2	verified	2	10		state byte of task record 5 ($40 + 50h); cleared by the screen setups C014B7 / C0177A and by the flow C02428	verified
+7E0092	7E0095	buf	task5_start_sp	4	verified	5	4			
+7E0096	7E0096	var	wipe_passes	1	verified	2	4		remaining window-wipe rounds: C02F71 sets 3, C02FBE reads it (C0:A13F[`$98`] reduced by 21 at the last round), C02FEC decrements it, the wipe ends when it goes below 0 (TMW cleared, C02FF0)	verified
+7E0097	7E0098	var	hud_slot	2	verified	13	5		HUD task: slot index of the player being updated (direct-page scratch shared with other tasks); read by C0607D (C060B0, C060CA, C0610D: LDY), C063C1 (C0646D: LDY indexes a table C0:A900), C06138, C06304 (ADC) and C0631B (C06337)	verified
+7E0099	7E009B	var	hud_object	3	verified	14	9		HUD task: object word of the player being updated (scratch shared with the window wipe `$98` / `$99`); read by C0607D (C06082: LDY, then multitap_first,Y), C063C1, C0631B (C0631D: LDA ($99),Y) and C0604D; the wipe C02FB6 decrements its low byte (C02FE5)	verified
+7E009C	7E009E	var	wipe_win	3	verified	15	20			
+7E009F	7E009F	var	hud_step	1	verified	5	7		HUD intro sub-step: C02F46 clears it, C02F4C JSR (C02F51,X) by 2 x it, steps INC at C02F73 / C02F89 / C02FB3, DEC C02FE9, 1 at C02FF8; next to hud_slot / hud_object	verified
+7E00A0	7E00A0	var	screen_wait	1	verified	8	8		screens proceed only when 0 (C01592, C017C2, C017E6, C02AE8, C02B59 test it; C014B9, C03FFC, C06AB0 clear it); C03FED loops on it with the start-press test C00947; setter in bank C0 not found by static scan. In C1 `+A0` is a slot field	verified
+7E00A1	7E00A1	buf	task6_timer	1	verified	1	4		timer byte $A1 of task record 6 ($A0 is its state byte, named screen_wait)	verified
+7E00A2	7E00A2	buf	task6_start_lo	1	verified	1	2		task record 6: low byte of the start word $A2; read by the scheduler start C00167 (C0019A: LDA `$42,X`, PHA; listed as C001B5 in the readers row)	verified
+7E00A3	7E00A5	buf	task6_start_sp	3	verified	4	4			
+7E00A6	7E00A6	var	fade_delay	1	verified	2	5		frames per brightness step of the fades C00528 / C0055D (argument of the wait C001B5)	verified
+7E00A7	7E00A8	buf	task6_locals_7	2	verified	0	1			
+7E00A9	7E00AA	buf	task6_locals_9	2	verified	0	1			
+7E00AB	7E00AB	buf	task6_local_b	1	verified	0	1		byte $AB of task record 6: cleared by C0003C only; no reader	verified
+7E00AC	7E00AD	buf	task6_locals_c	2	verified	0	1			
+7E00AE	7E00AF	buf	task6_locals_e	2	verified	0	1			
+7E00B0	7E00B1	var	pad_cur	2	verified	9	2			
+7E00B2	7E00B3	var	pad_cur_2	2	verified	9	2			
+7E00B4	7E00B5	var	pad_cur_4	2	verified	7	3			
+7E00B6	7E00B7	var	pad_cur_6	2	verified	9	4			
+7E00B8	7E00B9	var	pad_cur_8	2	verified	6	4			
+7E00BA	7E00BB	var	pad_new	2	verified	18	3			
+7E00BC	7E00BD	var	pad_new_2	2	verified	12	3			
+7E00BE	7E00BF	var	pad_new_4	2	verified	12	3			
+7E00C0	7E00C1	var	pad_new_6	2	verified	9	3			
+7E00C2	7E00C3	var	pad_new_8	2	verified	0	3			
+7E00C4	7E00C5	var	pad_old	2	verified	2	2			
+7E00C6	7E00C7	var	pad_old_2	2	verified	2	2			
+7E00C8	7E00C9	var	pad_old_4	2	verified	1	3			
+7E00CA	7E00CB	var	pad_old_6	2	verified	1	3			
+7E00CC	7E00CD	var	pad_old_8	2	verified	1	3			
+7E00CE	7E00CE	var	pad_signature	1	verified	1	2			
+7E00CF	7E00CF	var	pad_signature_1	1	verified	2	3			
+7E00D0	7E00D0	var	pad_signature_2	1	verified	2	3			
+7E00D1	7E00D1	var	pad_signature_3	1	verified	2	3			
+7E00D2	7E00D2	var	pad_flags	1	verified	13	9		controller flags: bit 5 = read requested, bit 7 = multitap present (bits 2-4 cleared without it)	verified
+7E00D3	7E00D3	var	idle_enable	1	verified	2	3		nonzero lets the idle timer `$1E60` run (C00138 gate, notes mention `$D3` only in prose of the core loop); set FF at C015DC, DEC C0133E, cleared C06AA0	verified
+7E00D4	7E00D4	var	task_cur	1	verified	4	3		offset ($00, $10 .. $60) of the task record being run: STX at C0018B in the scan, read back by the yield / wait / replace entries (C001BF LDX $D4, C001D6, C00208) to find the record to store	verified
+7E00D5	7E00D6	var	cgram_req	2	verified	18	28	7E00D6 map_clear_req	palette upload request: the video IRQ sends the CGRAM shadow on channel 4 and clears it	verified
+7E00D7	7E00D8	var	dma_queue_len	2	verified	20	17	7E00D8 text_queue_req	byte length of the fixed 8-byte record queue at 0400; the IRQ sends it and clears it	verified
+7E00D9	7E00DA	var	chunk_byte_count	2	verified	4	5		bytes queued by the OBJ chunk loader this frame (sum of size x 16 per record); the loop stops at 1800; cleared at the end; read by C00971 (C00A0E: the loop stops when it reaches 1800) and by C00A2B / C00A8C / C00AD5 (ADC the size of each record)	verified
+7E00DB	7E00DB	var	brightness	1	verified	7	24		INIDISP shadow restored by the IRQ (0F full, 80 forced blank; the fades step it)	verified
+7E00DC	7E00DD	var	bg_scroll	2	verified	4	10			
+7E00DE	7E00DF	var	bg_scroll_2	2	verified	5	8			
+7E00E0	7E00E1	var	bg_scroll_4	2	verified	2	10			
+7E00E2	7E00E3	var	bg_scroll_6	2	verified	4	5			
+7E00E4	7E00E5	var	bg_scroll_8	2	verified	2	3			
+7E00E6	7E00E7	var	bg_scroll_A	2	verified	2	2			
+7E00E8	7E00E8	var	tm_shadow	1	verified	1	15		shadow of the TM main-screen layer register: C003D4 copies it to TM every frame, the screen steps set 17 (title / attract layers), 16 (profile) or 05 (C01224)	verified
+7E00E9	7E00E9	var	hdma_mask	1	verified	9	22		HDMAEN shadow; nonzero also copies the HDMA table 0600-061F to 0620-063F	verified
+7E00EA	7E00EA	var	hdma_en_latch	1	verified	1	2		copy of hdma_mask taken in the NMI handler (C003A0-C003A2) and written to HDMAEN by the IRQ tail (C0047C-C0047E)	verified
+7E00EB	7E00EB	var	brightness_save	1	verified	1	2		brightness saved by the IRQ phase EE = 2, restored at EF = 2 / 4	verified
+7E00EC	7E00EC	var	upload_gate	1	verified	3	3		0 = the IRQ uploads OAM / palette / queues this frame, then FF	verified
+7E00ED	7E00ED	var	irq_frames	1	verified	1	2		incremented by every frame's first video IRQ	verified
+7E00EE	7E00EE	var	irq_next_phase	1	verified	2	7		phase the next frame's IRQ chain takes (0, 2, 4); copied to EF	verified
+7E00EF	7E00EF	var	irq_phase	1	verified	1	3		dispatch index of the video IRQ C0023A (table C0:0254)	verified
+7E00F0	7E00F0	var	hud_upload_req	1	verified	5	6		HUD transfer request; cleared by the IRQ	verified
+7E00F1	7E00F1	buf	clear_only_00f1	1	verified	0	1		byte $F1: cleared by the boot DP clear C0003C only; no reader	verified
+7E00F2	7E00F2	var	oam_prev_index	1	verified	1	2		OAM entry index reached by the previous frame's draw (stored by c1_oam_tail C1F6A8); C1F684-C1F69B subtracts it from the current index and hides the leftover entries (Y = E0) when this frame used fewer	verified
+7E00F3	7E00F3	var	oam_hi_bits	1	verified	15	16		OAM high-table accumulator of the drawer (two bits per sprite, sentinel 80), flushed to oam_hi at `$F5`; read by C1F5A2, C1F6C7, C1F780, C1F7BB	verified
+7E00F4	7E00F5	var	oam_index	2	verified	17	10	7E00F5 oam_hi_index	byte index into oam_low (4 * sprite) of the sprite being written; read by C1F5A2, C1F6A6, C1F6C7, C1F780, C1F7BB	verified
+7E00F6	7E00F7	var	obj_list_len	2	verified	8	6		byte lengths F6-F9 of the four object draw lists at 0700 / 0740 / 0780 / 07C0	verified
+7E00F8	7E00F9	var	draw3_index	2	verified	7	5		byte index of draw list 3 (C20073); the word also covers `$F9`, the index of list 4 (C2008F)	verified
+7E00FA	7E00FA	var	tile_queue_a_clear	1	verified	0	2		zeroed by C009FB together with tile_queue_a_count after the queued tile DMAs are sent (C009E7-C009FD); no reader in the replays	verified
+7E00FB	7E00FB	var	tile_queue_a_count	1	verified	3	3		number of entries of tile_queue_a (also its write index); the IRQ clears it after sending them	verified
+7E00FC	7E00FC	var	tile_ring_tail	1	verified	2	2		read index of tile_ring_b (INC, AND 1F per entry sent)	verified
+7E00FD	7E00FD	var	tile_ring_head	1	verified	2	2		write index of tile_ring_b (C2031B: INC, AND 1F)	verified
+7E00FE	7E00FE	var	spc_queue_head	1	verified	4	6		next slot (even, & 1E) of the CPU sound queue 03E0	verified
+7E00FF	7E00FF	var	spc_queue_tail	1	verified	1	4		read index of the SPC sound queue ($03E0 / $03E1 pairs): the NMI sends entries while $FF != spc_queue_head $FE and advances it by 2 & 1E; C00B79 resets both to 0 when the sound driver is (re)started; read by the main loop C000F8 (C00107: LDX, compared with spc_queue_head; the readers row lists it as C001B5)	verified
+7E011F	7E013F	stack	task0_stack_1F	33	verified	0	0			
+7E014F	7E017F	stack	task1_stack_F	49	verified	0	0			
+7E01A5	7E01BF	stack	task2_stack_25	27	verified	0	0			
+7E01CD	7E01CD	buf	attached_ref_flags	1	verified	1	0		byte $01CD read as +0B by C213C6 (C21421) with the stale X = 01C2 left by C200D4 on loop-restart frames (game bug); never written	verified
+7E01D5	7E01D6	buf	attached_ref_x	2	verified	1	0			
+7E01DD	7E01DD	buf	attached_ref_y	1	verified	1	0			
+7E01DE	7E01DE	buf	attached_ref_y_1	1	verified	1	0			
+7E01E4	7E01E5	buf	hud_clear_target	2	verified	0	1			
+7E01E6	7E01E7	buf	hud_clear_target_2	2	verified	0	1			
+7E01E8	7E01E9	buf	hud_clear_target_4	2	verified	0	1			
+7E01EA	7E01EB	buf	hud_clear_target_6	2	verified	0	1			
+7E01EC	7E01FF	stack	task3_stack_2C	20	verified	0	0			
+7E0224	7E023F	stack	task4_stack_24	28	verified	0	0			
+7E0263	7E027F	stack	task5_stack_23	29	verified	0	0			
+7E02A9	7E02BF	stack	task6_stack_29	23	verified	0	0			
+7E02F1	7E02FF	stack	main_stack_31	15	verified	0	0			
+7E0300	7E03AF	buf	score_table	176	verified	8	1			
+7E03B0	7E03B0	var	opt_difficulty	1	verified	6	3		difficulty set on the options screen (bounded increment / decrement); read by C06C48 (indexes the table C0:ABA1 that sets rank_floor, rank_saved and rank) and by the options editor C01940 (increment / decrement)	verified
+7E03B1	7E03B1	var	opt_mode	1	verified	4	2		option: `$03B1` ^= 1 by the options row C0198A (0 / 1, boot check <= 1)	verified
+7E03B2	7E03B2	buf	opt_button_map	1	verified	4	2			
+7E03B3	7E03B3	buf	opt_button_map_1	1	verified	4	2			
+7E03B4	7E03BD	buf	opt_button_map_2	10	verified	6	2			
+7E03BE	7E03BE	var	opt_sound	1	verified	3	2		sound option, toggled by `$0F` in C01A1F (boot check F7 / F8)	verified
+7E03BF	7E03BF	var	opt_number	1	verified	3	2		options value 11-32 (hex), stepped by C01A94 / C01AA0 and shown as value - 10 in decimal at 7E:261A (boot check: 11-32)	verified
+7E03C0	7E03C0	buf	sound_test_id	1	verified	0	1		sound-test id 00-65, stepped by the unreachable options row C01ACD and played through C00E1B; read only by C01ACD (C01AF3 play, C01AFD / C01B09 step, C01B16 display)	verified
+7E03C1	7E03C1	var	opt_flag	1	verified	1	1		options byte 0 / 1 (boot check <= 1); C01DC1 copies it to `$1BCF`, the twin of `$03B1` -> `$1BCE`	verified
+7E03C2	7E03C2	var	demo_index	1	verified	3	2		attract demo index (+= 2, wraps 6 -> 0 (values 0, 2, 4, 6; )); picks the demo mode C0:A0B9	verified
+7E03C3	7E03C4	var	rng	2	verified	3	3		state word of the RNG C007EB	verified
+7E03C5	7E03C5	var	spc_handshake	1	verified	5	4		counter compared with APU port 2 before each sound command	verified
+7E03C6	7E03C6	var	boot_upload_gate	1	verified	2	2		boot upload gate: 0 = do upload 0 (C0132A), then C0132D increments it; the reset path C0FFB5 clears it	verified
+7E03C7	7E03C7	var	spc_song	1	verified	2	3		song last started by C00D90 (changed: song list, unchanged: command FB)	verified
+7E03C8	7E03C8	var	spc_list_byte	1	verified	1	2		list byte of the entry C00DD1 loaded last	verified
+7E03C9	7E03D0	buf	spc_slot_ids	8	verified	1	2			
+7E03D1	7E03D6	var	spc_block_hdr	6	verified	2	7		array 03D1..03D6: six-byte block header built by the sample upload C00C41 (C00C93 / C00C9B / C00CAC..C00CBA store bytes from the sample record [$0C]); $00 = 03D1 is passed to the APU upload helper C00D12	verified
+7E03D7	7E03D8	buf	clear_only_03d7	2	verified	0	1			
+7E03D9	7E03D9	var	sample_list	1	verified	1	2			
+7E03DA	7E03DA	var	sample_list_1	1	verified	1	2			
+7E03DB	7E03DB	var	sample_list_2	1	verified	1	2			
+7E03DC	7E03DC	var	char_sound_flag	1	verified	1	2		byte C0:A792[character] saved by C054A6: nonzero adds the character sound sample list and request 1A (C054C5)	verified
+7E03DD	7E03DF	buf	clear_only_03dd	3	verified	0	1			
+7E03E0	7E03E0	buf	spc_queue	1	verified	1	4			
+7E03E1	7E03FF	buf	spc_queue_1	31	verified	2	7			
+7E0400	7E0400	buf	dma_queue	1	verified	1	10			
+7E0401	7E0402	buf	dma_queue_1	2	verified	1	12			
+7E0403	7E0404	buf	dma_queue_3	2	verified	1	11			
+7E0405	7E0406	buf	dma_queue_5	2	verified	1	11			
+7E0407	7E04FB	buf	dma_queue_7	245	verified	5	42			
+7E04FC	7E04FD	buf	dma_queue_FC	2	verified	0	1			
+7E04FE	7E04FE	buf	dma_queue_FE	1	verified	0	1			
+7E04FF	7E04FF	buf	dma_queue_FF	1	verified	0	1			
+7E0500	7E0500	buf	string_queue	1	verified	1	6			
+7E0501	7E0501	buf	string_queue_1	1	verified	1	6			
+7E0502	7E0502	buf	string_queue_2	1	verified	1	6			
+7E0503	7E050F	buf	string_queue_3	13	verified	5	23			
+7E0510	7E0510	buf	string_queue_10	1	verified	2	11			
+7E0511	7E0512	buf	string_queue_11	2	verified	5	18			
+7E0513	7E0513	buf	string_queue_13	1	verified	3	11			
+7E0514	7E0514	buf	string_queue_14	1	verified	2	9			
+7E0515	7E0516	buf	string_queue_15	2	verified	5	14			
+7E0517	7E05FF	buf	string_queue_17	233	verified	5	37			
+7E0600	7E0603	var	hdma_table	4	verified	2	13			
+7E0604	7E0605	var	hdma_table_4	2	verified	3	5			
+7E0606	7E0606	var	hdma_table_6	1	verified	1	2			
+7E0607	7E0607	var	hdma_table_7	1	verified	1	2			
+7E0608	7E0608	var	hdma_table_8	1	verified	1	2			
+7E0609	7E0609	var	hdma_table_9	1	verified	1	2			
+7E060A	7E060F	buf	hdma_table_A	6	verified	1	1			
+7E0610	7E0610	var	hdma_table_10	1	verified	1	4			
+7E0611	7E0612	var	hdma_table_11	2	verified	1	3			
+7E0613	7E0613	var	hdma_table_13	1	verified	1	4			
+7E0614	7E0614	var	hdma_table_14	1	verified	1	3			
+7E0615	7E0615	var	hdma_table_15	1	verified	1	3			
+7E0616	7E0616	var	hdma_table_16	1	verified	1	3			
+7E0617	7E0617	var	hdma_table_17	1	verified	1	3			
+7E0618	7E0618	var	hdma_table_18	1	verified	1	3			
+7E0619	7E0619	var	hdma_table_19	1	verified	1	3			
+7E061A	7E061D	buf	hdma_table_1A	4	verified	1	2			
+7E061E	7E061F	var	hdma_table_1E	2	verified	1	4			
+7E0620	7E063F	buf	hdma_table_copy	32	verified	0	2			
+7E0640	7E067F	buf	draw1_depth	64	verified	5	5			
+7E0680	7E06BF	buf	draw2_depth	64	verified	4	5			
+7E06C0	7E06FF	buf	draw3_depth	64	verified	4	5			
+7E0700	7E073F	buf	draw1_obj	64	verified	3	5			
+7E0740	7E077F	buf	draw2_obj	64	verified	3	5			
+7E0780	7E07BF	buf	draw3_obj	64	verified	3	5			
+7E07C0	7E07FF	buf	draw4_obj	64	verified	1	2			
+7E0800	7E0802	var	obj0_active	3	verified	182	20			
+7E0803	7E0804	var	obj0_char_state_offset	2	verified	156	122			
+7E0805	7E0806	var	obj0_tile_base	2	verified	13	6			
+7E0807	7E0808	var	obj0_screen_x	2	verified	14	6			
+7E0809	7E080D	var	obj0_screen_y	5	verified	165	79			
+7E080E	7E0814	var	obj0_frame_cell	7	verified	298	118	7E080F obj0_x_offset, 7E0810 obj0_y_offset		
+7E0815	7E0818	var	obj0_height32	4	verified	80	69			
+7E0819	7E081C	var	obj0_depth32	4	verified	215	79			
+7E081D	7E081E	var	obj0_vx	2	verified	29	91			
+7E081F	7E0820	var	obj0_vz	2	verified	32	89			
+7E0821	7E0822	var	obj0_vdepth	2	verified	12	70			
+7E0823	7E0824	var	obj0_script	2	verified	12	7			
+7E0825	7E0825	var	obj0_script_bank	1	verified	4	4			
+7E0826	7E082B	var	obj0_step	6	verified	294	162			
+7E082C	7E082D	var	obj0_next_state	2	verified	233	288			
+7E082E	7E082F	var	obj0_div_quot_hi	2	verified	5	9			
+7E0830	7E0831	var	obj0_ptr_scratch	2	verified	43	32			
+7E0832	7E0833	var	obj0_ptr_scratch_bank	2	verified	15	8			
+7E0834	7E0835	var	obj0_angle_py	2	verified	123	151			
+7E0836	7E0837	var	obj0_div_rem_hi	2	verified	3	9			
+7E0838	7E083B	var	obj0_dist_slot	4	verified	21	16			
+7E083C	7E083F	var	obj0_angle_ox	4	verified	97	144			
+7E0840	7E0841	var	obj0_work_40	2	verified	23	16			
+7E0842	7E0843	var	obj0_throw_deferred	2	verified	9	14			
+7E0844	7E0847	var	obj0_angle_oy	4	verified	46	51	7E0846 obj0_lying_depth_gap		
+7E0848	7E0848	var	obj0_slot_index	1	verified	7	7			
+7E0849	7E084A	var	obj0_last_state	2	verified	7	4			
+7E084B	7E084D	var	obj0_frame_lo	3	verified	6	6			
+7E084E	7E084F	var	obj0_gfx_table	2	verified	1	4			
+7E0850	7E0850	var	obj0_chunk_request	1	verified	3	5			
+7E0851	7E0852	var	obj0_palette_root	2	verified	1	4			
+7E0853	7E0853	var	obj0_palette_root_bank	1	verified	1	4			
+7E0854	7E0854	var	obj0_palette_variant	1	verified	2	9			
+7E0855	7E0856	var	obj0_script_table	2	verified	2	4			
+7E0857	7E0858	var	obj0_frame_table	2	verified	4	4			
+7E0859	7E0859	var	obj0_frame_table_bank	1	verified	4	4			
+7E085A	7E085B	var	obj0_motion_params	2	verified	33	4			
+7E085C	7E085E	var	obj0_5C	3	verified	109	5	7E085D obj0_char_block		
+7E085F	7E0860	var	obj0_char_block_bank	2	verified	22	5			
+7E0861	7E0861	buf	buf_7E0861	1	verified	3	3	7E0861 obj0_reach_hi		
+7E0862	7E0863	var	obj0_disp_depth	2	verified	2	24			
+7E0864	7E0865	var	obj0_attr_base	2	verified	2	4			
+7E0866	7E0867	var	obj0_box_geo	2	verified	19	4			
+7E0868	7E0869	var	obj0_box_attr	2	verified	12	4			
+7E086A	7E086A	var	obj0_result_ready	1	verified	1	9			
+7E086B	7E086E	buf	buf_7E086B	4	verified	0	3	7E086B obj0_clear_only_6b		
+7E086F	7E0870	var	obj0_side	2	verified	102	24			
+7E0871	7E0873	var	obj0_floor_lift	3	verified	31	22			
+7E0874	7E0875	var	obj0_disp_h	2	verified	10	17			
+7E0876	7E0876	var	obj0_present	1	verified	10	6			
+7E0877	7E0878	var	obj0_human	2	verified	47	12			
+7E0879	7E087B	var	obj0_life	3	verified	55	30	7E087A obj0_damage_level		
+7E087C	7E087C	var	obj0_floor_lift_b	1	verified	1	7			
+7E087D	7E087E	var	obj0_link_state	2	verified	11	17			
+7E087F	7E087F	var	obj0_link_timer	1	verified	2	12			
+7E0880	7E0882	var	obj0_low_life	3	verified	2	9			
+7E0883	7E0887	var	obj0_move_stage	5	verified	86	94	7E0887 obj0_script_variant		
+7E0888	7E088A	var	obj0_dir_latch	3	verified	59	77			
+7E088B	7E088C	var	obj0_state_frames	2	verified	29	13			
+7E088D	7E088E	var	obj0_state_frames_b	2	verified	2	9			
+7E088F	7E0890	var	obj0_state_frames_c	2	verified	3	10			
+7E0891	7E0892	var	obj0_cmd_input	2	verified	52	41			
+7E0893	7E0894	var	obj0_cmd_edges	2	verified	30	34			
+7E0895	7E0895	var	obj0_saved_x	1	verified	2	6			
+7E0896	7E0897	var	obj0_saved_x_hi	2	verified	4	6			
+7E0898	7E0898	var	obj0_saved_h	1	verified	1	6			
+7E0899	7E089A	var	obj0_saved_h_hi	2	verified	1	6			
+7E089B	7E089B	var	obj0_saved_d	1	verified	2	6			
+7E089C	7E08A4	var	obj0_saved_d_hi	9	verified	69	89	7E08A4 obj0_bounce_phase		
+7E08A5	7E08A6	var	obj0_partner	2	verified	17	4			
+7E08A7	7E08A8	var	obj0_target	2	verified	190	11			
+7E08A9	7E08AA	var	obj0_prev_target	2	verified	9	11			
+7E08AB	7E08AD	var	obj0_AB	3	verified	15	42	7E08AC obj0_state_callback		
+7E08AE	7E08AF	var	obj0_disp_ptr	2	verified	9	9			
+7E08B0	7E08B0	buf	buf_7E08B0	1	verified	0	3	7E08B0 obj0_clear_only_b0		
+7E08B1	7E08B2	var	obj0_held_cell_ptr	2	verified	2	4			
+7E08B3	7E08B3	var	obj0_held_cell_bank	1	verified	2	4			
+7E08B4	7E08B5	var	obj0_side_override	2	verified	4	11			
+7E08B6	7E08B7	var	obj0_hit_state	2	verified	20	10			
+7E08B8	7E08B9	var	obj0_hit_seen	2	verified	3	11			
+7E08BA	7E08BA	var	obj0_ground_flag	1	verified	10	6			
+7E08BB	7E08BB	var	obj0_ground_timer	1	verified	2	9			
+7E08BC	7E08BD	var	obj0_result_face	2	verified	21	12			
+7E08BE	7E08BF	var	obj0_held_item	2	verified	46	5			
+7E08C0	7E08C1	var	obj0_attach_root	2	verified	1	4			
+7E08C2	7E08C2	var	obj0_attach_root_bank	1	verified	1	4			
+7E08C3	7E08C5	var	obj0_held_type	3	verified	26	10	7E08C4 obj0_stun_flag		
+7E08C6	7E08C7	var	obj0_ai_subphase	2	verified	12	10			
+7E08C8	7E08C9	var	obj0_goal_x	2	verified	18	24			
+7E08CA	7E08CB	var	obj0_goal_depth	2	verified	8	17			
+7E08CC	7E08CD	var	obj0_goal_win_x	2	verified	5	18			
+7E08CE	7E08CF	var	obj0_goal_win_depth	2	verified	2	7			
+7E08D0	7E08D0	var	obj0_pin_target	1	verified	3	10			
+7E08D1	7E08D1	var	obj0_loser_mark	1	verified	18	8			
+7E08D2	7E08D2	var	obj0_anim_end_flag	1	verified	2	5			
+7E08D3	7E08D5	var	obj0_coin_flip	3	verified	24	7	7E08D4 obj0_state_props		
+7E08D6	7E08DB	var	obj0_D6	6	verified	100	74	7E08D9 obj0_state_entry, 7E08DA obj0_ai_params		
+7E08DC	7E08DD	var	obj0_ai_param_b	2	verified	12	11			
+7E08DE	7E08DF	var	obj0_ai_param_c	2	verified	6	8			
+7E08E0	7E08E1	var	obj0_ai_param_d	2	verified	3	7			
+7E08E2	7E08E7	var	obj0_ai_timer	6	verified	30	23			
+7E08E8	7E08E8	var	obj0_team_ai_flag	1	verified	4	9			
+7E08E9	7E08E9	var	obj0_ai_policy_flags	1	verified	6	7			
+7E08EA	7E08F1	var	obj0_ai_policy_ptr	8	verified	18	11			
+7E08F2	7E08F3	var	obj0_foe_b	2	verified	4	4			
+7E08F4	7E08F5	var	obj0_link_a	2	verified	1	8			
+7E08F6	7E08F7	var	obj0_link_b	2	verified	1	6			
+7E08F8	7E08F9	var	obj0_attach_peer	2	verified	2	4			
+7E08FA	7E08FA	var	obj0_hit_mod_a	1	verified	8	11			
+7E08FB	7E08FB	var	obj0_hit_mod_b	1	verified	7	10			
+7E08FC	7E08FE	var	obj0_flash_phase	3	verified	6	14	7E08FD obj0_flash_timer		
+7E08FF	7E0940	buf	buf_7E08FF	66	verified	91	113	7E0920 obj0_push_x		
+7E0941	7E0941	var	obj0_141	1	verified	2	6			
+7E0942	7E0943	buf	buf_7E0942	2	verified	2	4	7E0942 obj0_aux_box_extent		
+7E0944	7E0945	var	obj0_partner_state	2	verified	4	7			
+7E0946	7E0951	buf	buf_7E0946	12	verified	15	21	7E094F obj0_pending_damage		
+7E0952	7E0952	var	obj0_outside_flag	1	verified	7	9			
+7E0953	7E095D	buf	obj_slot0_f153	11	verified	20	30		11 bytes = slot 0 (0800) fields +153..+15D (0800 + 153); not in the slot table; read as slot fields by C12299 (C12302: LDA $54,X), C11001 (C11080: LDA $53,X) and C20F38 (C20F7E), incremented by C100C4 (C159F4)	verified
+7E095E	7E095E	var	obj0_give_up	1	verified	2	5			
+7E095F	7E0962	buf	buf_7E095F	4	verified	6	12	7E095F obj0_outside_dive, 7E0960 obj0_outside_hold		
+7E0963	7E096E	buf	buf_7E0963	12	verified	12	31	7E0963 obj0_damage_dealt		
+7E096F	7E0970	var	obj0_x_residual	2	verified	1	4			
+7E0971	7E0972	var	obj0_y_residual	2	verified	1	4			
+7E0973	7E097F	buf	obj_slot0_f173	13	verified	21	27	7E097A obj0_walk_release_timer	13 bytes = slot 0 (0800) fields +173..+17F	plausible
+7E0980	7E0980	buf	tally_count	1	verified	2	4			
+7E0981	7E0981	buf	tally_count_1	1	verified	2	3			
+7E0982	7E0982	buf	tally_count_2	1	verified	3	4			
+7E0983	7E0986	buf	tally_count_3	4	verified	24	10			
+7E0987	7E0987	var	obj0_script_request	1	verified	4	9			
+7E0988	7E09D9	buf	buf_7E0988	82	verified	120	70	7E0988 obj0_cmd_rotation, 7E098D obj0_body_radii, 7E09D9 obj0_tile_request		
+7E09DA	7E09DA	buf	buf_7E09DA	1	verified	3	6	7E09DA obj0_hud_score_redraw		
+7E09DB	7E09DB	var	obj0_hud_bar	1	verified	5	7			
+7E09DC	7E09DC	var	obj0_hud_bar_prev	1	verified	2	5			
+7E09DD	7E09DD	buf	buf_7E09DD	1	verified	0	3	7E09DD obj0_clear_only_1dd		
+7E09DE	7E09DF	var	obj0_player_number	2	verified	11	6			
+7E09E0	7E09E3	buf	buf_7E09E0	4	verified	1	6	7E09E0 obj0_hud_clear_words		
+7E09E4	7E09E4	var	obj0_score	1	verified	8	7			
+7E09E5	7E09E5	buf	buf_7E09E5	1	verified	8	7	7E09E5 obj0_score_b1		
+7E09E6	7E09E6	buf	buf_7E09E6	1	verified	6	7	7E09E6 obj0_score_b2		
+7E09E7	7E09EF	buf	buf_7E09E7	9	verified	11	14	7E09E8 obj0_score_save, 7E09ED obj0_wins		
+7E09F0	7E09F1	var	obj0_hud_job	2	verified	5	15			
+7E09F2	7E09F2	var	obj0_continue_digit	1	verified	5	13			
+7E09F3	7E09FF	buf	buf_7E09F3	13	verified	2	9	7E09F3 obj0_continue_char, 7E09F6 obj0_continue_pads		
+7E0A00	7E0A02	var	obj1_active	3	verified	177	19			
+7E0A03	7E0A04	var	obj1_char_state_offset	2	verified	163	123			
+7E0A05	7E0A06	var	obj1_tile_base	2	verified	14	6			
+7E0A07	7E0A08	var	obj1_screen_x	2	verified	15	6			
+7E0A09	7E0A0D	var	obj1_screen_y	5	verified	162	73			
+7E0A0E	7E0A14	var	obj1_frame_cell	7	verified	299	120	7E0A0F obj1_x_offset, 7E0A10 obj1_y_offset		
+7E0A15	7E0A18	var	obj1_height32	4	verified	80	64			
+7E0A19	7E0A1C	var	obj1_depth32	4	verified	216	81			
+7E0A1D	7E0A1E	var	obj1_vx	2	verified	30	88			
+7E0A1F	7E0A20	var	obj1_vz	2	verified	31	87			
+7E0A21	7E0A22	var	obj1_vdepth	2	verified	12	69			
+7E0A23	7E0A24	var	obj1_script	2	verified	11	6			
+7E0A25	7E0A25	var	obj1_script_bank	1	verified	4	4			
+7E0A26	7E0A2B	var	obj1_step	6	verified	301	149			
+7E0A2C	7E0A2D	var	obj1_next_state	2	verified	243	306			
+7E0A2E	7E0A2F	var	obj1_div_quot_hi	2	verified	6	9			
+7E0A30	7E0A31	var	obj1_ptr_scratch	2	verified	40	29			
+7E0A32	7E0A33	var	obj1_ptr_scratch_bank	2	verified	15	8			
+7E0A34	7E0A35	var	obj1_angle_py	2	verified	131	165			
+7E0A36	7E0A37	var	obj1_div_rem_hi	2	verified	3	8			
+7E0A38	7E0A3B	var	obj1_dist_slot	4	verified	21	17			
+7E0A3C	7E0A3F	var	obj1_angle_ox	4	verified	104	144			
+7E0A40	7E0A41	var	obj1_work_40	2	verified	23	15			
+7E0A42	7E0A43	var	obj1_throw_deferred	2	verified	9	15			
+7E0A44	7E0A47	var	obj1_angle_oy	4	verified	47	51	7E0A46 obj1_lying_depth_gap		
+7E0A48	7E0A48	var	obj1_slot_index	1	verified	8	7			
+7E0A49	7E0A4A	var	obj1_last_state	2	verified	6	4			
+7E0A4B	7E0A4D	var	obj1_frame_lo	3	verified	6	6			
+7E0A4E	7E0A4F	var	obj1_gfx_table	2	verified	1	4			
+7E0A50	7E0A50	var	obj1_chunk_request	1	verified	3	5			
+7E0A51	7E0A52	var	obj1_palette_root	2	verified	1	4			
+7E0A53	7E0A53	var	obj1_palette_root_bank	1	verified	1	4			
+7E0A54	7E0A54	var	obj1_palette_variant	1	verified	2	10			
+7E0A55	7E0A56	var	obj1_script_table	2	verified	2	4			
+7E0A57	7E0A58	var	obj1_frame_table	2	verified	4	4			
+7E0A59	7E0A59	var	obj1_frame_table_bank	1	verified	4	4			
+7E0A5A	7E0A5B	var	obj1_motion_params	2	verified	31	4			
+7E0A5C	7E0A5E	var	obj1_5C	3	verified	107	5	7E0A5D obj1_char_block		
+7E0A5F	7E0A60	var	obj1_char_block_bank	2	verified	22	5			
+7E0A61	7E0A61	buf	buf_7E0A61	1	verified	3	3	7E0A61 obj1_reach_hi		
+7E0A62	7E0A63	var	obj1_disp_depth	2	verified	2	24			
+7E0A64	7E0A65	var	obj1_attr_base	2	verified	2	4			
+7E0A66	7E0A67	var	obj1_box_geo	2	verified	19	4			
+7E0A68	7E0A69	var	obj1_box_attr	2	verified	12	4			
+7E0A6A	7E0A6A	var	obj1_result_ready	1	verified	1	9			
+7E0A6B	7E0A6E	buf	buf_7E0A6B	4	verified	0	3	7E0A6B obj1_clear_only_6b		
+7E0A6F	7E0A70	var	obj1_side	2	verified	103	25			
+7E0A71	7E0A73	var	obj1_floor_lift	3	verified	31	22			
+7E0A74	7E0A75	var	obj1_disp_h	2	verified	9	19			
+7E0A76	7E0A76	var	obj1_present	1	verified	9	6			
+7E0A77	7E0A78	var	obj1_human	2	verified	50	11			
+7E0A79	7E0A7B	var	obj1_life	3	verified	54	30	7E0A7A obj1_damage_level		
+7E0A7C	7E0A7C	var	obj1_floor_lift_b	1	verified	1	7			
+7E0A7D	7E0A7E	var	obj1_link_state	2	verified	11	19			
+7E0A7F	7E0A7F	var	obj1_link_timer	1	verified	2	17			
+7E0A80	7E0A82	var	obj1_low_life	3	verified	2	9			
+7E0A83	7E0A87	var	obj1_move_stage	5	verified	82	92	7E0A87 obj1_script_variant		
+7E0A88	7E0A8A	var	obj1_dir_latch	3	verified	56	79			
+7E0A8B	7E0A8C	var	obj1_state_frames	2	verified	31	14			
+7E0A8D	7E0A8E	var	obj1_state_frames_b	2	verified	2	9			
+7E0A8F	7E0A90	var	obj1_state_frames_c	2	verified	3	10			
+7E0A91	7E0A92	var	obj1_cmd_input	2	verified	48	50			
+7E0A93	7E0A94	var	obj1_cmd_edges	2	verified	29	37			
+7E0A95	7E0A95	var	obj1_saved_x	1	verified	3	6			
+7E0A96	7E0A97	var	obj1_saved_x_hi	2	verified	3	6			
+7E0A98	7E0A98	var	obj1_saved_h	1	verified	2	6			
+7E0A99	7E0A9A	var	obj1_saved_h_hi	2	verified	1	6			
+7E0A9B	7E0A9B	var	obj1_saved_d	1	verified	3	6			
+7E0A9C	7E0AA4	var	obj1_saved_d_hi	9	verified	73	93	7E0AA4 obj1_bounce_phase		
+7E0AA5	7E0AA6	var	obj1_partner	2	verified	14	4			
+7E0AA7	7E0AA8	var	obj1_target	2	verified	203	12			
+7E0AA9	7E0AAA	var	obj1_prev_target	2	verified	9	12			
+7E0AAB	7E0AAD	var	obj1_AB	3	verified	16	44	7E0AAC obj1_state_callback		
+7E0AAE	7E0AAF	var	obj1_disp_ptr	2	verified	9	11			
+7E0AB0	7E0AB0	buf	buf_7E0AB0	1	verified	0	3	7E0AB0 obj1_clear_only_b0		
+7E0AB1	7E0AB2	var	obj1_held_cell_ptr	2	verified	2	4			
+7E0AB3	7E0AB3	var	obj1_held_cell_bank	1	verified	2	4			
+7E0AB4	7E0AB5	var	obj1_side_override	2	verified	5	11			
+7E0AB6	7E0AB7	var	obj1_hit_state	2	verified	24	15			
+7E0AB8	7E0AB9	var	obj1_hit_seen	2	verified	3	13			
+7E0ABA	7E0ABA	var	obj1_ground_flag	1	verified	10	6			
+7E0ABB	7E0ABB	var	obj1_ground_timer	1	verified	2	8			
+7E0ABC	7E0ABD	var	obj1_result_face	2	verified	20	12			
+7E0ABE	7E0ABF	var	obj1_held_item	2	verified	47	6			
+7E0AC0	7E0AC1	var	obj1_attach_root	2	verified	1	4			
+7E0AC2	7E0AC2	var	obj1_attach_root_bank	1	verified	1	4			
+7E0AC3	7E0AC5	var	obj1_held_type	3	verified	25	11	7E0AC4 obj1_stun_flag		
+7E0AC6	7E0AC7	var	obj1_ai_subphase	2	verified	13	11			
+7E0AC8	7E0AC9	var	obj1_goal_x	2	verified	21	26			
+7E0ACA	7E0ACB	var	obj1_goal_depth	2	verified	9	21			
+7E0ACC	7E0ACD	var	obj1_goal_win_x	2	verified	11	24			
+7E0ACE	7E0ACF	var	obj1_goal_win_depth	2	verified	3	11			
+7E0AD0	7E0AD0	var	obj1_pin_target	1	verified	3	15			
+7E0AD1	7E0AD1	var	obj1_loser_mark	1	verified	18	7			
+7E0AD2	7E0AD2	var	obj1_anim_end_flag	1	verified	2	5			
+7E0AD3	7E0AD5	var	obj1_coin_flip	3	verified	29	8	7E0AD4 obj1_state_props		
+7E0AD6	7E0ADB	var	obj1_D6	6	verified	114	85	7E0AD9 obj1_state_entry, 7E0ADA obj1_ai_params		
+7E0ADC	7E0ADD	var	obj1_ai_param_b	2	verified	13	12			
+7E0ADE	7E0ADF	var	obj1_ai_param_c	2	verified	7	8			
+7E0AE0	7E0AE1	var	obj1_ai_param_d	2	verified	3	7			
+7E0AE2	7E0AE7	var	obj1_ai_timer	6	verified	29	24			
+7E0AE8	7E0AE8	var	obj1_team_ai_flag	1	verified	5	11			
+7E0AE9	7E0AF1	var	obj1_ai_policy_flags	9	verified	23	16	7E0AEA obj1_ai_policy_ptr		
+7E0AF2	7E0AF3	var	obj1_foe_b	2	verified	3	4			
+7E0AF4	7E0AF5	var	obj1_link_a	2	verified	1	8			
+7E0AF6	7E0AF7	var	obj1_link_b	2	verified	1	6			
+7E0AF8	7E0AF9	var	obj1_attach_peer	2	verified	3	4			
+7E0AFA	7E0AFA	var	obj1_hit_mod_a	1	verified	8	11			
+7E0AFB	7E0AFB	var	obj1_hit_mod_b	1	verified	7	10			
+7E0AFC	7E0AFE	var	obj1_flash_phase	3	verified	6	16	7E0AFD obj1_flash_timer		
+7E0AFF	7E0B40	buf	buf_7E0AFF	66	verified	93	111	7E0B20 obj1_push_x		
+7E0B41	7E0B41	var	obj1_141	1	verified	2	6			
+7E0B42	7E0B43	buf	buf_7E0B42	2	verified	2	4	7E0B42 obj1_aux_box_extent		
+7E0B44	7E0B45	var	obj1_partner_state	2	verified	4	6			
+7E0B46	7E0B51	buf	buf_7E0B46	12	verified	13	19	7E0B4F obj1_pending_damage		
+7E0B52	7E0B52	var	obj1_outside_flag	1	verified	6	9			
+7E0B53	7E0B6E	buf	buf_7E0B53	28	verified	40	80	7E0B5E obj1_give_up, 7E0B5F obj1_outside_dive, 7E0B60 obj1_outside_hold, 7E0B63 obj1_damage_dealt		
+7E0B6F	7E0B70	var	obj1_x_residual	2	verified	1	4			
+7E0B71	7E0B72	var	obj1_y_residual	2	verified	1	4			
+7E0B73	7E0B86	buf	obj_slot1_f173	20	verified	47	37	7E0B7A obj1_walk_release_timer	20 bytes = slot 1 (0A00) fields +173..+186 (the same fields as 0973 one slot later; +186 = script timer copy per notes)	plausible
+7E0B87	7E0B87	var	obj1_script_request	1	verified	3	8			
+7E0B88	7E0BDA	buf	buf_7E0B88	83	verified	123	78	7E0B88 obj1_cmd_rotation, 7E0B8D obj1_body_radii, 7E0BD9 obj1_tile_request, 7E0BDA obj1_hud_score_redraw		
+7E0BDB	7E0BDB	var	obj1_hud_bar	1	verified	5	7			
+7E0BDC	7E0BDC	var	obj1_hud_bar_prev	1	verified	2	5			
+7E0BDD	7E0BDD	buf	buf_7E0BDD	1	verified	0	3	7E0BDD obj1_clear_only_1dd		
+7E0BDE	7E0BDF	var	obj1_player_number	2	verified	11	6			
+7E0BE0	7E0BE3	buf	buf_7E0BE0	4	verified	1	6	7E0BE0 obj1_hud_clear_words		
+7E0BE4	7E0BE4	var	obj1_score	1	verified	8	7			
+7E0BE5	7E0BEF	buf	buf_7E0BE5	11	verified	17	18	7E0BE5 obj1_score_b1, 7E0BE6 obj1_score_b2, 7E0BE8 obj1_score_save, 7E0BED obj1_wins		
+7E0BF0	7E0BF1	var	obj1_hud_job	2	verified	5	14			
+7E0BF2	7E0BF2	var	obj1_continue_digit	1	verified	5	13			
+7E0BF3	7E0BFF	buf	buf_7E0BF3	13	verified	2	9	7E0BF3 obj1_continue_char, 7E0BF6 obj1_continue_pads		
+7E0C00	7E0C02	var	obj2_active	3	verified	135	16			
+7E0C03	7E0C04	var	obj2_char_state_offset	2	verified	123	120			
+7E0C05	7E0C06	var	obj2_tile_base	2	verified	11	7			
+7E0C07	7E0C08	var	obj2_screen_x	2	verified	7	6			
+7E0C09	7E0C0D	var	obj2_screen_y	5	verified	122	55			
+7E0C0E	7E0C14	var	obj2_frame_cell	7	verified	222	80	7E0C0F obj2_x_offset, 7E0C10 obj2_y_offset		
+7E0C15	7E0C18	var	obj2_height32	4	verified	59	46			
+7E0C19	7E0C1C	var	obj2_depth32	4	verified	162	62			
+7E0C1D	7E0C20	var	obj2_vx	4	verified	51	144			
+7E0C21	7E0C22	var	obj2_vdepth	2	verified	9	55			
+7E0C23	7E0C24	var	obj2_script	2	verified	11	8			
+7E0C25	7E0C25	var	obj2_script_bank	1	verified	3	5			
+7E0C26	7E0C2B	var	obj2_step	6	verified	190	133			
+7E0C2C	7E0C2D	var	obj2_next_state	2	verified	218	270			
+7E0C2E	7E0C2F	var	obj2_div_quot_hi	2	verified	7	10			
+7E0C30	7E0C31	var	obj2_ptr_scratch	2	verified	36	28			
+7E0C32	7E0C33	var	obj2_ptr_scratch_bank	2	verified	14	9			
+7E0C34	7E0C35	var	obj2_angle_py	2	verified	97	127			
+7E0C36	7E0C37	var	obj2_div_rem_hi	2	verified	3	9			
+7E0C38	7E0C3B	var	obj2_dist_slot	4	verified	17	16			
+7E0C3C	7E0C3F	var	obj2_angle_ox	4	verified	78	114			
+7E0C40	7E0C41	var	obj2_work_40	2	verified	21	11			
+7E0C42	7E0C43	var	obj2_throw_deferred	2	verified	9	15			
+7E0C44	7E0C45	var	obj2_angle_oy	2	verified	33	40			
+7E0C46	7E0C47	var	obj2_lying_depth_gap	2	verified	2	6			
+7E0C48	7E0C48	var	obj2_slot_index	1	verified	8	7			
+7E0C49	7E0C4A	var	obj2_last_state	2	verified	7	5			
+7E0C4B	7E0C4D	var	obj2_frame_lo	3	verified	10	10			
+7E0C4E	7E0C4F	var	obj2_gfx_table	2	verified	1	5			
+7E0C50	7E0C50	var	obj2_chunk_request	1	verified	3	6			
+7E0C51	7E0C52	var	obj2_palette_root	2	verified	1	5			
+7E0C53	7E0C53	var	obj2_palette_root_bank	1	verified	1	5			
+7E0C54	7E0C54	var	obj2_palette_variant	1	verified	2	10			
+7E0C55	7E0C56	var	obj2_script_table	2	verified	2	5			
+7E0C57	7E0C58	var	obj2_frame_table	2	verified	4	5			
+7E0C59	7E0C59	var	obj2_frame_table_bank	1	verified	4	5			
+7E0C5A	7E0C5B	var	obj2_motion_params	2	verified	25	5			
+7E0C5C	7E0C5E	var	obj2_5C	3	verified	75	6	7E0C5D obj2_char_block		
+7E0C5F	7E0C60	var	obj2_char_block_bank	2	verified	17	6			
+7E0C61	7E0C61	buf	buf_7E0C61	1	verified	3	4	7E0C61 obj2_reach_hi		
+7E0C62	7E0C63	var	obj2_disp_depth	2	verified	2	22			
+7E0C64	7E0C65	var	obj2_attr_base	2	verified	2	5			
+7E0C66	7E0C67	var	obj2_box_geo	2	verified	19	5			
+7E0C68	7E0C69	var	obj2_box_attr	2	verified	12	5			
+7E0C6A	7E0C6A	var	obj2_result_ready	1	verified	1	9			
+7E0C6B	7E0C6E	buf	buf_7E0C6B	4	verified	0	4	7E0C6B obj2_clear_only_6b		
+7E0C6F	7E0C70	var	obj2_side	2	verified	60	12			
+7E0C71	7E0C73	var	obj2_floor_lift	3	verified	21	15			
+7E0C74	7E0C75	var	obj2_disp_h	2	verified	7	16			
+7E0C76	7E0C76	var	obj2_present	1	verified	9	8			
+7E0C77	7E0C78	var	obj2_human	2	verified	38	11			
+7E0C79	7E0C7B	var	obj2_life	3	verified	48	27	7E0C7A obj2_damage_level		
+7E0C7C	7E0C7C	var	obj2_floor_lift_b	1	verified	1	7			
+7E0C7D	7E0C7E	var	obj2_link_state	2	verified	7	13			
+7E0C7F	7E0C7F	var	obj2_link_timer	1	verified	2	11			
+7E0C80	7E0C82	var	obj2_low_life	3	verified	2	9			
+7E0C83	7E0C87	var	obj2_move_stage	5	verified	66	78	7E0C87 obj2_script_variant		
+7E0C88	7E0C8A	var	obj2_dir_latch	3	verified	36	58			
+7E0C8B	7E0C8C	var	obj2_state_frames	2	verified	24	13			
+7E0C8D	7E0C8E	var	obj2_state_frames_b	2	verified	2	10			
+7E0C8F	7E0C90	var	obj2_state_frames_c	2	verified	3	11			
+7E0C91	7E0C92	var	obj2_cmd_input	2	verified	36	42			
+7E0C93	7E0C94	var	obj2_cmd_edges	2	verified	28	32			
+7E0C95	7E0C95	var	obj2_saved_x	1	verified	2	7			
+7E0C96	7E0C97	var	obj2_saved_x_hi	2	verified	4	7			
+7E0C98	7E0C98	var	obj2_saved_h	1	verified	1	7			
+7E0C99	7E0C9A	var	obj2_saved_h_hi	2	verified	2	7			
+7E0C9B	7E0C9B	var	obj2_saved_d	1	verified	2	7			
+7E0C9C	7E0CA4	var	obj2_saved_d_hi	9	verified	45	68	7E0CA4 obj2_bounce_phase		
+7E0CA5	7E0CA6	var	obj2_partner	2	verified	14	5			
+7E0CA7	7E0CA8	var	obj2_target	2	verified	163	13			
+7E0CA9	7E0CAA	var	obj2_prev_target	2	verified	9	13			
+7E0CAB	7E0CAD	var	obj2_AB	3	verified	17	28	7E0CAC obj2_state_callback		
+7E0CAE	7E0CAF	var	obj2_disp_ptr	2	verified	8	9			
+7E0CB0	7E0CB0	buf	buf_7E0CB0	1	verified	0	4	7E0CB0 obj2_clear_only_b0		
+7E0CB1	7E0CB2	var	obj2_held_cell_ptr	2	verified	2	5			
+7E0CB3	7E0CB3	var	obj2_held_cell_bank	1	verified	2	5			
+7E0CB4	7E0CB5	var	obj2_side_override	2	verified	4	7			
+7E0CB6	7E0CB7	var	obj2_hit_state	2	verified	19	8			
+7E0CB8	7E0CB9	var	obj2_hit_seen	2	verified	2	10			
+7E0CBA	7E0CBA	var	obj2_ground_flag	1	verified	11	9			
+7E0CBB	7E0CBB	var	obj2_ground_timer	1	verified	3	11			
+7E0CBC	7E0CBD	var	obj2_result_face	2	verified	16	7			
+7E0CBE	7E0CBF	var	obj2_held_item	2	verified	28	4			
+7E0CC0	7E0CC1	var	obj2_attach_root	2	verified	6	9			
+7E0CC2	7E0CC3	var	obj2_attach_root_bank	2	verified	5	6	7E0CC3 obj2_held_type		
+7E0CC4	7E0CC5	var	obj2_stun_flag	2	verified	23	10			
+7E0CC6	7E0CC7	var	obj2_ai_subphase	2	verified	15	11			
+7E0CC8	7E0CC9	var	obj2_goal_x	2	verified	19	25			
+7E0CCA	7E0CCB	var	obj2_goal_depth	2	verified	13	18			
+7E0CCC	7E0CCD	var	obj2_goal_win_x	2	verified	11	17			
+7E0CCE	7E0CCF	var	obj2_goal_win_depth	2	verified	8	15			
+7E0CD0	7E0CD1	var	obj2_pin_target	2	verified	27	17	7E0CD1 obj2_loser_mark		
+7E0CD2	7E0CDB	var	obj2_anim_end_flag	10	verified	143	132	7E0CD3 obj2_coin_flip, 7E0CD4 obj2_state_props, 7E0CD9 obj2_state_entry, 7E0CDA obj2_ai_params		
+7E0CDC	7E0CDD	var	obj2_ai_param_b	2	verified	18	19			
+7E0CDE	7E0CDF	var	obj2_ai_param_c	2	verified	10	13			
+7E0CE0	7E0CE1	var	obj2_ai_param_d	2	verified	3	8			
+7E0CE2	7E0CE7	var	obj2_ai_timer	6	verified	28	24			
+7E0CE8	7E0CE8	var	obj2_team_ai_flag	1	verified	3	10			
+7E0CE9	7E0CE9	var	obj2_ai_policy_flags	1	verified	4	6			
+7E0CEA	7E0CF1	var	obj2_ai_policy_ptr	8	verified	15	12			
+7E0CF2	7E0CF3	var	obj2_foe_b	2	verified	4	5			
+7E0CF4	7E0CF5	var	obj2_link_a	2	verified	1	9			
+7E0CF6	7E0CF7	var	obj2_link_b	2	verified	0	7			
+7E0CF8	7E0CF9	var	obj2_attach_peer	2	verified	1	4			
+7E0CFA	7E0CFA	var	obj2_hit_mod_a	1	verified	6	10			
+7E0CFB	7E0CFB	var	obj2_hit_mod_b	1	verified	7	11			
+7E0CFC	7E0CFE	var	obj2_flash_phase	3	verified	5	14	7E0CFD obj2_flash_timer		
+7E0CFF	7E0D40	buf	buf_7E0CFF	66	verified	63	78	7E0D20 obj2_push_x		
+7E0D41	7E0D41	var	obj2_141	1	verified	1	4			
+7E0D42	7E0D86	buf	buf_7E0D42	69	verified	84	100	7E0D42 obj2_aux_box_extent, 7E0D44 obj2_partner_state, 7E0D4F obj2_pending_damage, 7E0D52 obj2_outside_flag, 7E0D5E obj2_give_up, 7E0D5F obj2_outside_dive, 7E0D60 obj2_outside_hold, 7E0D63 obj2_damage_dealt, 7E0D6F obj2_x_residual, 7E0D71 obj2_y_residual, 7E0D7A obj2_walk_release_timer		
+7E0D87	7E0D87	var	obj2_script_request	1	verified	2	6			
+7E0D88	7E0DD8	buf	buf_7E0D88	81	verified	97	70	7E0D88 obj2_cmd_rotation, 7E0D8D obj2_body_radii		
+7E0DD9	7E0DD9	var	obj2_tile_request	1	verified	1	7			
+7E0DDA	7E0DDA	buf	buf_7E0DDA	1	verified	3	6	7E0DDA obj2_hud_score_redraw		
+7E0DDB	7E0DDB	var	obj2_hud_bar	1	verified	4	6			
+7E0DDC	7E0DDC	var	obj2_hud_bar_prev	1	verified	1	5			
+7E0DDD	7E0DDD	buf	buf_7E0DDD	1	verified	0	3	7E0DDD obj2_clear_only_1dd		
+7E0DDE	7E0DDF	var	obj2_player_number	2	verified	9	6			
+7E0DE0	7E0DE3	buf	buf_7E0DE0	4	verified	1	6	7E0DE0 obj2_hud_clear_words		
+7E0DE4	7E0DE4	var	obj2_score	1	verified	8	6			
+7E0DE5	7E0DEF	buf	buf_7E0DE5	11	verified	14	13	7E0DE5 obj2_score_b1, 7E0DE6 obj2_score_b2, 7E0DE8 obj2_score_save, 7E0DED obj2_wins		
+7E0DF0	7E0DF1	var	obj2_hud_job	2	verified	5	14			
+7E0DF2	7E0DF2	var	obj2_continue_digit	1	verified	3	11			
+7E0DF3	7E0DFF	buf	buf_7E0DF3	13	verified	1	8	7E0DF3 obj2_continue_char, 7E0DF6 obj2_continue_pads		
+7E0E00	7E0E02	var	obj3_active	3	verified	142	15			
+7E0E03	7E0E04	var	obj3_char_state_offset	2	verified	134	97			
+7E0E05	7E0E06	var	obj3_tile_base	2	verified	9	6			
+7E0E07	7E0E08	var	obj3_screen_x	2	verified	8	5			
+7E0E09	7E0E0D	var	obj3_screen_y	5	verified	130	44			
+7E0E0E	7E0E14	var	obj3_frame_cell	7	verified	211	70	7E0E0F obj3_x_offset, 7E0E10 obj3_y_offset		
+7E0E15	7E0E18	var	obj3_height32	4	verified	56	41			
+7E0E19	7E0E1C	var	obj3_depth32	4	verified	152	52			
+7E0E1D	7E0E1E	var	obj3_vx	2	verified	22	63			
+7E0E1F	7E0E20	var	obj3_vz	2	verified	21	59			
+7E0E21	7E0E22	var	obj3_vdepth	2	verified	8	43			
+7E0E23	7E0E24	var	obj3_script	2	verified	12	6			
+7E0E25	7E0E25	var	obj3_script_bank	1	verified	4	4			
+7E0E26	7E0E2B	var	obj3_step	6	verified	194	132			
+7E0E2C	7E0E2D	var	obj3_next_state	2	verified	203	259			
+7E0E2E	7E0E2F	var	obj3_div_quot_hi	2	verified	6	9			
+7E0E30	7E0E31	var	obj3_ptr_scratch	2	verified	39	26			
+7E0E32	7E0E33	var	obj3_ptr_scratch_bank	2	verified	17	8			
+7E0E34	7E0E35	var	obj3_angle_py	2	verified	99	126			
+7E0E36	7E0E37	var	obj3_div_rem_hi	2	verified	3	8			
+7E0E38	7E0E3B	var	obj3_dist_slot	4	verified	20	17			
+7E0E3C	7E0E3F	var	obj3_angle_ox	4	verified	83	112			
+7E0E40	7E0E41	var	obj3_work_40	2	verified	21	10			
+7E0E42	7E0E43	var	obj3_throw_deferred	2	verified	9	14			
+7E0E44	7E0E45	var	obj3_angle_oy	2	verified	32	42			
+7E0E46	7E0E47	var	obj3_lying_depth_gap	2	verified	2	5			
+7E0E48	7E0E48	var	obj3_slot_index	1	verified	8	6			
+7E0E49	7E0E4A	var	obj3_last_state	2	verified	6	4			
+7E0E4B	7E0E4D	var	obj3_frame_lo	3	verified	5	6			
+7E0E4E	7E0E4F	var	obj3_gfx_table	2	verified	1	4			
+7E0E50	7E0E50	var	obj3_chunk_request	1	verified	3	5			
+7E0E51	7E0E52	var	obj3_palette_root	2	verified	1	4			
+7E0E53	7E0E53	var	obj3_palette_root_bank	1	verified	1	4			
+7E0E54	7E0E54	var	obj3_palette_variant	1	verified	2	8			
+7E0E55	7E0E56	var	obj3_script_table	2	verified	1	4			
+7E0E57	7E0E58	var	obj3_frame_table	2	verified	4	4			
+7E0E59	7E0E59	var	obj3_frame_table_bank	1	verified	4	4			
+7E0E5A	7E0E5B	var	obj3_motion_params	2	verified	22	4			
+7E0E5C	7E0E5E	var	obj3_5C	3	verified	61	5	7E0E5D obj3_char_block		
+7E0E5F	7E0E60	var	obj3_char_block_bank	2	verified	17	5			
+7E0E61	7E0E61	buf	buf_7E0E61	1	verified	3	3	7E0E61 obj3_reach_hi		
+7E0E62	7E0E63	var	obj3_disp_depth	2	verified	2	15			
+7E0E64	7E0E65	var	obj3_attr_base	2	verified	2	4			
+7E0E66	7E0E67	var	obj3_box_geo	2	verified	19	4			
+7E0E68	7E0E69	var	obj3_box_attr	2	verified	12	4			
+7E0E6A	7E0E6A	var	obj3_result_ready	1	verified	1	8			
+7E0E6B	7E0E6E	buf	buf_7E0E6B	4	verified	0	3	7E0E6B obj3_clear_only_6b		
+7E0E6F	7E0E70	var	obj3_side	2	verified	64	11			
+7E0E71	7E0E73	var	obj3_floor_lift	3	verified	22	16			
+7E0E74	7E0E75	var	obj3_disp_h	2	verified	9	19			
+7E0E76	7E0E76	var	obj3_present	1	verified	9	6			
+7E0E77	7E0E78	var	obj3_human	2	verified	40	10			
+7E0E79	7E0E7B	var	obj3_life	3	verified	50	27	7E0E7A obj3_damage_level		
+7E0E7C	7E0E7C	var	obj3_floor_lift_b	1	verified	1	5			
+7E0E7D	7E0E7E	var	obj3_link_state	2	verified	10	17			
+7E0E7F	7E0E7F	var	obj3_link_timer	1	verified	2	16			
+7E0E80	7E0E82	var	obj3_low_life	3	verified	2	8			
+7E0E83	7E0E86	var	obj3_move_stage	4	verified	55	56			
+7E0E87	7E0E87	var	obj3_script_variant	1	verified	1	9			
+7E0E88	7E0E8A	var	obj3_dir_latch	3	verified	42	60			
+7E0E8B	7E0E8C	var	obj3_state_frames	2	verified	19	13			
+7E0E8D	7E0E8E	var	obj3_state_frames_b	2	verified	2	9			
+7E0E8F	7E0E90	var	obj3_state_frames_c	2	verified	3	10			
+7E0E91	7E0E92	var	obj3_cmd_input	2	verified	35	40			
+7E0E93	7E0E94	var	obj3_cmd_edges	2	verified	19	31			
+7E0E95	7E0E95	var	obj3_saved_x	1	verified	2	6			
+7E0E96	7E0E97	var	obj3_saved_x_hi	2	verified	3	6			
+7E0E98	7E0E98	var	obj3_saved_h	1	verified	1	6			
+7E0E99	7E0E9A	var	obj3_saved_h_hi	2	verified	1	6			
+7E0E9B	7E0E9B	var	obj3_saved_d	1	verified	2	6			
+7E0E9C	7E0EA3	var	obj3_saved_d_hi	8	verified	50	65			
+7E0EA4	7E0EA4	var	obj3_bounce_phase	1	verified	1	7			
+7E0EA5	7E0EA6	var	obj3_partner	2	verified	14	4			
+7E0EA7	7E0EA8	var	obj3_target	2	verified	180	11			
+7E0EA9	7E0EAA	var	obj3_prev_target	2	verified	9	11			
+7E0EAB	7E0EAD	var	obj3_AB	3	verified	15	34	7E0EAC obj3_state_callback		
+7E0EAE	7E0EAF	var	obj3_disp_ptr	2	verified	8	11			
+7E0EB0	7E0EB0	buf	buf_7E0EB0	1	verified	0	3	7E0EB0 obj3_clear_only_b0		
+7E0EB1	7E0EB2	var	obj3_held_cell_ptr	2	verified	2	4			
+7E0EB3	7E0EB3	var	obj3_held_cell_bank	1	verified	2	4			
+7E0EB4	7E0EB5	var	obj3_side_override	2	verified	2	6			
+7E0EB6	7E0EB7	var	obj3_hit_state	2	verified	22	11			
+7E0EB8	7E0EB9	var	obj3_hit_seen	2	verified	2	10			
+7E0EBA	7E0EBA	var	obj3_ground_flag	1	verified	11	8			
+7E0EBB	7E0EBB	var	obj3_ground_timer	1	verified	3	7			
+7E0EBC	7E0EBD	var	obj3_result_face	2	verified	16	6			
+7E0EBE	7E0EBF	var	obj3_held_item	2	verified	27	3			
+7E0EC0	7E0EC1	var	obj3_attach_root	2	verified	0	4			
+7E0EC2	7E0EC2	var	obj3_attach_root_bank	1	verified	0	4			
+7E0EC3	7E0EC3	buf	buf_7E0EC3	1	verified	0	3	7E0EC3 obj3_held_type		
+7E0EC4	7E0EC5	var	obj3_stun_flag	2	verified	21	7			
+7E0EC6	7E0EC7	var	obj3_ai_subphase	2	verified	11	9			
+7E0EC8	7E0EC9	var	obj3_goal_x	2	verified	18	23			
+7E0ECA	7E0ECB	var	obj3_goal_depth	2	verified	8	18			
+7E0ECC	7E0ECD	var	obj3_goal_win_x	2	verified	4	16			
+7E0ECE	7E0ECF	var	obj3_goal_win_depth	2	verified	1	7			
+7E0ED0	7E0ED0	var	obj3_pin_target	1	verified	3	14			
+7E0ED1	7E0ED1	var	obj3_loser_mark	1	verified	17	6			
+7E0ED2	7E0ED2	var	obj3_anim_end_flag	1	verified	1	4			
+7E0ED3	7E0ED5	var	obj3_coin_flip	3	verified	21	6	7E0ED4 obj3_state_props		
+7E0ED6	7E0EDB	var	obj3_D6	6	verified	96	71	7E0ED9 obj3_state_entry, 7E0EDA obj3_ai_params		
+7E0EDC	7E0EDD	var	obj3_ai_param_b	2	verified	13	12			
+7E0EDE	7E0EDF	var	obj3_ai_param_c	2	verified	8	9			
+7E0EE0	7E0EE1	var	obj3_ai_param_d	2	verified	3	7			
+7E0EE2	7E0EE7	var	obj3_ai_timer	6	verified	28	24			
+7E0EE8	7E0EE8	var	obj3_team_ai_flag	1	verified	3	9			
+7E0EE9	7E0EE9	var	obj3_ai_policy_flags	1	verified	5	6			
+7E0EEA	7E0EF1	var	obj3_ai_policy_ptr	8	verified	14	13			
+7E0EF2	7E0EF3	var	obj3_foe_b	2	verified	3	4			
+7E0EF4	7E0EF5	var	obj3_link_a	2	verified	1	8			
+7E0EF6	7E0EF7	var	obj3_link_b	2	verified	1	6			
+7E0EF8	7E0EF9	var	obj3_attach_peer	2	verified	1	3			
+7E0EFA	7E0EFA	var	obj3_hit_mod_a	1	verified	4	9			
+7E0EFB	7E0EFB	var	obj3_hit_mod_b	1	verified	7	10			
+7E0EFC	7E0EFE	var	obj3_flash_phase	3	verified	6	11	7E0EFD obj3_flash_timer		
+7E0EFF	7E0F40	buf	buf_7E0EFF	66	verified	70	87	7E0F20 obj3_push_x		
+7E0F41	7E0F41	var	obj3_141	1	verified	1	4			
+7E0F42	7E0F86	buf	buf_7E0F42	69	verified	94	113	7E0F42 obj3_aux_box_extent, 7E0F44 obj3_partner_state, 7E0F4F obj3_pending_damage, 7E0F52 obj3_outside_flag, 7E0F5E obj3_give_up, 7E0F5F obj3_outside_dive, 7E0F60 obj3_outside_hold, 7E0F63 obj3_damage_dealt, 7E0F6F obj3_x_residual, 7E0F71 obj3_y_residual, 7E0F7A obj3_walk_release_timer		
+7E0F87	7E0F87	var	obj3_script_request	1	verified	2	7			
+7E0F88	7E0FDA	buf	buf_7E0F88	83	verified	101	71	7E0F88 obj3_cmd_rotation, 7E0F8D obj3_body_radii, 7E0FD9 obj3_tile_request, 7E0FDA obj3_hud_score_redraw		
+7E0FDB	7E0FDB	var	obj3_hud_bar	1	verified	4	6			
+7E0FDC	7E0FDC	var	obj3_hud_bar_prev	1	verified	1	5			
+7E0FDD	7E0FDD	buf	buf_7E0FDD	1	verified	0	3	7E0FDD obj3_clear_only_1dd		
+7E0FDE	7E0FDF	var	obj3_player_number	2	verified	8	6			
+7E0FE0	7E0FE3	buf	buf_7E0FE0	4	verified	1	6	7E0FE0 obj3_hud_clear_words		
+7E0FE4	7E0FE4	var	obj3_score	1	verified	8	6			
+7E0FE5	7E0FEF	buf	buf_7E0FE5	11	verified	14	13	7E0FE5 obj3_score_b1, 7E0FE6 obj3_score_b2, 7E0FE8 obj3_score_save, 7E0FED obj3_wins		
+7E0FF0	7E0FF1	var	obj3_hud_job	2	verified	5	14			
+7E0FF2	7E0FF2	var	obj3_continue_digit	1	verified	3	11			
+7E0FF3	7E0FFF	buf	buf_7E0FF3	13	verified	1	8	7E0FF3 obj3_continue_char, 7E0FF6 obj3_continue_pads		
+7E1000	7E1000	var	item_slots	1	verified	7	7			
+7E1001	7E1002	var	item_slots_1	2	verified	13	5			
+7E1003	7E1003	var	item_slots_3	1	verified	8	14			
+7E1004	7E1004	buf	item_slots_4	1	verified	0	4			
+7E1005	7E1005	var	item_slots_5	1	verified	2	5			
+7E1006	7E1006	var	item_slots_6	1	verified	4	7			
+7E1007	7E1008	var	item_slots_7	2	verified	1	5			
+7E1009	7E100B	var	item_slots_9	3	verified	7	6			
+7E100C	7E100D	var	item_slots_C	2	verified	1	5			
+7E100E	7E100E	var	item_slots_E	1	verified	1	5			
+7E100F	7E1011	buf	item_slots_F	3	verified	0	4			
+7E1012	7E1014	var	item_slots_12	3	verified	11	9			
+7E1015	7E1018	var	item_slots_15	4	verified	8	12			
+7E1019	7E101A	buf	item_slots_19	2	verified	0	4			
+7E101B	7E101C	var	item_slots_1B	2	verified	10	6			
+7E101D	7E101E	var	item_slots_1D	2	verified	1	6			
+7E101F	7E1020	var	item_slots_1F	2	verified	3	7			
+7E1021	7E1022	var	item_slots_21	2	verified	1	5			
+7E1023	7E1024	var	item_slots_23	2	verified	4	5			
+7E1025	7E1025	var	item_slots_25	1	verified	0	5			
+7E1026	7E1026	var	item_slots_26	1	verified	0	5			
+7E1027	7E1027	var	item_slots_27	1	verified	0	5			
+7E1028	7E1029	var	item_slots_28	2	verified	1	5			
+7E102A	7E102A	var	item_slots_2A	1	verified	1	5			
+7E102B	7E102B	buf	item_slots_2B	1	verified	0	4			
+7E102C	7E102C	var	item_slots_2C	1	verified	2	7			
+7E102D	7E102D	buf	item_slots_2D	1	verified	0	4			
+7E102E	7E102F	var	item_slots_2E	2	verified	1	5			
+7E1030	7E1031	var	item_slots_30	2	verified	7	6			
+7E1032	7E1033	var	item_slots_32	2	verified	3	5			
+7E1034	7E1035	var	item_slots_34	2	verified	2	6			
+7E1036	7E1037	var	item_slots_36	2	verified	1	5			
+7E1038	7E103B	buf	item_slots_38	4	verified	2	8			
+7E103C	7E103C	var	item_slots_3C	1	verified	4	12			
+7E103D	7E103D	var	item_slots_3D	1	verified	3	9			
+7E103E	7E103F	var	item_slots_3E	2	verified	7	7			
+7E1040	7E1041	var	item_slots_40	2	verified	4	6			
+7E1042	7E1042	var	item_slots_42	1	verified	4	6			
+7E1043	7E104A	buf	item_slots_43	8	verified	0	4			
+7E104B	7E104B	var	item_slots_4B	1	verified	2	5			
+7E104C	7E104C	buf	item_slots_4C	1	verified	0	4			
+7E104D	7E104D	var	item_slots_4D	1	verified	0	5			
+7E104E	7E104F	buf	item_slots_4E	2	verified	0	4			
+7E1050	7E1051	var	item_slots_50	2	verified	2	5			
+7E1052	7E1053	var	item_slots_52	2	verified	2	5			
+7E1054	7E1055	var	item_slots_54	2	verified	1	5			
+7E1056	7E1057	var	item_slots_56	2	verified	1	5			
+7E1058	7E106E	buf	item_slots_58	23	verified	0	4			
+7E106F	7E1070	var	item_slots_6F	2	verified	9	7			
+7E1071	7E1072	var	item_slots_71	2	verified	1	4			
+7E1073	7E1075	buf	item_slots_73	3	verified	0	4			
+7E1076	7E1076	var	item_slots_76	1	verified	1	6			
+7E1077	7E1078	buf	item_slots_77	2	verified	0	4			
+7E1079	7E107A	var	item_slots_79	2	verified	9	6			
+7E107B	7E107F	buf	item_slots_7B	5	verified	0	4			
+7E1080	7E1080	var	item_slots_80	1	verified	7	6			
+7E1081	7E1081	var	item_slots_81	1	verified	5	5			
+7E1082	7E1082	buf	item_slots_82	1	verified	0	4			
+7E1083	7E1083	var	item_slots_83	1	verified	2	6			
+7E1084	7E1084	buf	item_slots_84	1	verified	0	4			
+7E1085	7E1085	var	item_slots_85	1	verified	0	5			
+7E1086	7E1086	var	item_slots_86	1	verified	2	7			
+7E1087	7E1088	var	item_slots_87	2	verified	0	5			
+7E1089	7E108A	var	item_slots_89	2	verified	0	5			
+7E108B	7E108B	buf	item_slots_8B	1	verified	0	4			
+7E108C	7E108D	var	item_slots_8C	2	verified	0	5			
+7E108E	7E108E	var	item_slots_8E	1	verified	0	5			
+7E108F	7E1092	buf	item_slots_8F	4	verified	0	4			
+7E1093	7E1094	var	item_slots_93	2	verified	2	5			
+7E1095	7E1096	buf	item_slots_95	2	verified	0	4			
+7E1097	7E1098	var	item_slots_97	2	verified	1	5			
+7E1099	7E109A	buf	item_slots_99	2	verified	0	4			
+7E109B	7E109C	var	item_slots_9B	2	verified	2	5			
+7E109D	7E10A2	buf	item_slots_9D	6	verified	0	4			
+7E10A3	7E10A4	var	item_slots_A3	2	verified	4	5			
+7E10A5	7E10A5	var	item_slots_A5	1	verified	0	5			
+7E10A6	7E10A6	var	item_slots_A6	1	verified	0	5			
+7E10A7	7E10A7	var	item_slots_A7	1	verified	0	5			
+7E10A8	7E10B3	buf	item_slots_A8	12	verified	0	4			
+7E10B4	7E10B5	var	item_slots_B4	2	verified	1	5			
+7E10B6	7E10BB	buf	item_slots_B6	6	verified	1	8			
+7E10BC	7E10BC	var	item_slots_BC	1	verified	1	6			
+7E10BD	7E10CA	buf	item_slots_BD	14	verified	3	7			
+7E10CB	7E10CB	var	item_slots_CB	1	verified	2	5			
+7E10CC	7E10CC	buf	item_slots_CC	1	verified	0	4			
+7E10CD	7E10CD	var	item_slots_CD	1	verified	0	5			
+7E10CE	7E10EE	buf	item_slots_CE	33	verified	0	4			
+7E10EF	7E10F0	var	item_slots_EF	2	verified	3	5			
+7E10F1	7E10F2	var	item_slots_F1	2	verified	1	4			
+7E10F3	7E10F5	buf	item_slots_F3	3	verified	0	4			
+7E10F6	7E10F6	var	item_slots_F6	1	verified	1	6			
+7E10F7	7E10F8	buf	item_slots_F7	2	verified	0	4			
+7E10F9	7E10F9	var	item_slots_F9	1	verified	1	5			
+7E10FA	7E10FF	buf	item_slots_FA	6	verified	0	4			
+7E1100	7E1100	var	item_slots_100	1	verified	5	4			
+7E1101	7E116E	buf	item_slots_101	110	verified	2	4			
+7E116F	7E1170	var	item_slots_16F	2	verified	1	4			
+7E1171	7E117F	buf	item_slots_171	15	verified	0	4			
+7E1180	7E1180	var	item_slots_180	1	verified	5	4			
+7E1181	7E11EE	buf	item_slots_181	110	verified	2	4			
+7E11EF	7E11F0	var	item_slots_1EF	2	verified	1	4			
+7E11F1	7E11FF	buf	item_slots_1F1	15	verified	0	4			
+7E1200	7E1201	var	pool0_active	2	verified	18	35	7E1201 pool0_type		
+7E1202	7E1203	var	pool0_param	2	verified	35	36	7E1203 pool0_state		
+7E1204	7E1205	var	pool0_04	2	verified	3	7	7E1205 pool0_oam_attr		
+7E1206	7E120B	var	pool0_oam_flags	6	verified	16	56			
+7E120C	7E120D	var	pool0_frame_ptr	2	verified	3	7			
+7E120E	7E120F	var	pool0_frame_bank	2	verified	3	7			
+7E1210	7E1210	buf	pool_slots_10	1	verified	0	5			
+7E1211	7E1211	var	pool0_work_11	1	verified	3	9			
+7E1212	7E1214	var	pool0_x	3	verified	10	15	7E1213 pool0_x_word		
+7E1215	7E1215	var	pool0_work_15	1	verified	3	8			
+7E1216	7E1219	var	pool0_height	4	verified	4	9	7E1217 pool0_y_word		
+7E121A	7E121A	buf	pool_slots_1A	1	verified	0	5			
+7E121B	7E121C	var	pool0_sort_depth	2	verified	3	10			
+7E121D	7E121E	var	pool0_vx	2	verified	3	8			
+7E121F	7E121F	var	pool0_vz	1	verified	1	7			
+7E1220	7E1222	buf	pool_slots_20	3	verified	0	5	7E1220 pool0_show_parity		
+7E1223	7E1224	var	pool0_script	2	verified	4	7			
+7E1225	7E1225	buf	pool_slots_25	1	verified	0	5			
+7E1226	7E1226	var	pool0_step	1	verified	4	9			
+7E1227	7E1227	var	pool0_step_timer	1	verified	4	11			
+7E1228	7E1229	var	pool0_owner	2	verified	3	7			
+7E122A	7E122B	buf	pool_slots_2A	2	verified	0	5	7E122A pool0_intensity_prev		
+7E122C	7E122D	var	pool0_work_2c	2	verified	7	10			
+7E122E	7E1233	buf	pool_slots_2E	6	verified	0	5	7E122E pool0_life_timer, 7E1230 pool0_work_30, 7E1231 pool0_local_31, 7E1232 pool0_work_32		
+7E1234	7E1235	var	pool0_screen_y_bias	2	verified	1	7			
+7E1236	7E123D	buf	pool_slots_36	8	verified	0	5	7E1236 pool0_local_36, 7E1237 pool0_local_37		
+7E123E	7E123F	var	pool0_draw_list	2	verified	1	6			
+7E1240	7E1241	var	pool1_active	2	verified	18	35	7E1241 pool1_type		
+7E1242	7E1243	var	pool1_param	2	verified	34	31	7E1243 pool1_state		
+7E1244	7E1245	var	pool1_04	2	verified	3	10	7E1245 pool1_oam_attr		
+7E1246	7E124B	var	pool1_oam_flags	6	verified	13	54			
+7E124C	7E124D	var	pool1_frame_ptr	2	verified	3	7			
+7E124E	7E124F	var	pool1_frame_bank	2	verified	3	7			
+7E1250	7E1250	buf	pool_slots_50	1	verified	0	5			
+7E1251	7E1251	var	pool1_work_11	1	verified	2	7			
+7E1252	7E1254	var	pool1_x	3	verified	10	15	7E1253 pool1_x_word		
+7E1255	7E1255	var	pool1_work_15	1	verified	3	8			
+7E1256	7E1259	var	pool1_height	4	verified	5	10	7E1257 pool1_y_word		
+7E125A	7E125A	buf	pool_slots_5A	1	verified	0	5			
+7E125B	7E125C	var	pool1_sort_depth	2	verified	3	9			
+7E125D	7E125E	var	pool1_vx	2	verified	3	8			
+7E125F	7E125F	var	pool1_vz	1	verified	1	7			
+7E1260	7E1262	buf	pool_slots_60	3	verified	0	5	7E1260 pool1_show_parity		
+7E1263	7E1264	var	pool1_script	2	verified	4	7			
+7E1265	7E1265	buf	pool_slots_65	1	verified	0	5			
+7E1266	7E1266	var	pool1_step	1	verified	3	6			
+7E1267	7E1267	var	pool1_step_timer	1	verified	2	7			
+7E1268	7E1269	var	pool1_owner	2	verified	4	8			
+7E126A	7E126B	buf	pool_slots_6A	2	verified	0	5	7E126A pool1_intensity_prev		
+7E126C	7E126D	var	pool1_work_2c	2	verified	5	8			
+7E126E	7E1273	buf	pool_slots_6E	6	verified	0	5	7E126E pool1_life_timer, 7E1270 pool1_work_30, 7E1271 pool1_local_31, 7E1272 pool1_work_32		
+7E1274	7E1275	var	pool1_screen_y_bias	2	verified	1	7			
+7E1276	7E127D	buf	pool_slots_76	8	verified	0	5	7E1276 pool1_local_36, 7E1277 pool1_local_37		
+7E127E	7E127F	var	pool1_draw_list	2	verified	1	6			
+7E1280	7E1280	var	pool2_active	1	verified	12	15			
+7E1281	7E1281	var	pool2_type	1	verified	2	14			
+7E1282	7E1282	var	pool2_param	1	verified	14	15			
+7E1283	7E1283	var	pool2_state	1	verified	6	17			
+7E1284	7E1284	buf	pool_slots_84	1	verified	0	5			
+7E1285	7E1285	var	pool2_oam_attr	1	verified	2	7			
+7E1286	7E1286	var	pool2_oam_flags	1	verified	2	12			
+7E1287	7E1288	var	pool2_screen_x	2	verified	2	16			
+7E1289	7E128A	var	pool2_screen_y	2	verified	2	14			
+7E128B	7E128B	buf	pool_slots_8B	1	verified	2	5			
+7E128C	7E128D	var	pool2_frame_ptr	2	verified	2	6			
+7E128E	7E128E	var	pool2_frame_bank	1	verified	2	6			
+7E128F	7E1290	buf	pool_slots_8F	2	verified	0	5			
+7E1291	7E1291	var	pool2_work_11	1	verified	2	7			
+7E1292	7E1294	var	pool2_x	3	verified	10	15	7E1293 pool2_x_word		
+7E1295	7E1295	var	pool2_work_15	1	verified	3	8			
+7E1296	7E1296	buf	pool_slots_96	1	verified	0	5			
+7E1297	7E1299	var	pool2_y_word	3	verified	3	8			
+7E129A	7E129A	buf	pool_slots_9A	1	verified	0	5			
+7E129B	7E129C	var	pool2_sort_depth	2	verified	2	10			
+7E129D	7E129E	var	pool2_vx	2	verified	3	8			
+7E129F	7E129F	var	pool2_vz	1	verified	1	7			
+7E12A0	7E12A2	buf	pool_slots_A0	3	verified	0	5	7E12A0 pool2_show_parity		
+7E12A3	7E12A4	var	pool2_script	2	verified	4	7			
+7E12A5	7E12A5	buf	pool_slots_A5	1	verified	0	5			
+7E12A6	7E12A6	var	pool2_step	1	verified	2	6			
+7E12A7	7E12A7	var	pool2_step_timer	1	verified	1	7			
+7E12A8	7E12A9	var	pool2_owner	2	verified	4	8			
+7E12AA	7E12AB	buf	pool_slots_AA	2	verified	0	5	7E12AA pool2_intensity_prev		
+7E12AC	7E12AD	var	pool2_work_2c	2	verified	5	7			
+7E12AE	7E12B3	buf	pool_slots_AE	6	verified	0	5	7E12AE pool2_life_timer, 7E12B0 pool2_work_30, 7E12B1 pool2_local_31, 7E12B2 pool2_work_32		
+7E12B4	7E12B5	var	pool2_screen_y_bias	2	verified	1	7			
+7E12B6	7E12BD	buf	pool_slots_B6	8	verified	0	5	7E12B6 pool2_local_36, 7E12B7 pool2_local_37		
+7E12BE	7E12BF	var	pool2_draw_list	2	verified	1	6			
+7E12C0	7E12C0	var	pool3_active	1	verified	13	16			
+7E12C1	7E12C1	var	pool3_type	1	verified	2	15			
+7E12C2	7E12C2	var	pool3_param	1	verified	16	16			
+7E12C3	7E12C3	var	pool3_state	1	verified	8	19			
+7E12C4	7E12C4	buf	pool_slots_C4	1	verified	0	5			
+7E12C5	7E12C6	var	pool3_oam_attr	2	verified	5	14	7E12C6 pool3_oam_flags		
+7E12C7	7E12C8	var	pool3_screen_x	2	verified	2	15			
+7E12C9	7E12CA	var	pool3_screen_y	2	verified	2	14			
+7E12CB	7E12CB	buf	pool_slots_CB	1	verified	2	5			
+7E12CC	7E12CD	var	pool3_frame_ptr	2	verified	2	6			
+7E12CE	7E12CE	var	pool3_frame_bank	1	verified	2	6			
+7E12CF	7E12D0	buf	pool_slots_CF	2	verified	0	5			
+7E12D1	7E12D1	var	pool3_work_11	1	verified	3	9			
+7E12D2	7E12D4	var	pool3_x	3	verified	10	15	7E12D3 pool3_x_word		
+7E12D5	7E12D5	var	pool3_work_15	1	verified	3	8			
+7E12D6	7E12D6	buf	pool_slots_D6	1	verified	0	5			
+7E12D7	7E12D9	var	pool3_y_word	3	verified	3	8			
+7E12DA	7E12DA	buf	pool_slots_DA	1	verified	0	5			
+7E12DB	7E12DC	var	pool3_sort_depth	2	verified	2	11			
+7E12DD	7E12DE	var	pool3_vx	2	verified	3	8			
+7E12DF	7E12DF	var	pool3_vz	1	verified	1	7			
+7E12E0	7E12E0	var	pool3_show_parity	1	verified	1	6			
+7E12E1	7E12E2	buf	pool_slots_E1	2	verified	0	5			
+7E12E3	7E12E4	var	pool3_script	2	verified	4	7			
+7E12E5	7E12E5	buf	pool_slots_E5	1	verified	0	5			
+7E12E6	7E12E6	var	pool3_step	1	verified	1	6			
+7E12E7	7E12E7	var	pool3_step_timer	1	verified	1	7			
+7E12E8	7E12E9	var	pool3_owner	2	verified	4	8			
+7E12EA	7E12EB	buf	pool_slots_EA	2	verified	0	5	7E12EA pool3_intensity_prev		
+7E12EC	7E12ED	var	pool3_work_2c	2	verified	5	7			
+7E12EE	7E12F3	buf	pool_slots_EE	6	verified	0	5	7E12EE pool3_life_timer, 7E12F0 pool3_work_30, 7E12F1 pool3_local_31, 7E12F2 pool3_work_32		
+7E12F4	7E12F5	var	pool3_screen_y_bias	2	verified	1	7			
+7E12F6	7E12FD	buf	pool_slots_F6	8	verified	0	5	7E12F6 pool3_local_36, 7E12F7 pool3_local_37		
+7E12FE	7E12FF	var	pool3_draw_list	2	verified	1	6			
+7E1300	7E1300	var	pool4_active	1	verified	12	15			
+7E1301	7E1301	var	pool4_type	1	verified	2	14			
+7E1302	7E1302	var	pool4_param	1	verified	16	15			
+7E1303	7E1303	var	pool4_state	1	verified	6	18			
+7E1304	7E1304	buf	pool_slots_104	1	verified	0	5			
+7E1305	7E1306	var	pool4_oam_attr	2	verified	5	14	7E1306 pool4_oam_flags		
+7E1307	7E1308	var	pool4_screen_x	2	verified	2	15			
+7E1309	7E130A	var	pool4_screen_y	2	verified	2	14			
+7E130B	7E130B	buf	pool_slots_10B	1	verified	2	5			
+7E130C	7E130D	var	pool4_frame_ptr	2	verified	2	6			
+7E130E	7E130E	var	pool4_frame_bank	1	verified	2	6			
+7E130F	7E1310	buf	pool_slots_10F	2	verified	0	5			
+7E1311	7E1311	var	pool4_work_11	1	verified	4	10			
+7E1312	7E1314	var	pool4_x	3	verified	11	15	7E1313 pool4_x_word		
+7E1315	7E1315	var	pool4_work_15	1	verified	5	10			
+7E1316	7E1316	buf	pool_slots_116	1	verified	0	5			
+7E1317	7E1319	var	pool4_y_word	3	verified	2	7			
+7E131A	7E131A	buf	pool_slots_11A	1	verified	0	5			
+7E131B	7E131C	var	pool4_sort_depth	2	verified	2	10			
+7E131D	7E131E	var	pool4_vx	2	verified	3	8			
+7E131F	7E131F	var	pool4_vz	1	verified	1	7			
+7E1320	7E1320	var	pool4_show_parity	1	verified	1	6			
+7E1321	7E1322	buf	pool_slots_121	2	verified	0	5			
+7E1323	7E1324	var	pool4_script	2	verified	4	7			
+7E1325	7E1325	buf	pool_slots_125	1	verified	0	5			
+7E1326	7E1326	var	pool4_step	1	verified	1	6			
+7E1327	7E1327	var	pool4_step_timer	1	verified	1	7			
+7E1328	7E1329	var	pool4_owner	2	verified	1	6			
+7E132A	7E132B	buf	pool_slots_12A	2	verified	0	5	7E132A pool4_intensity_prev		
+7E132C	7E132D	var	pool4_work_2c	2	verified	3	6			
+7E132E	7E1333	buf	pool_slots_12E	6	verified	0	5	7E132E pool4_life_timer, 7E1330 pool4_work_30, 7E1331 pool4_local_31, 7E1332 pool4_work_32		
+7E1334	7E1334	var	pool4_screen_y_bias	1	verified	0	6			
+7E1335	7E133F	buf	pool_slots_135	11	verified	0	5	7E1336 pool4_local_36, 7E1337 pool4_local_37, 7E133E pool4_draw_list		
+7E1340	7E1340	var	pool5_active	1	verified	14	17			
+7E1341	7E1341	var	pool5_type	1	verified	2	16			
+7E1342	7E1342	var	pool5_param	1	verified	19	17			
+7E1343	7E1343	var	pool5_state	1	verified	7	19			
+7E1344	7E1344	buf	pool_slots_144	1	verified	0	5			
+7E1345	7E1346	var	pool5_oam_attr	2	verified	5	15	7E1346 pool5_oam_flags		
+7E1347	7E1348	var	pool5_screen_x	2	verified	2	18			
+7E1349	7E134A	var	pool5_screen_y	2	verified	2	17			
+7E134B	7E134B	buf	pool_slots_14B	1	verified	2	5			
+7E134C	7E134D	var	pool5_frame_ptr	2	verified	2	6			
+7E134E	7E134E	var	pool5_frame_bank	1	verified	2	6			
+7E134F	7E1350	buf	pool_slots_14F	2	verified	0	5			
+7E1351	7E1351	var	pool5_work_11	1	verified	4	10			
+7E1352	7E1354	var	pool5_x	3	verified	12	16	7E1353 pool5_x_word		
+7E1355	7E1355	var	pool5_work_15	1	verified	5	10			
+7E1356	7E1356	buf	pool_slots_156	1	verified	0	5			
+7E1357	7E1359	var	pool5_y_word	3	verified	3	8			
+7E135A	7E135A	buf	pool_slots_15A	1	verified	0	5			
+7E135B	7E135C	var	pool5_sort_depth	2	verified	2	11			
+7E135D	7E135E	var	pool5_vx	2	verified	5	10			
+7E135F	7E135F	var	pool5_vz	1	verified	2	8			
+7E1360	7E1360	var	pool5_show_parity	1	verified	1	6			
+7E1361	7E1362	buf	pool_slots_161	2	verified	0	5			
+7E1363	7E1364	var	pool5_script	2	verified	4	7			
+7E1365	7E1365	buf	pool_slots_165	1	verified	0	5			
+7E1366	7E1366	var	pool5_step	1	verified	1	6			
+7E1367	7E1367	var	pool5_step_timer	1	verified	3	8			
+7E1368	7E1369	var	pool5_owner	2	verified	1	6			
+7E136A	7E136B	buf	pool_slots_16A	2	verified	0	5	7E136A pool5_intensity_prev		
+7E136C	7E136D	var	pool5_work_2c	2	verified	3	6			
+7E136E	7E1373	buf	pool_slots_16E	6	verified	0	5	7E136E pool5_life_timer, 7E1370 pool5_work_30, 7E1371 pool5_local_31, 7E1372 pool5_work_32		
+7E1374	7E1374	var	pool5_screen_y_bias	1	verified	0	6			
+7E1375	7E137F	buf	pool_slots_175	11	verified	0	5	7E1376 pool5_local_36, 7E1377 pool5_local_37, 7E137E pool5_draw_list		
+7E1380	7E1380	var	pool6_active	1	verified	12	15			
+7E1381	7E1381	var	pool6_type	1	verified	2	15			
+7E1382	7E1382	var	pool6_param	1	verified	20	15			
+7E1383	7E1383	var	pool6_state	1	verified	7	20			
+7E1384	7E1384	buf	pool_slots_184	1	verified	0	5			
+7E1385	7E1386	var	pool6_oam_attr	2	verified	6	14	7E1386 pool6_oam_flags		
+7E1387	7E1388	var	pool6_screen_x	2	verified	3	17			
+7E1389	7E138A	var	pool6_screen_y	2	verified	2	13			
+7E138B	7E138B	buf	pool_slots_18B	1	verified	2	5			
+7E138C	7E138D	var	pool6_frame_ptr	2	verified	2	6			
+7E138E	7E138E	var	pool6_frame_bank	1	verified	2	6			
+7E138F	7E1390	buf	pool_slots_18F	2	verified	0	5			
+7E1391	7E1391	var	pool6_work_11	1	verified	4	10			
+7E1392	7E1394	var	pool6_x	3	verified	13	17	7E1393 pool6_x_word		
+7E1395	7E1395	var	pool6_work_15	1	verified	5	10			
+7E1396	7E1399	var	pool6_height	4	verified	4	9	7E1397 pool6_y_word		
+7E139A	7E139A	buf	pool_slots_19A	1	verified	0	5			
+7E139B	7E139C	var	pool6_sort_depth	2	verified	2	11			
+7E139D	7E139E	var	pool6_vx	2	verified	5	10			
+7E139F	7E139F	var	pool6_vz	1	verified	2	8			
+7E13A0	7E13A0	var	pool6_show_parity	1	verified	1	6			
+7E13A1	7E13A2	buf	pool_slots_1A1	2	verified	0	5			
+7E13A3	7E13A4	var	pool6_script	2	verified	4	7			
+7E13A5	7E13A5	buf	pool_slots_1A5	1	verified	0	5			
+7E13A6	7E13A6	var	pool6_step	1	verified	3	9			
+7E13A7	7E13A7	var	pool6_step_timer	1	verified	5	12			
+7E13A8	7E13A9	var	pool6_owner	2	verified	1	6			
+7E13AA	7E13AB	buf	pool_slots_1AA	2	verified	0	5	7E13AA pool6_intensity_prev		
+7E13AC	7E13AD	var	pool6_work_2c	2	verified	5	8			
+7E13AE	7E13B3	buf	pool_slots_1AE	6	verified	0	5	7E13AE pool6_life_timer, 7E13B0 pool6_work_30, 7E13B1 pool6_local_31, 7E13B2 pool6_work_32		
+7E13B4	7E13B4	var	pool6_screen_y_bias	1	verified	0	6			
+7E13B5	7E13BF	buf	pool_slots_1B5	11	verified	0	5	7E13B6 pool6_local_36, 7E13B7 pool6_local_37, 7E13BE pool6_draw_list		
+7E13C0	7E13C0	var	pool7_active	1	verified	12	15			
+7E13C1	7E13C1	var	pool7_type	1	verified	2	15			
+7E13C2	7E13C3	var	pool7_param	2	verified	29	26	7E13C3 pool7_state		
+7E13C4	7E13C4	buf	pool_slots_1C4	1	verified	0	5			
+7E13C5	7E13C6	var	pool7_oam_attr	2	verified	5	14	7E13C6 pool7_oam_flags		
+7E13C7	7E13C8	var	pool7_screen_x	2	verified	2	15			
+7E13C9	7E13CA	var	pool7_screen_y	2	verified	2	14			
+7E13CB	7E13CB	buf	pool_slots_1CB	1	verified	2	5			
+7E13CC	7E13CD	var	pool7_frame_ptr	2	verified	2	6			
+7E13CE	7E13CE	var	pool7_frame_bank	1	verified	2	6			
+7E13CF	7E13D0	buf	pool_slots_1CF	2	verified	0	5			
+7E13D1	7E13D1	var	pool7_work_11	1	verified	4	10			
+7E13D2	7E13D4	var	pool7_x	3	verified	14	17	7E13D3 pool7_x_word		
+7E13D5	7E13D5	var	pool7_work_15	1	verified	5	10			
+7E13D6	7E13D9	var	pool7_height	4	verified	4	9	7E13D7 pool7_y_word		
+7E13DA	7E13DA	buf	pool_slots_1DA	1	verified	0	5			
+7E13DB	7E13DC	var	pool7_sort_depth	2	verified	2	12			
+7E13DD	7E13DE	var	pool7_vx	2	verified	3	8			
+7E13DF	7E13DF	var	pool7_vz	1	verified	1	7			
+7E13E0	7E13E0	var	pool7_show_parity	1	verified	1	6			
+7E13E1	7E13E2	buf	pool_slots_1E1	2	verified	0	5			
+7E13E3	7E13E4	var	pool7_script	2	verified	4	7			
+7E13E5	7E13E5	buf	pool_slots_1E5	1	verified	0	5			
+7E13E6	7E13E6	var	pool7_step	1	verified	1	7			
+7E13E7	7E13E7	var	pool7_step_timer	1	verified	2	10			
+7E13E8	7E13E9	var	pool7_owner	2	verified	2	7			
+7E13EA	7E13EB	buf	pool_slots_1EA	2	verified	0	5	7E13EA pool7_intensity_prev		
+7E13EC	7E13ED	var	pool7_work_2c	2	verified	10	11			
+7E13EE	7E13F3	buf	pool_slots_1EE	6	verified	0	5	7E13EE pool7_life_timer, 7E13F0 pool7_work_30, 7E13F1 pool7_local_31, 7E13F2 pool7_work_32		
+7E13F4	7E13F4	var	pool7_screen_y_bias	1	verified	0	6			
+7E13F5	7E13FF	buf	pool_slots_1F5	11	verified	0	5	7E13F6 pool7_local_36, 7E13F7 pool7_local_37, 7E13FE pool7_draw_list		
+7E1400	7E1400	var	pool8_active	1	verified	12	15			
+7E1401	7E1401	var	pool8_type	1	verified	2	15			
+7E1402	7E1403	var	pool8_param	2	verified	30	26	7E1403 pool8_state		
+7E1404	7E1404	buf	pool_slots_204	1	verified	0	5			
+7E1405	7E1406	var	pool8_oam_attr	2	verified	5	14	7E1406 pool8_oam_flags		
+7E1407	7E1408	var	pool8_screen_x	2	verified	2	15			
+7E1409	7E140A	var	pool8_screen_y	2	verified	2	14			
+7E140B	7E140B	buf	pool_slots_20B	1	verified	2	5			
+7E140C	7E140D	var	pool8_frame_ptr	2	verified	2	6			
+7E140E	7E140E	var	pool8_frame_bank	1	verified	2	6			
+7E140F	7E1410	buf	pool_slots_20F	2	verified	0	5			
+7E1411	7E1411	var	pool8_work_11	1	verified	4	10			
+7E1412	7E1414	var	pool8_x	3	verified	14	17	7E1413 pool8_x_word		
+7E1415	7E1415	var	pool8_work_15	1	verified	5	10			
+7E1416	7E1419	var	pool8_height	4	verified	4	9	7E1417 pool8_y_word		
+7E141A	7E141A	buf	pool_slots_21A	1	verified	0	5			
+7E141B	7E141C	var	pool8_sort_depth	2	verified	2	12			
+7E141D	7E141E	var	pool8_vx	2	verified	5	10			
+7E141F	7E141F	var	pool8_vz	1	verified	2	8			
+7E1420	7E1420	var	pool8_show_parity	1	verified	1	6			
+7E1421	7E1422	buf	pool_slots_221	2	verified	0	5			
+7E1423	7E1424	var	pool8_script	2	verified	4	7			
+7E1425	7E1425	buf	pool_slots_225	1	verified	0	5			
+7E1426	7E1426	var	pool8_step	1	verified	1	6			
+7E1427	7E1427	var	pool8_step_timer	1	verified	1	7			
+7E1428	7E1429	var	pool8_owner	2	verified	1	6			
+7E142A	7E142B	buf	pool_slots_22A	2	verified	0	5	7E142A pool8_intensity_prev		
+7E142C	7E142D	var	pool8_work_2c	2	verified	3	6			
+7E142E	7E1433	buf	pool_slots_22E	6	verified	0	5	7E142E pool8_life_timer, 7E1430 pool8_work_30, 7E1431 pool8_local_31, 7E1432 pool8_work_32		
+7E1434	7E1434	var	pool8_screen_y_bias	1	verified	0	6			
+7E1435	7E143F	buf	pool_slots_235	11	verified	0	5	7E1436 pool8_local_36, 7E1437 pool8_local_37, 7E143E pool8_draw_list		
+7E1440	7E1440	var	pool9_active	1	verified	12	15			
+7E1441	7E1441	var	pool9_type	1	verified	2	15			
+7E1442	7E1443	var	pool9_param	2	verified	26	27	7E1443 pool9_state		
+7E1444	7E1444	buf	pool_slots_244	1	verified	0	5			
+7E1445	7E1445	var	pool9_oam_attr	1	verified	2	6			
+7E1446	7E1446	var	pool9_oam_flags	1	verified	2	10			
+7E1447	7E1448	var	pool9_screen_x	2	verified	2	14			
+7E1449	7E144A	var	pool9_screen_y	2	verified	2	13			
+7E144B	7E144B	buf	pool_slots_24B	1	verified	2	5			
+7E144C	7E144D	var	pool9_frame_ptr	2	verified	2	6			
+7E144E	7E144E	var	pool9_frame_bank	1	verified	2	6			
+7E144F	7E1450	buf	pool_slots_24F	2	verified	0	5			
+7E1451	7E1451	var	pool9_work_11	1	verified	3	8			
+7E1452	7E1454	var	pool9_x	3	verified	14	17	7E1453 pool9_x_word		
+7E1455	7E1455	var	pool9_work_15	1	verified	5	10			
+7E1456	7E1459	var	pool9_height	4	verified	4	9	7E1457 pool9_y_word		
+7E145A	7E145A	buf	pool_slots_25A	1	verified	0	5			
+7E145B	7E145C	var	pool9_sort_depth	2	verified	2	11			
+7E145D	7E145E	var	pool9_vx	2	verified	5	10			
+7E145F	7E145F	var	pool9_vz	1	verified	2	8			
+7E1460	7E1462	buf	pool_slots_260	3	verified	0	5	7E1460 pool9_show_parity		
+7E1463	7E1464	var	pool9_script	2	verified	2	6			
+7E1465	7E1465	buf	pool_slots_265	1	verified	0	5			
+7E1466	7E1466	var	pool9_step	1	verified	2	9			
+7E1467	7E1467	var	pool9_step_timer	1	verified	2	10			
+7E1468	7E1469	var	pool9_owner	2	verified	1	6			
+7E146A	7E146B	buf	pool_slots_26A	2	verified	0	5	7E146A pool9_intensity_prev		
+7E146C	7E146D	var	pool9_work_2c	2	verified	5	8			
+7E146E	7E1473	buf	pool_slots_26E	6	verified	0	5	7E146E pool9_life_timer, 7E1470 pool9_work_30, 7E1471 pool9_local_31, 7E1472 pool9_work_32		
+7E1474	7E1474	var	pool9_screen_y_bias	1	verified	0	6			
+7E1475	7E147F	buf	pool_slots_275	11	verified	0	5	7E1476 pool9_local_36, 7E1477 pool9_local_37, 7E147E pool9_draw_list		
+7E1480	7E1481	var	pool10_active	2	verified	13	26	7E1481 pool10_type		
+7E1482	7E1483	var	pool10_param	2	verified	22	24	7E1483 pool10_state		
+7E1484	7E1485	var	pool10_04	2	verified	2	7	7E1485 pool10_oam_attr		
+7E1486	7E148B	var	pool10_oam_flags	6	verified	8	30			
+7E148C	7E148D	var	pool10_frame_ptr	2	verified	2	7			
+7E148E	7E148F	var	pool10_frame_bank	2	verified	2	7			
+7E1490	7E1490	buf	pool_slots_290	1	verified	0	5			
+7E1491	7E1491	var	pool10_work_11	1	verified	3	8			
+7E1492	7E1494	var	pool10_x	3	verified	14	17	7E1493 pool10_x_word		
+7E1495	7E1495	var	pool10_work_15	1	verified	5	10			
+7E1496	7E1499	var	pool10_height	4	verified	4	9	7E1497 pool10_y_word		
+7E149A	7E149A	buf	pool_slots_29A	1	verified	0	5			
+7E149B	7E149C	var	pool10_sort_depth	2	verified	2	11			
+7E149D	7E149E	var	pool10_vx	2	verified	3	8			
+7E149F	7E149F	var	pool10_vz	1	verified	1	7			
+7E14A0	7E14A2	buf	pool_slots_2A0	3	verified	0	5	7E14A0 pool10_show_parity		
+7E14A3	7E14A4	var	pool10_script	2	verified	2	6			
+7E14A5	7E14A5	buf	pool_slots_2A5	1	verified	0	5			
+7E14A6	7E14A6	var	pool10_step	1	verified	0	6			
+7E14A7	7E14A7	var	pool10_step_timer	1	verified	0	6			
+7E14A8	7E14A9	var	pool10_owner	2	verified	1	6			
+7E14AA	7E14AB	buf	pool_slots_2AA	2	verified	0	5	7E14AA pool10_intensity_prev		
+7E14AC	7E14AD	var	pool10_work_2c	2	verified	4	7			
+7E14AE	7E14B3	buf	pool_slots_2AE	6	verified	0	5	7E14AE pool10_life_timer, 7E14B0 pool10_work_30, 7E14B1 pool10_local_31, 7E14B2 pool10_work_32		
+7E14B4	7E14B4	var	pool10_screen_y_bias	1	verified	1	7			
+7E14B5	7E14BF	buf	pool_slots_2B5	11	verified	0	5	7E14B6 pool10_local_36, 7E14B7 pool10_local_37, 7E14BE pool10_draw_list		
+7E14C0	7E14C0	var	pool11_active	1	verified	10	13			
+7E14C1	7E14C1	var	pool11_type	1	verified	2	13			
+7E14C2	7E14C2	var	pool11_param	1	verified	12	12			
+7E14C3	7E14C3	var	pool11_state	1	verified	13	23			
+7E14C4	7E14C4	buf	pool_slots_2C4	1	verified	0	5			
+7E14C5	7E14C5	var	pool11_oam_attr	1	verified	11	7			
+7E14C6	7E14C6	var	pool11_oam_flags	1	verified	5	14			
+7E14C7	7E14C8	var	pool11_screen_x	2	verified	2	18			
+7E14C9	7E14CB	var	pool11_screen_y	3	verified	6	14			
+7E14CC	7E14CD	var	pool11_frame_ptr	2	verified	2	6			
+7E14CE	7E14CE	var	pool11_frame_bank	1	verified	2	6			
+7E14CF	7E14D0	buf	pool_slots_2CF	2	verified	0	5			
+7E14D1	7E14D1	var	pool11_work_11	1	verified	3	8			
+7E14D2	7E14D4	var	pool11_x	3	verified	12	17	7E14D3 pool11_x_word		
+7E14D5	7E14D5	var	pool11_work_15	1	verified	5	10			
+7E14D6	7E14D9	var	pool11_height	4	verified	3	9	7E14D7 pool11_y_word		
+7E14DA	7E14DA	buf	pool_slots_2DA	1	verified	0	5			
+7E14DB	7E14DC	var	pool11_sort_depth	2	verified	2	11			
+7E14DD	7E14DE	var	pool11_vx	2	verified	4	9			
+7E14DF	7E14E0	var	pool11_vz	2	verified	2	9	7E14E0 pool11_show_parity		
+7E14E1	7E14E2	buf	pool_slots_2E1	2	verified	0	5			
+7E14E3	7E14E4	var	pool11_script	2	verified	4	7			
+7E14E5	7E14E5	buf	pool_slots_2E5	1	verified	0	5			
+7E14E6	7E14E6	var	pool11_step	1	verified	7	9			
+7E14E7	7E14E7	var	pool11_step_timer	1	verified	4	11			
+7E14E8	7E14E9	var	pool11_owner	2	verified	16	9			
+7E14EA	7E14EA	var	pool11_intensity_prev	1	verified	1	6			
+7E14EB	7E14EB	buf	pool_slots_2EB	1	verified	0	5			
+7E14EC	7E14ED	var	pool11_work_2c	2	verified	8	11			
+7E14EE	7E14EF	buf	pool_slots_2EE	2	verified	0	5	7E14EE pool11_life_timer		
+7E14F0	7E14F0	var	pool11_work_30	1	verified	5	8			
+7E14F1	7E14F1	var	pool11_local_31	1	verified	1	6			
+7E14F2	7E14F2	var	pool11_work_32	1	verified	1	6			
+7E14F3	7E14F3	buf	pool_slots_2F3	1	verified	0	5			
+7E14F4	7E14F5	var	pool11_screen_y_bias	2	verified	3	12			
+7E14F6	7E14FF	buf	pool_slots_2F6	10	verified	0	5	7E14F6 pool11_local_36, 7E14F7 pool11_local_37, 7E14FE pool11_draw_list		
+7E1500	7E1500	var	pool12_active	1	verified	8	11			
+7E1501	7E1501	var	pool12_type	1	verified	2	11			
+7E1502	7E1502	var	pool12_param	1	verified	13	10			
+7E1503	7E1503	var	pool12_state	1	verified	9	20			
+7E1504	7E1504	buf	pool_slots_304	1	verified	0	5			
+7E1505	7E1505	var	pool12_oam_attr	1	verified	8	6			
+7E1506	7E1506	var	pool12_oam_flags	1	verified	5	14			
+7E1507	7E1508	var	pool12_screen_x	2	verified	2	15			
+7E1509	7E150B	var	pool12_screen_y	3	verified	5	13			
+7E150C	7E150D	var	pool12_frame_ptr	2	verified	2	6			
+7E150E	7E150E	var	pool12_frame_bank	1	verified	2	6			
+7E150F	7E1510	buf	pool_slots_30F	2	verified	0	5			
+7E1511	7E1511	var	pool12_work_11	1	verified	3	8			
+7E1512	7E1514	var	pool12_x	3	verified	14	17	7E1513 pool12_x_word		
+7E1515	7E1515	var	pool12_work_15	1	verified	5	10			
+7E1516	7E1519	var	pool12_height	4	verified	3	8	7E1517 pool12_y_word		
+7E151A	7E151A	buf	pool_slots_31A	1	verified	0	5			
+7E151B	7E151C	var	pool12_sort_depth	2	verified	2	14			
+7E151D	7E151E	var	pool12_vx	2	verified	3	8			
+7E151F	7E151F	var	pool12_vz	1	verified	1	7			
+7E1520	7E1522	buf	pool_slots_320	3	verified	0	5	7E1520 pool12_show_parity		
+7E1523	7E1524	var	pool12_script	2	verified	4	7			
+7E1525	7E1525	buf	pool_slots_325	1	verified	0	5			
+7E1526	7E1526	var	pool12_step	1	verified	4	7			
+7E1527	7E1527	var	pool12_step_timer	1	verified	3	10			
+7E1528	7E1529	var	pool12_owner	2	verified	11	10			
+7E152A	7E152A	var	pool12_intensity_prev	1	verified	1	8			
+7E152B	7E152B	buf	pool_slots_32B	1	verified	0	5			
+7E152C	7E152D	var	pool12_work_2c	2	verified	13	14			
+7E152E	7E152F	buf	pool_slots_32E	2	verified	0	5	7E152E pool12_life_timer		
+7E1530	7E1530	var	pool12_work_30	1	verified	1	6			
+7E1531	7E1531	var	pool12_local_31	1	verified	1	6			
+7E1532	7E1532	var	pool12_work_32	1	verified	1	6			
+7E1533	7E1533	buf	pool_slots_333	1	verified	0	5			
+7E1534	7E1535	var	pool12_screen_y_bias	2	verified	2	9			
+7E1536	7E153D	buf	pool_slots_336	8	verified	0	5	7E1536 pool12_local_36, 7E1537 pool12_local_37		
+7E153E	7E153F	var	pool12_draw_list	2	verified	0	6			
+7E1540	7E1541	var	pool13_active	2	verified	12	24	7E1541 pool13_type		
+7E1542	7E1543	var	pool13_param	2	verified	21	27	7E1543 pool13_state		
+7E1544	7E1545	var	pool13_04	2	verified	5	8	7E1545 pool13_oam_attr		
+7E1546	7E154B	var	pool13_oam_flags	6	verified	11	31			
+7E154C	7E154D	var	pool13_frame_ptr	2	verified	2	7			
+7E154E	7E154F	var	pool13_frame_bank	2	verified	2	7			
+7E1550	7E1550	buf	pool_slots_350	1	verified	0	5			
+7E1551	7E1551	var	pool13_work_11	1	verified	3	8			
+7E1552	7E1554	var	pool13_x	3	verified	18	24	7E1553 pool13_x_word		
+7E1555	7E1555	var	pool13_work_15	1	verified	5	10			
+7E1556	7E1559	var	pool13_height	4	verified	14	18	7E1557 pool13_y_word		
+7E155A	7E155A	buf	pool_slots_35A	1	verified	0	5			
+7E155B	7E155C	var	pool13_sort_depth	2	verified	5	17			
+7E155D	7E155E	var	pool13_vx	2	verified	5	10			
+7E155F	7E1560	var	pool13_vz	2	verified	7	11	7E1560 pool13_show_parity		
+7E1561	7E1562	buf	pool_slots_361	2	verified	0	5			
+7E1563	7E1564	var	pool13_script	2	verified	4	7			
+7E1565	7E1565	buf	pool_slots_365	1	verified	0	5			
+7E1566	7E1566	var	pool13_step	1	verified	2	6			
+7E1567	7E1567	var	pool13_step_timer	1	verified	4	7			
+7E1568	7E1569	var	pool13_owner	2	verified	7	7			
+7E156A	7E156B	buf	pool_slots_36A	2	verified	0	5	7E156A pool13_intensity_prev		
+7E156C	7E156D	var	pool13_work_2c	2	verified	6	12			
+7E156E	7E1573	buf	pool_slots_36E	6	verified	0	5	7E156E pool13_life_timer, 7E1570 pool13_work_30, 7E1571 pool13_local_31, 7E1572 pool13_work_32		
+7E1574	7E1575	var	pool13_screen_y_bias	2	verified	6	11			
+7E1576	7E157D	buf	pool_slots_376	8	verified	0	5	7E1576 pool13_local_36, 7E1577 pool13_local_37		
+7E157E	7E157F	var	pool13_draw_list	2	verified	1	10			
+7E1580	7E1581	var	pool14_active	2	verified	10	20	7E1581 pool14_type		
+7E1582	7E1583	var	pool14_param	2	verified	17	20	7E1583 pool14_state		
+7E1584	7E1585	var	pool14_04	2	verified	2	6	7E1585 pool14_oam_attr		
+7E1586	7E158B	var	pool14_oam_flags	6	verified	8	26			
+7E158C	7E158D	var	pool14_frame_ptr	2	verified	2	7			
+7E158E	7E158F	var	pool14_frame_bank	2	verified	2	7			
+7E1590	7E1590	buf	pool_slots_390	1	verified	0	5			
+7E1591	7E1591	var	pool14_work_11	1	verified	3	8			
+7E1592	7E1594	var	pool14_x	3	verified	13	17	7E1593 pool14_x_word		
+7E1595	7E1595	var	pool14_work_15	1	verified	5	10			
+7E1596	7E1599	var	pool14_height	4	verified	4	9	7E1597 pool14_y_word		
+7E159A	7E159A	buf	pool_slots_39A	1	verified	0	5			
+7E159B	7E159C	var	pool14_sort_depth	2	verified	4	13			
+7E159D	7E159E	var	pool14_vx	2	verified	1	6			
+7E159F	7E159F	var	pool14_vz	1	verified	1	7			
+7E15A0	7E15A2	buf	pool_slots_3A0	3	verified	0	5	7E15A0 pool14_show_parity		
+7E15A3	7E15A4	var	pool14_script	2	verified	3	7			
+7E15A5	7E15A5	buf	pool_slots_3A5	1	verified	0	5			
+7E15A6	7E15A6	var	pool14_step	1	verified	1	6			
+7E15A7	7E15A7	var	pool14_step_timer	1	verified	3	7			
+7E15A8	7E15A9	var	pool14_owner	2	verified	2	7			
+7E15AA	7E15AA	var	pool14_intensity_prev	1	verified	1	6			
+7E15AB	7E15AB	buf	pool_slots_3AB	1	verified	0	5			
+7E15AC	7E15AD	var	pool14_work_2c	2	verified	3	9			
+7E15AE	7E15AF	buf	pool_slots_3AE	2	verified	0	5	7E15AE pool14_life_timer		
+7E15B0	7E15B0	var	pool14_work_30	1	verified	4	7			
+7E15B1	7E15B3	buf	pool_slots_3B1	3	verified	0	5	7E15B1 pool14_local_31, 7E15B2 pool14_work_32		
+7E15B4	7E15B5	var	pool14_screen_y_bias	2	verified	2	11			
+7E15B6	7E15BD	buf	pool_slots_3B6	8	verified	0	5	7E15B6 pool14_local_36, 7E15B7 pool14_local_37		
+7E15BE	7E15BF	var	pool14_draw_list	2	verified	1	8			
+7E15C0	7E15C1	var	pool15_active	2	verified	10	20	7E15C1 pool15_type		
+7E15C2	7E15C3	var	pool15_param	2	verified	13	21	7E15C3 pool15_state		
+7E15C4	7E15C5	var	pool15_04	2	verified	2	7	7E15C5 pool15_oam_attr		
+7E15C6	7E15CB	var	pool15_oam_flags	6	verified	8	29			
+7E15CC	7E15CD	var	pool15_frame_ptr	2	verified	2	7			
+7E15CE	7E15CF	var	pool15_frame_bank	2	verified	2	7			
+7E15D0	7E15D0	buf	pool_slots_3D0	1	verified	0	5			
+7E15D1	7E15D1	var	pool15_work_11	1	verified	4	10			
+7E15D2	7E15D2	var	pool15_x	1	verified	6	10			
+7E15D3	7E15D4	var	pool15_x_word	2	verified	7	14			
+7E15D5	7E15D5	var	pool15_work_15	1	verified	7	12			
+7E15D6	7E15D6	buf	pool_slots_3D6	1	verified	0	5			
+7E15D7	7E15D9	var	pool15_y_word	3	verified	4	9			
+7E15DA	7E15DA	buf	pool_slots_3DA	1	verified	0	5			
+7E15DB	7E15DC	var	pool15_sort_depth	2	verified	4	13			
+7E15DD	7E15DE	var	pool15_vx	2	verified	1	6			
+7E15DF	7E15DF	var	pool15_vz	1	verified	1	7			
+7E15E0	7E15E2	buf	pool_slots_3E0	3	verified	0	5	7E15E0 pool15_show_parity		
+7E15E3	7E15E4	var	pool15_script	2	verified	4	7			
+7E15E5	7E15E5	buf	pool_slots_3E5	1	verified	0	5			
+7E15E6	7E15E6	var	pool15_step	1	verified	1	6			
+7E15E7	7E15E7	var	pool15_step_timer	1	verified	3	7			
+7E15E8	7E15E9	var	pool15_owner	2	verified	2	8			
+7E15EA	7E15EA	var	pool15_intensity_prev	1	verified	1	8			
+7E15EB	7E15EB	buf	pool_slots_3EB	1	verified	0	5			
+7E15EC	7E15ED	var	pool15_work_2c	2	verified	3	9			
+7E15EE	7E15F3	buf	pool_slots_3EE	6	verified	0	5	7E15EE pool15_life_timer, 7E15F0 pool15_work_30, 7E15F1 pool15_local_31, 7E15F2 pool15_work_32		
+7E15F4	7E15F5	var	pool15_screen_y_bias	2	verified	1	8			
+7E15F6	7E15FD	buf	pool_slots_3F6	8	verified	0	5	7E15F6 pool15_local_36, 7E15F7 pool15_local_37		
+7E15FE	7E15FF	var	pool15_draw_list	2	verified	1	9			
+7E1600	7E1601	var	pool16_active	2	verified	19	38	7E1601 pool16_type		
+7E1602	7E160B	var	pool16_param	10	verified	65	89	7E1603 pool16_state, 7E1605 pool16_oam_attr, 7E1606 pool16_oam_flags		
+7E160C	7E160D	var	pool16_frame_ptr	2	verified	3	7			
+7E160E	7E160F	var	pool16_frame_bank	2	verified	3	7			
+7E1610	7E1610	buf	pool_slots_410	1	verified	0	5			
+7E1611	7E1611	var	pool16_work_11	1	verified	3	8			
+7E1612	7E1614	var	pool16_x	3	verified	24	38	7E1613 pool16_x_word		
+7E1615	7E1615	var	pool16_work_15	1	verified	5	10			
+7E1616	7E1619	var	pool16_height	4	verified	21	30	7E1617 pool16_y_word		
+7E161A	7E161A	buf	pool_slots_41A	1	verified	0	5			
+7E161B	7E161C	var	pool16_sort_depth	2	verified	7	23			
+7E161D	7E161E	var	pool16_vx	2	verified	9	16			
+7E161F	7E1620	var	pool16_vz	2	verified	14	18	7E1620 pool16_show_parity		
+7E1621	7E1622	buf	pool_slots_421	2	verified	0	5			
+7E1623	7E1624	var	pool16_script	2	verified	4	7			
+7E1625	7E1625	buf	pool_slots_425	1	verified	0	5			
+7E1626	7E1626	var	pool16_step	1	verified	3	6			
+7E1627	7E1627	var	pool16_step_timer	1	verified	4	7			
+7E1628	7E1629	var	pool16_owner	2	verified	14	15			
+7E162A	7E162B	buf	pool_slots_42A	2	verified	0	5	7E162A pool16_intensity_prev		
+7E162C	7E162D	var	pool16_work_2c	2	verified	11	19			
+7E162E	7E162F	var	pool16_life_timer	2	verified	7	13			
+7E1630	7E1630	var	pool16_work_30	1	verified	1	7			
+7E1631	7E1631	buf	pool_slots_431	1	verified	0	5	7E1631 pool16_local_31		
+7E1632	7E1632	var	pool16_work_32	1	verified	1	8			
+7E1633	7E1633	buf	pool_slots_433	1	verified	0	5			
+7E1634	7E1635	var	pool16_screen_y_bias	2	verified	8	21			
+7E1636	7E1636	var	pool16_local_36	1	verified	2	11			
+7E1637	7E1637	var	pool16_local_37	1	verified	1	8			
+7E1638	7E163D	buf	pool_slots_438	6	verified	0	5			
+7E163E	7E163F	var	pool16_draw_list	2	verified	1	17			
+7E1640	7E1641	var	pool17_active	2	verified	14	28	7E1641 pool17_type		
+7E1642	7E164B	var	pool17_param	10	verified	53	71	7E1643 pool17_state, 7E1645 pool17_oam_attr, 7E1646 pool17_oam_flags		
+7E164C	7E164D	var	pool17_frame_ptr	2	verified	3	7			
+7E164E	7E164F	var	pool17_frame_bank	2	verified	3	7			
+7E1650	7E1650	buf	pool_slots_450	1	verified	0	5			
+7E1651	7E1651	var	pool17_work_11	1	verified	3	8			
+7E1652	7E1654	var	pool17_x	3	verified	20	29	7E1653 pool17_x_word		
+7E1655	7E1655	var	pool17_work_15	1	verified	5	10			
+7E1656	7E1659	var	pool17_height	4	verified	12	21	7E1657 pool17_y_word		
+7E165A	7E165A	buf	pool_slots_45A	1	verified	0	5			
+7E165B	7E165C	var	pool17_sort_depth	2	verified	7	16			
+7E165D	7E165E	var	pool17_vx	2	verified	5	12			
+7E165F	7E1660	var	pool17_vz	2	verified	8	14	7E1660 pool17_show_parity		
+7E1661	7E1662	buf	pool_slots_461	2	verified	0	5			
+7E1663	7E1664	var	pool17_script	2	verified	4	7			
+7E1665	7E1665	buf	pool_slots_465	1	verified	0	5			
+7E1666	7E1666	var	pool17_step	1	verified	3	6			
+7E1667	7E1667	var	pool17_step_timer	1	verified	4	7			
+7E1668	7E1669	var	pool17_owner	2	verified	6	13			
+7E166A	7E166B	buf	pool_slots_46A	2	verified	0	5	7E166A pool17_intensity_prev		
+7E166C	7E166D	var	pool17_work_2c	2	verified	6	14			
+7E166E	7E166F	var	pool17_life_timer	2	verified	7	13			
+7E1670	7E1670	var	pool17_work_30	1	verified	1	7			
+7E1671	7E1671	buf	pool_slots_471	1	verified	0	5	7E1671 pool17_local_31		
+7E1672	7E1672	var	pool17_work_32	1	verified	1	7			
+7E1673	7E1673	buf	pool_slots_473	1	verified	0	5			
+7E1674	7E1675	var	pool17_screen_y_bias	2	verified	4	15			
+7E1676	7E1676	var	pool17_local_36	1	verified	1	9			
+7E1677	7E1677	var	pool17_local_37	1	verified	1	8			
+7E1678	7E167D	buf	pool_slots_478	6	verified	0	5			
+7E167E	7E167F	var	pool17_draw_list	2	verified	2	13			
+7E1680	7E1681	var	pool18_active	2	verified	13	26	7E1681 pool18_type		
+7E1682	7E168B	var	pool18_param	10	verified	48	64	7E1683 pool18_state, 7E1685 pool18_oam_attr, 7E1686 pool18_oam_flags		
+7E168C	7E168D	var	pool18_frame_ptr	2	verified	3	7			
+7E168E	7E168F	var	pool18_frame_bank	2	verified	3	7			
+7E1690	7E1690	buf	pool_slots_490	1	verified	0	5			
+7E1691	7E1691	var	pool18_work_11	1	verified	3	8			
+7E1692	7E1694	var	pool18_x	3	verified	19	28	7E1693 pool18_x_word		
+7E1695	7E1695	var	pool18_work_15	1	verified	5	10			
+7E1696	7E1699	var	pool18_height	4	verified	12	20	7E1697 pool18_y_word		
+7E169A	7E169A	buf	pool_slots_49A	1	verified	0	5			
+7E169B	7E169C	var	pool18_sort_depth	2	verified	6	15			
+7E169D	7E169E	var	pool18_vx	2	verified	5	12			
+7E169F	7E16A0	var	pool18_vz	2	verified	8	14	7E16A0 pool18_show_parity		
+7E16A1	7E16A2	buf	pool_slots_4A1	2	verified	0	5			
+7E16A3	7E16A4	var	pool18_script	2	verified	3	7			
+7E16A5	7E16A5	buf	pool_slots_4A5	1	verified	0	5			
+7E16A6	7E16A6	var	pool18_step	1	verified	3	6			
+7E16A7	7E16A7	var	pool18_step_timer	1	verified	4	7			
+7E16A8	7E16A9	var	pool18_owner	2	verified	4	9			
+7E16AA	7E16AB	buf	pool_slots_4AA	2	verified	0	5	7E16AA pool18_intensity_prev		
+7E16AC	7E16AD	var	pool18_work_2c	2	verified	5	13			
+7E16AE	7E16AF	var	pool18_life_timer	2	verified	7	13			
+7E16B0	7E16B0	var	pool18_work_30	1	verified	0	6			
+7E16B1	7E16B1	buf	pool_slots_4B1	1	verified	0	5	7E16B1 pool18_local_31		
+7E16B2	7E16B2	var	pool18_work_32	1	verified	1	7			
+7E16B3	7E16B3	buf	pool_slots_4B3	1	verified	0	5			
+7E16B4	7E16B5	var	pool18_screen_y_bias	2	verified	2	13			
+7E16B6	7E16B6	var	pool18_local_36	1	verified	1	9			
+7E16B7	7E16B7	var	pool18_local_37	1	verified	1	8			
+7E16B8	7E16BD	buf	pool_slots_4B8	6	verified	0	5			
+7E16BE	7E16BF	var	pool18_draw_list	2	verified	1	12			
+7E16C0	7E16C1	var	pool19_active	2	verified	18	36	7E16C1 pool19_type		
+7E16C2	7E16CB	var	pool19_param	10	verified	54	75	7E16C3 pool19_state, 7E16C5 pool19_oam_attr, 7E16C6 pool19_oam_flags		
+7E16CC	7E16CD	var	pool19_frame_ptr	2	verified	3	7			
+7E16CE	7E16CF	var	pool19_frame_bank	2	verified	3	7			
+7E16D0	7E16D0	buf	pool_slots_4D0	1	verified	0	5			
+7E16D1	7E16D1	var	pool19_work_11	1	verified	3	8			
+7E16D2	7E16D4	var	pool19_x	3	verified	19	32	7E16D3 pool19_x_word		
+7E16D5	7E16D5	var	pool19_work_15	1	verified	5	10			
+7E16D6	7E16D9	var	pool19_height	4	verified	13	24	7E16D7 pool19_y_word		
+7E16DA	7E16DA	buf	pool_slots_4DA	1	verified	0	5			
+7E16DB	7E16DC	var	pool19_sort_depth	2	verified	6	20			
+7E16DD	7E16DE	var	pool19_vx	2	verified	5	12			
+7E16DF	7E16E0	var	pool19_vz	2	verified	8	14	7E16E0 pool19_show_parity		
+7E16E1	7E16E2	buf	pool_slots_4E1	2	verified	0	5			
+7E16E3	7E16E4	var	pool19_script	2	verified	4	7			
+7E16E5	7E16E5	buf	pool_slots_4E5	1	verified	0	5			
+7E16E6	7E16E6	var	pool19_step	1	verified	3	6			
+7E16E7	7E16E7	var	pool19_step_timer	1	verified	4	7			
+7E16E8	7E16E9	var	pool19_owner	2	verified	12	16			
+7E16EA	7E16EB	buf	pool_slots_4EA	2	verified	0	5	7E16EA pool19_intensity_prev		
+7E16EC	7E16ED	var	pool19_work_2c	2	verified	8	18			
+7E16EE	7E16EF	var	pool19_life_timer	2	verified	7	13			
+7E16F0	7E16F0	var	pool19_work_30	1	verified	1	7			
+7E16F1	7E16F1	buf	pool_slots_4F1	1	verified	0	5	7E16F1 pool19_local_31		
+7E16F2	7E16F2	var	pool19_work_32	1	verified	1	7			
+7E16F3	7E16F3	buf	pool_slots_4F3	1	verified	0	5			
+7E16F4	7E16F5	var	pool19_screen_y_bias	2	verified	6	20			
+7E16F6	7E16F6	var	pool19_local_36	1	verified	2	11			
+7E16F7	7E16F7	var	pool19_local_37	1	verified	1	8			
+7E16F8	7E16FD	buf	pool_slots_4F8	6	verified	0	5			
+7E16FE	7E16FF	var	pool19_draw_list	2	verified	1	16			
+7E1700	7E1701	var	pool20_active	2	verified	16	32	7E1701 pool20_type		
+7E1702	7E170B	var	pool20_param	10	verified	50	71	7E1703 pool20_state, 7E1705 pool20_oam_attr, 7E1706 pool20_oam_flags		
+7E170C	7E170D	var	pool20_frame_ptr	2	verified	3	7			
+7E170E	7E170F	var	pool20_frame_bank	2	verified	3	7			
+7E1710	7E1710	buf	pool_slots_510	1	verified	0	5			
+7E1711	7E1711	var	pool20_work_11	1	verified	3	8			
+7E1712	7E1714	var	pool20_x	3	verified	19	30	7E1713 pool20_x_word		
+7E1715	7E1715	var	pool20_work_15	1	verified	5	10			
+7E1716	7E1719	var	pool20_height	4	verified	13	22	7E1717 pool20_y_word		
+7E171A	7E171A	buf	pool_slots_51A	1	verified	0	5			
+7E171B	7E171C	var	pool20_sort_depth	2	verified	6	18			
+7E171D	7E171E	var	pool20_vx	2	verified	5	12			
+7E171F	7E1720	var	pool20_vz	2	verified	8	14	7E1720 pool20_show_parity		
+7E1721	7E1722	buf	pool_slots_521	2	verified	0	5			
+7E1723	7E1724	var	pool20_script	2	verified	3	7			
+7E1725	7E1725	buf	pool_slots_525	1	verified	0	5			
+7E1726	7E1726	var	pool20_step	1	verified	4	6			
+7E1727	7E1727	var	pool20_step_timer	1	verified	5	7			
+7E1728	7E1729	var	pool20_owner	2	verified	10	12			
+7E172A	7E172B	buf	pool_slots_52A	2	verified	0	5	7E172A pool20_intensity_prev		
+7E172C	7E172D	var	pool20_work_2c	2	verified	7	17			
+7E172E	7E172F	var	pool20_life_timer	2	verified	7	13			
+7E1730	7E1730	var	pool20_work_30	1	verified	1	7			
+7E1731	7E1731	buf	pool_slots_531	1	verified	0	5	7E1731 pool20_local_31		
+7E1732	7E1732	var	pool20_work_32	1	verified	1	7			
+7E1733	7E1733	buf	pool_slots_533	1	verified	0	5			
+7E1734	7E1735	var	pool20_screen_y_bias	2	verified	4	18			
+7E1736	7E1736	var	pool20_local_36	1	verified	1	9			
+7E1737	7E1737	var	pool20_local_37	1	verified	1	8			
+7E1738	7E173D	buf	pool_slots_538	6	verified	0	5			
+7E173E	7E173F	var	pool20_draw_list	2	verified	1	14			
+7E1740	7E1741	var	pool21_active	2	verified	13	26	7E1741 pool21_type		
+7E1742	7E174B	var	pool21_param	10	verified	34	53	7E1743 pool21_state, 7E1745 pool21_oam_attr, 7E1746 pool21_oam_flags		
+7E174C	7E174D	var	pool21_frame_ptr	2	verified	2	7			
+7E174E	7E174F	var	pool21_frame_bank	2	verified	2	7			
+7E1750	7E1750	buf	pool_slots_550	1	verified	0	5			
+7E1751	7E1751	var	pool21_work_11	1	verified	3	8			
+7E1752	7E1754	var	pool21_x	3	verified	16	26	7E1753 pool21_x_word		
+7E1755	7E1755	var	pool21_work_15	1	verified	5	10			
+7E1756	7E1759	var	pool21_height	4	verified	8	17	7E1757 pool21_y_word		
+7E175A	7E175A	buf	pool_slots_55A	1	verified	0	5			
+7E175B	7E175C	var	pool21_sort_depth	2	verified	4	15			
+7E175D	7E175E	var	pool21_vx	2	verified	4	11			
+7E175F	7E1760	var	pool21_vz	2	verified	6	12	7E1760 pool21_show_parity		
+7E1761	7E1762	buf	pool_slots_561	2	verified	0	5			
+7E1763	7E1764	var	pool21_script	2	verified	4	7			
+7E1765	7E1765	buf	pool_slots_565	1	verified	0	5			
+7E1766	7E1766	var	pool21_step	1	verified	1	6			
+7E1767	7E1767	var	pool21_step_timer	1	verified	3	7			
+7E1768	7E1769	var	pool21_owner	2	verified	4	9			
+7E176A	7E176B	buf	pool_slots_56A	2	verified	0	5	7E176A pool21_intensity_prev		
+7E176C	7E176D	var	pool21_work_2c	2	verified	6	14			
+7E176E	7E176F	var	pool21_life_timer	2	verified	4	9			
+7E1770	7E1771	buf	pool_slots_570	2	verified	0	5	7E1770 pool21_work_30, 7E1771 pool21_local_31		
+7E1772	7E1772	var	pool21_work_32	1	verified	1	7			
+7E1773	7E1773	buf	pool_slots_573	1	verified	0	5			
+7E1774	7E1775	var	pool21_screen_y_bias	2	verified	3	14			
+7E1776	7E1776	var	pool21_local_36	1	verified	1	9			
+7E1777	7E1777	var	pool21_local_37	1	verified	1	8			
+7E1778	7E177D	buf	pool_slots_578	6	verified	0	5			
+7E177E	7E177F	var	pool21_draw_list	2	verified	1	12			
+7E1780	7E1781	var	pool22_active	2	verified	11	22	7E1781 pool22_type		
+7E1782	7E178B	var	pool22_param	10	verified	36	52	7E1783 pool22_state, 7E1785 pool22_oam_attr, 7E1786 pool22_oam_flags		
+7E178C	7E178D	var	pool22_frame_ptr	2	verified	2	7			
+7E178E	7E178F	var	pool22_frame_bank	2	verified	2	7			
+7E1790	7E1790	buf	pool_slots_590	1	verified	0	5			
+7E1791	7E1791	var	pool22_work_11	1	verified	3	8			
+7E1792	7E1794	var	pool22_x	3	verified	16	24	7E1793 pool22_x_word		
+7E1795	7E1795	var	pool22_work_15	1	verified	5	10			
+7E1796	7E1799	var	pool22_height	4	verified	8	17	7E1797 pool22_y_word		
+7E179A	7E179A	buf	pool_slots_59A	1	verified	0	5			
+7E179B	7E179C	var	pool22_sort_depth	2	verified	4	13			
+7E179D	7E179E	var	pool22_vx	2	verified	4	11			
+7E179F	7E17A0	var	pool22_vz	2	verified	6	12	7E17A0 pool22_show_parity		
+7E17A1	7E17A2	buf	pool_slots_5A1	2	verified	0	5			
+7E17A3	7E17A4	var	pool22_script	2	verified	4	7			
+7E17A5	7E17A5	buf	pool_slots_5A5	1	verified	0	5			
+7E17A6	7E17A6	var	pool22_step	1	verified	1	6			
+7E17A7	7E17A7	var	pool22_step_timer	1	verified	4	7			
+7E17A8	7E17A9	var	pool22_owner	2	verified	3	9			
+7E17AA	7E17AB	buf	pool_slots_5AA	2	verified	0	5	7E17AA pool22_intensity_prev		
+7E17AC	7E17AD	var	pool22_work_2c	2	verified	6	12			
+7E17AE	7E17AF	var	pool22_life_timer	2	verified	4	9			
+7E17B0	7E17B0	var	pool22_work_30	1	verified	1	7			
+7E17B1	7E17B1	buf	pool_slots_5B1	1	verified	0	5	7E17B1 pool22_local_31		
+7E17B2	7E17B2	var	pool22_work_32	1	verified	1	7			
+7E17B3	7E17B3	buf	pool_slots_5B3	1	verified	0	5			
+7E17B4	7E17B5	var	pool22_screen_y_bias	2	verified	3	12			
+7E17B6	7E17B6	var	pool22_local_36	1	verified	1	9			
+7E17B7	7E17B7	var	pool22_local_37	1	verified	1	8			
+7E17B8	7E17BD	buf	pool_slots_5B8	6	verified	0	5			
+7E17BE	7E17BF	var	pool22_draw_list	2	verified	1	10			
+7E17C0	7E17C1	var	pool23_active	2	verified	9	18	7E17C1 pool23_type		
+7E17C2	7E17CB	var	pool23_param	10	verified	30	40	7E17C3 pool23_state, 7E17C5 pool23_oam_attr, 7E17C6 pool23_oam_flags		
+7E17CC	7E17CD	var	pool23_frame_ptr	2	verified	2	7			
+7E17CE	7E17CF	var	pool23_frame_bank	2	verified	2	7			
+7E17D0	7E17D1	buf	pool_slots_5D0	2	verified	0	5	7E17D1 pool23_work_11		
+7E17D2	7E17D4	var	pool23_x	3	verified	7	14	7E17D3 pool23_x_word		
+7E17D5	7E17D5	buf	pool_slots_5D5	1	verified	0	5	7E17D5 pool23_work_15		
+7E17D6	7E17D8	var	pool23_height	3	verified	7	14	7E17D7 pool23_y_word		
+7E17D9	7E17DA	buf	pool_slots_5D9	2	verified	0	5			
+7E17DB	7E17DC	var	pool23_sort_depth	2	verified	4	10			
+7E17DD	7E17DE	var	pool23_vx	2	verified	3	10			
+7E17DF	7E17E0	var	pool23_vz	2	verified	5	10	7E17E0 pool23_show_parity		
+7E17E1	7E17E2	buf	pool_slots_5E1	2	verified	0	5			
+7E17E3	7E17E4	var	pool23_script	2	verified	3	7			
+7E17E5	7E17E5	buf	pool_slots_5E5	1	verified	0	5			
+7E17E6	7E17E6	var	pool23_step	1	verified	1	6			
+7E17E7	7E17E7	var	pool23_step_timer	1	verified	3	7			
+7E17E8	7E17E9	var	pool23_owner	2	verified	1	8			
+7E17EA	7E17EB	buf	pool_slots_5EA	2	verified	0	5	7E17EA pool23_intensity_prev		
+7E17EC	7E17ED	var	pool23_work_2c	2	verified	4	10			
+7E17EE	7E17EF	var	pool23_life_timer	2	verified	4	9			
+7E17F0	7E17F1	buf	pool_slots_5F0	2	verified	0	5	7E17F0 pool23_work_30, 7E17F1 pool23_local_31		
+7E17F2	7E17F2	var	pool23_work_32	1	verified	1	7			
+7E17F3	7E17F3	buf	pool_slots_5F3	1	verified	0	5			
+7E17F4	7E17F5	var	pool23_screen_y_bias	2	verified	1	8			
+7E17F6	7E17F6	var	pool23_local_36	1	verified	1	9			
+7E17F7	7E17F7	var	pool23_local_37	1	verified	1	8			
+7E17F8	7E17FD	buf	pool_slots_5F8	6	verified	0	5			
+7E17FE	7E17FF	var	pool23_draw_list	2	verified	1	8			
+7E1800	7E1801	var	pool24_active	2	verified	7	14	7E1801 pool24_type		
+7E1802	7E1805	var	pool24_param	4	verified	18	19	7E1803 pool24_state, 7E1805 pool24_oam_attr		
+7E1806	7E180B	var	pool24_oam_flags	6	verified	8	22			
+7E180C	7E180D	var	pool24_frame_ptr	2	verified	2	7			
+7E180E	7E180F	var	pool24_frame_bank	2	verified	2	7			
+7E1810	7E1811	buf	pool_slots_610	2	verified	0	5	7E1811 pool24_work_11		
+7E1812	7E1814	var	pool24_x	3	verified	5	11	7E1813 pool24_x_word		
+7E1815	7E1815	buf	pool_slots_615	1	verified	0	5	7E1815 pool24_work_15		
+7E1816	7E1818	var	pool24_height	3	verified	5	11	7E1817 pool24_y_word		
+7E1819	7E181A	buf	pool_slots_619	2	verified	0	5			
+7E181B	7E181C	var	pool24_sort_depth	2	verified	4	9			
+7E181D	7E181E	var	pool24_vx	2	verified	2	9			
+7E181F	7E1820	var	pool24_vz	2	verified	2	8	7E1820 pool24_show_parity		
+7E1821	7E1822	buf	pool_slots_621	2	verified	0	5			
+7E1823	7E1824	var	pool24_script	2	verified	3	7			
+7E1825	7E1825	buf	pool_slots_625	1	verified	0	5			
+7E1826	7E1826	var	pool24_step	1	verified	1	6			
+7E1827	7E1827	var	pool24_step_timer	1	verified	3	7			
+7E1828	7E182B	buf	pool_slots_628	4	verified	0	5	7E1828 pool24_owner, 7E182A pool24_intensity_prev		
+7E182C	7E182D	var	pool24_work_2c	2	verified	3	9			
+7E182E	7E182F	var	pool24_life_timer	2	verified	2	7			
+7E1830	7E1833	buf	pool_slots_630	4	verified	0	6	7E1830 pool24_work_30, 7E1831 pool24_local_31, 7E1832 pool24_work_32		
+7E1834	7E1835	var	pool24_screen_y_bias	2	verified	1	8			
+7E1836	7E1836	var	pool24_local_36	1	verified	1	9			
+7E1837	7E1837	var	pool24_local_37	1	verified	1	8			
+7E1838	7E183D	buf	pool_slots_638	6	verified	0	5			
+7E183E	7E183F	var	pool24_draw_list	2	verified	1	7			
+7E1840	7E1841	var	pool25_active	2	verified	5	10	7E1841 pool25_type		
+7E1842	7E1843	var	pool25_param	2	verified	4	10	7E1843 pool25_state		
+7E1844	7E1845	var	pool25_04	2	verified	2	6	7E1845 pool25_oam_attr		
+7E1846	7E184B	var	pool25_oam_flags	6	verified	8	14			
+7E184C	7E184D	var	pool25_frame_ptr	2	verified	2	7			
+7E184E	7E184F	var	pool25_frame_bank	2	verified	2	7			
+7E1850	7E1852	buf	pool_slots_650	3	verified	0	5	7E1851 pool25_work_11		
+7E1853	7E1854	var	pool25_x_word	2	verified	1	6			
+7E1855	7E1856	buf	pool_slots_655	2	verified	0	5	7E1855 pool25_work_15		
+7E1857	7E1858	var	pool25_y_word	2	verified	1	6			
+7E1859	7E185A	buf	pool_slots_659	2	verified	0	5			
+7E185B	7E185C	var	pool25_sort_depth	2	verified	1	7			
+7E185D	7E1862	buf	pool_slots_65D	6	verified	0	5	7E1860 pool25_show_parity		
+7E1863	7E1864	var	pool25_script	2	verified	3	7			
+7E1865	7E1865	buf	pool_slots_665	1	verified	0	5			
+7E1866	7E1866	var	pool25_step	1	verified	1	6			
+7E1867	7E1867	var	pool25_step_timer	1	verified	2	7			
+7E1868	7E187D	buf	pool_slots_668	22	verified	0	5	7E1868 pool25_owner, 7E186A pool25_intensity_prev, 7E186C pool25_work_2c, 7E186E pool25_life_timer, 7E1870 pool25_work_30, 7E1871 pool25_local_31, 7E1872 pool25_work_32, 7E1874 pool25_screen_y_bias, 7E1876 pool25_local_36, 7E1877 pool25_local_37		
+7E187E	7E187F	var	pool25_draw_list	2	verified	0	6			
+7E1880	7E1881	var	pool26_active	2	verified	5	10	7E1881 pool26_type		
+7E1882	7E1883	var	pool26_param	2	verified	4	10	7E1883 pool26_state		
+7E1884	7E1885	var	pool26_04	2	verified	2	6	7E1885 pool26_oam_attr		
+7E1886	7E188B	var	pool26_oam_flags	6	verified	8	14			
+7E188C	7E188D	var	pool26_frame_ptr	2	verified	2	7			
+7E188E	7E188F	var	pool26_frame_bank	2	verified	2	7			
+7E1890	7E1892	buf	pool_slots_690	3	verified	0	5	7E1891 pool26_work_11		
+7E1893	7E1894	var	pool26_x_word	2	verified	1	6			
+7E1895	7E1896	buf	pool_slots_695	2	verified	0	5	7E1895 pool26_work_15		
+7E1897	7E1898	var	pool26_y_word	2	verified	1	6			
+7E1899	7E189A	buf	pool_slots_699	2	verified	0	5			
+7E189B	7E189C	var	pool26_sort_depth	2	verified	1	7			
+7E189D	7E18A2	buf	pool_slots_69D	6	verified	0	5	7E18A0 pool26_show_parity		
+7E18A3	7E18A4	var	pool26_script	2	verified	3	7			
+7E18A5	7E18A5	buf	pool_slots_6A5	1	verified	0	5			
+7E18A6	7E18A6	var	pool26_step	1	verified	1	6			
+7E18A7	7E18A7	var	pool26_step_timer	1	verified	2	7			
+7E18A8	7E18BD	buf	pool_slots_6A8	22	verified	0	5	7E18A8 pool26_owner, 7E18AA pool26_intensity_prev, 7E18AC pool26_work_2c, 7E18AE pool26_life_timer, 7E18B0 pool26_work_30, 7E18B1 pool26_local_31, 7E18B2 pool26_work_32, 7E18B4 pool26_screen_y_bias, 7E18B6 pool26_local_36, 7E18B7 pool26_local_37		
+7E18BE	7E18BF	var	pool26_draw_list	2	verified	0	6			
+7E18C0	7E18C0	var	pool27_active	1	verified	3	6			
+7E18C1	7E18C1	var	pool27_type	1	verified	2	6			
+7E18C2	7E18C2	var	pool27_param	1	verified	1	6			
+7E18C3	7E18C3	var	pool27_state	1	verified	1	6			
+7E18C4	7E18C5	buf	pool_slots_6C4	2	verified	1	5	7E18C5 pool27_oam_attr		
+7E18C6	7E18C6	var	pool27_oam_flags	1	verified	1	6			
+7E18C7	7E18CB	buf	pool_slots_6C7	5	verified	3	7			
+7E18CC	7E18CD	var	pool27_frame_ptr	2	verified	1	6			
+7E18CE	7E18CE	var	pool27_frame_bank	1	verified	1	6			
+7E18CF	7E18DA	buf	pool_slots_6CF	12	verified	0	5	7E18D1 pool27_work_11, 7E18D3 pool27_x_word, 7E18D5 pool27_work_15, 7E18D7 pool27_y_word		
+7E18DB	7E18DC	var	pool27_sort_depth	2	verified	1	6			
+7E18DD	7E18E2	buf	pool_slots_6DD	6	verified	0	5	7E18E0 pool27_show_parity		
+7E18E3	7E18E4	var	pool27_script	2	verified	2	6			
+7E18E5	7E18E5	buf	pool_slots_6E5	1	verified	0	5			
+7E18E6	7E18E6	var	pool27_step	1	verified	0	6			
+7E18E7	7E18E7	var	pool27_step_timer	1	verified	0	6			
+7E18E8	7E18FF	buf	pool_slots_6E8	24	verified	0	5	7E18E8 pool27_owner, 7E18EA pool27_intensity_prev, 7E18EC pool27_work_2c, 7E18EE pool27_life_timer, 7E18F0 pool27_work_30, 7E18F1 pool27_local_31, 7E18F2 pool27_work_32, 7E18F4 pool27_screen_y_bias, 7E18F6 pool27_local_36, 7E18F7 pool27_local_37, 7E18FE pool27_draw_list		
+7E1900	7E1900	var	pool28_active	1	verified	3	6			
+7E1901	7E1901	var	pool28_type	1	verified	2	6			
+7E1902	7E1902	var	pool28_param	1	verified	1	6			
+7E1903	7E1903	var	pool28_state	1	verified	1	6			
+7E1904	7E1905	buf	pool_slots_704	2	verified	1	5	7E1905 pool28_oam_attr		
+7E1906	7E1906	var	pool28_oam_flags	1	verified	1	6			
+7E1907	7E190B	buf	pool_slots_707	5	verified	3	7			
+7E190C	7E190D	var	pool28_frame_ptr	2	verified	1	6			
+7E190E	7E190E	var	pool28_frame_bank	1	verified	1	6			
+7E190F	7E191A	buf	pool_slots_70F	12	verified	0	5	7E1911 pool28_work_11, 7E1913 pool28_x_word, 7E1915 pool28_work_15, 7E1917 pool28_y_word		
+7E191B	7E191C	var	pool28_sort_depth	2	verified	1	6			
+7E191D	7E1922	buf	pool_slots_71D	6	verified	0	5	7E1920 pool28_show_parity		
+7E1923	7E1924	var	pool28_script	2	verified	2	6			
+7E1925	7E1925	buf	pool_slots_725	1	verified	0	5			
+7E1926	7E1926	var	pool28_step	1	verified	0	6			
+7E1927	7E1927	var	pool28_step_timer	1	verified	0	6			
+7E1928	7E193F	buf	pool_slots_728	24	verified	0	5	7E1928 pool28_owner, 7E192A pool28_intensity_prev, 7E192C pool28_work_2c, 7E192E pool28_life_timer, 7E1930 pool28_work_30, 7E1931 pool28_local_31, 7E1932 pool28_work_32, 7E1934 pool28_screen_y_bias, 7E1936 pool28_local_36, 7E1937 pool28_local_37, 7E193E pool28_draw_list		
+7E1940	7E1940	var	pool29_active	1	verified	3	6			
+7E1941	7E1941	var	pool29_type	1	verified	2	6			
+7E1942	7E1942	var	pool29_param	1	verified	1	6			
+7E1943	7E1943	var	pool29_state	1	verified	1	6			
+7E1944	7E1945	buf	pool_slots_744	2	verified	1	5	7E1945 pool29_oam_attr		
+7E1946	7E1946	var	pool29_oam_flags	1	verified	1	6			
+7E1947	7E194B	buf	pool_slots_747	5	verified	3	7			
+7E194C	7E194D	var	pool29_frame_ptr	2	verified	1	6			
+7E194E	7E194E	var	pool29_frame_bank	1	verified	1	6			
+7E194F	7E195A	buf	pool_slots_74F	12	verified	0	5	7E1951 pool29_work_11, 7E1953 pool29_x_word, 7E1955 pool29_work_15, 7E1957 pool29_y_word		
+7E195B	7E195C	var	pool29_sort_depth	2	verified	1	6			
+7E195D	7E1962	buf	pool_slots_75D	6	verified	0	5	7E1960 pool29_show_parity		
+7E1963	7E1964	var	pool29_script	2	verified	2	6			
+7E1965	7E1965	buf	pool_slots_765	1	verified	0	5			
+7E1966	7E1966	var	pool29_step	1	verified	0	6			
+7E1967	7E1967	var	pool29_step_timer	1	verified	0	6			
+7E1968	7E197F	buf	pool_slots_768	24	verified	0	5	7E1968 pool29_owner, 7E196A pool29_intensity_prev, 7E196C pool29_work_2c, 7E196E pool29_life_timer, 7E1970 pool29_work_30, 7E1971 pool29_local_31, 7E1972 pool29_work_32, 7E1974 pool29_screen_y_bias, 7E1976 pool29_local_36, 7E1977 pool29_local_37, 7E197E pool29_draw_list		
+7E1980	7E1980	var	pool30_active	1	verified	3	6			
+7E1981	7E1981	var	pool30_type	1	verified	2	6			
+7E1982	7E1982	var	pool30_param	1	verified	1	6			
+7E1983	7E1983	var	pool30_state	1	verified	1	6			
+7E1984	7E1985	buf	pool_slots_784	2	verified	1	5	7E1985 pool30_oam_attr		
+7E1986	7E1986	var	pool30_oam_flags	1	verified	1	6			
+7E1987	7E198B	buf	pool_slots_787	5	verified	3	7			
+7E198C	7E198D	var	pool30_frame_ptr	2	verified	1	6			
+7E198E	7E198E	var	pool30_frame_bank	1	verified	1	6			
+7E198F	7E199A	buf	pool_slots_78F	12	verified	0	5	7E1991 pool30_work_11, 7E1993 pool30_x_word, 7E1995 pool30_work_15, 7E1997 pool30_y_word		
+7E199B	7E199C	var	pool30_sort_depth	2	verified	1	6			
+7E199D	7E19A2	buf	pool_slots_79D	6	verified	0	5	7E19A0 pool30_show_parity		
+7E19A3	7E19A4	var	pool30_script	2	verified	2	6			
+7E19A5	7E19A5	buf	pool_slots_7A5	1	verified	0	5			
+7E19A6	7E19A6	var	pool30_step	1	verified	0	6			
+7E19A7	7E19A7	var	pool30_step_timer	1	verified	0	6			
+7E19A8	7E19BF	buf	pool_slots_7A8	24	verified	0	5	7E19A8 pool30_owner, 7E19AA pool30_intensity_prev, 7E19AC pool30_work_2c, 7E19AE pool30_life_timer, 7E19B0 pool30_work_30, 7E19B1 pool30_local_31, 7E19B2 pool30_work_32, 7E19B4 pool30_screen_y_bias, 7E19B6 pool30_local_36, 7E19B7 pool30_local_37, 7E19BE pool30_draw_list		
+7E19C0	7E19C0	var	pool31_active	1	verified	1	5			
+7E19C1	7E1A03	buf	pool_slots_7C1	67	verified	5	13	7E19C1 pool31_type, 7E19C2 pool31_param, 7E19C3 pool31_state, 7E19C5 pool31_oam_attr, 7E19C6 pool31_oam_flags, 7E19CC pool31_frame_ptr, 7E19CE pool31_frame_bank, 7E19D1 pool31_work_11, 7E19D3 pool31_x_word, 7E19D5 pool31_work_15, 7E19D7 pool31_y_word, 7E19DB pool31_sort_depth, 7E19E0 pool31_show_parity, 7E19E8 pool31_owner, 7E19EA pool31_intensity_prev, 7E19EC pool31_work_2c, 7E19EE pool31_life_timer, 7E19F0 pool31_work_30, 7E19F1 pool31_local_31, 7E19F2 pool31_work_32, 7E19F4 pool31_screen_y_bias, 7E19F6 pool31_local_36, 7E19F7 pool31_local_37, 7E19FE pool31_draw_list		
+7E1A04	7E1A04	var	pin_slot_target	1	verified	8	7			
+7E1A05	7E1A05	var	pin_slot_target_1	1	verified	9	8			
+7E1A06	7E1A06	var	pin_slot_target_2	1	verified	7	7			
+7E1A07	7E1A07	var	pin_slot_target_3	1	verified	8	8			
+7E1A08	7E1A0F	buf	pin_slot_counter	8	verified	6	9			
+7E1A10	7E1A11	var	hold_queue_wrestler	2	verified	5	6			
+7E1A12	7E1A15	buf	hold_queue_timer	4	verified	1	6			
+7E1A16	7E1A16	var	team_members	1	verified	4	8			
+7E1A17	7E1A17	var	team_members_1	1	verified	3	8			
+7E1A18	7E1A19	buf	clear_only_1a18	2	verified	0	4		cleared by C00032 / C01D24 only, never read in the replays	verified
+7E1A1A	7E1A1A	var	team_alive	1	verified	2	8			
+7E1A1B	7E1A1B	var	team_alive_1	1	verified	2	8			
+7E1A1C	7E1A1C	var	round_end_delay	1	verified	2	6		frames left before the round ends (C10AE5 at 0)	verified
+7E1A1D	7E1A1F	buf	clear_only_1a1d	3	verified	0	4		cleared by C00032 / C01D24 only, never read in the replays	verified
+7E1A20	7E1A20	buf	pin_mark_obj	1	verified	2	6			
+7E1A21	7E1A23	buf	pin_mark_obj_1	3	verified	2	7			
+7E1A24	7E1A27	buf	pin_mark_arg	4	verified	1	5			
+7E1A28	7E1A29	var	team_ref_obj	2	verified	6	7		word D-page pointer of the team referee C10A59 (D = 1A00): object page being visited, starts at 0800 (C10A5F) and gains 0200 per slot (C10A79 / C10ACF), four slots	verified
+7E1A2A	7E1A2B	buf	clear_only_1a2a	2	verified	0	4		cleared by C00032 / C01D24 only, never read in the replays	verified
+7E1A2C	7E1A2D	var	hold_name_base	2	verified	2	6		hold queue display: base of the queued wrestler tile index (X = 2 x +01 + `$1A2C`); 14 after the first draw; read by C10A59 (C10D18: ADC `$2C`; C10D2D: LDA)	verified
+7E1A2E	7E1A33	buf	clear_only_1a2e	6	verified	0	4		cleared by C00032 / C01D24 only, never read in the replays	verified
+7E1A34	7E1A35	var	hold_loop_index	2	verified	3	6		byte index of the hold queue loop C10CBB (STX at C10CDD, INC at C10D24, CMP #02): the queue entry being counted down	verified
+7E1A36	7E1A3B	buf	clear_only_1a36	6	verified	0	4		cleared by C00032 / C01D24 only, never read in the replays	verified
+7E1A3C	7E1A3C	var	team_ref_slot	1	verified	1	5		byte slot counter k (0-3) of the team referee loops C10A59 (INC at C10A82 / C10AD8, CMP #04) and pin counter index in C10C3D	verified
+7E1A3D	7E1A5F	buf	clear_only_1a3d	35	verified	0	4			
+7E1A60	7E1A60	var	ref_count	1	verified	7	9		the referee's count (pin fall at 3, count out at 20)	verified
+7E1A61	7E1A61	var	round_decided	1	verified	11	6		set when the round's result is decided; the AI driver and the result messages return early	verified
+7E1A62	7E1A62	var	count_out	1	verified	8	6		referee: 01 count out (message 1E), FF = the judge's mark; 0 none (forks of the Time over section)	verified
+7E1A63	7E1A63	var	result_pinfall	1	verified	4	4		result flag tested first by the result message C069F8 (message list X0)	verified
+7E1A64	7E1A65	var	no_contest	2	verified	27	8	7E1A65 time_over	no contest (second draw); result message X3 / X6	verified
+7E1A66	7E1A66	var	give_up	1	verified	2	5		give up flag; result message X2 (GIVE UP)	verified
+7E1A67	7E1A67	var	result_flow_done	1	verified	0	6		set to 1 at the end of the round result flow C02193, cleared with `$5F` at C02260; never read (write-only flag)	verified
+7E1A68	7E1A68	var	result_wait	1	verified	3	6		C02260 waits for `$5F` != 0 or this = 0A; C1BDE7 / C1C4EC / C1D79E / C1E1A9 cap it at 0A, C152A1 sets 6, C14482 / C11073 / C152F1 set 0A; the end-of-match signal sense is open	verified
+7E1A69	7E1A69	var	pin_holder	1	verified	10	12		singles hold: 0 none, else 81 + number of the holding wrestler (`+78`, C1D509); referee tests bit 0 for the held side; kick-out clears it; read by C02868 (C0287C: nonzero takes C0288A), C10194 (C101D7: with count_out gates the time-over path), C101F0 (C10203 / C1020C) and C026C8	verified
+7E1A6A	7E1A6A	var	team_human_pinned	1	verified	0	6		a human pinned in team play (the player drops out, NO CONTEST)	verified
+7E1A6B	7E1A6C	var	team_total_a	2	verified	5	9		word: team A raw sum of `+79` (C10E6E), counted down on the tally screen	verified
+7E1A6D	7E1A6E	var	team_total_b	2	verified	5	9		word: team B raw sum of `+79` (C10E6E), counted down on the tally screen	verified
+7E1A6F	7E1A6F	var	clock_frames	1	verified	1	8		frame count of the match clock (60 frames = one second)	verified
+7E1A70	7E1A71	var	clock_seconds	2	verified	17	10	7E1A71 clock_minutes	match clock seconds, BCD (00-59)	verified
+7E1A72	7E1A73	var	ring_item_kind	2	verified	2	8	7E1A73 ring_item_kind_b	bucket + 1 of the ringside object 1000 (C18BE7); cleared by the match preamble	verified
+7E1A74	7E1A74	var	ring_item_kind_c	1	verified	0	5		third byte of the ring item request cleared together with ring_item_kind / _b by C18BBF-C18BC7 before the random roll; never read	verified
+7E1A75	7E1A75	buf	clear_only_1a75	1	verified	0	4		cleared by C00032 / C01D24 only, never read in the replays	verified
+7E1A76	7E1A76	var	lamp_level	1	verified	6	16		"stage lamp 0 flicker level 0..15 (decays; C22592 steps it, C12405 stores 12..15, C19C74 stores 89), not ""set to 0A"""	verified
+7E1A77	7E1A77	var	lamp_level_1	1	verified	6	16		same for lamp 1; read by C20FC2 (C20FEF: nonzero then tests lamp_timer; C21007 DEC) and C22592 (C2259B / C225A0: bit 7 selects a table row; C225B0 DEC)	verified
+7E1A78	7E1A78	var	crowd_pose	1	verified	2	10		crowd pose step index (C21331 counts it down)	verified
+7E1A79	7E1A79	var	lamp_frame_last	1	verified	1	6		last lamp frame sent to the lamp pool body: C21039 compares +1F with it and, when it changes, stores it and calls C20305; cleared by C02654	verified
+7E1A7A	7E1A7A	var	lamp_timer	1	verified	4	15		timer of lamp 0 (a strike sets 03)	verified
+7E1A7B	7E1A7B	var	lamp_timer_1	1	verified	4	15		timer of lamp 1	verified
+7E1A7C	7E1A7C	var	crowd_pose_timer	1	verified	1	10		crowd pose step 0..3 (not a frame timer): restarted at 3 by the strike and move code (C19C94, C15971, C13A0C, C136C0, C142DC), stepped 3 -> 2 -> 1 by C21331 (C21349), reloaded from 1 as 3 / 2 / 1 / 0	verified
+7E1A7D	7E1A7D	var	hdma_flash_step	1	verified	3	15		step index of the HDMA 6 pool object C2145A (C0:CE0F[it]); several C1 moves set it (18)	verified
+7E1A7E	7E1A7E	var	flash_param_a	1	verified	1	7		request byte written by move scripts with flash_param_b (C19C97: 02 / 18; C19CA6: 00 / 20); consumer not traced	verified
+7E1A7F	7E1A7F	var	flash_param_b	1	verified	2	8		pair of flash_param_a; read by C1BC60 (C1BC62: zero skips; the low nibble goes to scratch and C1BC6B decrements it)	verified
+7E1A80	7E1A80	var	banner_state	1	verified	1	9		round banner state, even 0-10, index into the word table C1:0068 (0 waits for the timer, 2 clears `$0600`, 4 / 8 slide the banner, 6 holds, 10 restarts)	verified
+7E1A81	7E1A81	var	banner_index	1	verified	2	5		banner number (sound `$1A81` + 61, wait time C0:AB5C[it])	verified
+7E1A82	7E1A82	var	banner_hold	1	verified	1	6		banner hold timer (78)	verified
+7E1A83	7E1A83	buf	clear_only_1a83	1	verified	0	4		cleared by C00032 / C01D24 only, never read in the replays	verified
+7E1A84	7E1A85	var	camera_x	2	verified	19	8		camera x (moved toward `$1A8A` by at most 4 a call); read by the object drawer C1F5A2 (screen x = world - camera), C12299 (C12312 SBC) and the smoothing C1BB53 (goal - camera, clamped to 4)	verified
+7E1A86	7E1A86	buf	clear_only_1a86	1	verified	0	4		cleared by C00032 / C01D24 only, never read in the replays	verified
+7E1A87	7E1A88	var	camera_y	2	verified	17	9		camera y (moved toward `$1A8D`; shake added); read by the object drawer C1F5A2, C12299 (C12325 SBC) and the smoothing C1BB53 (goal - camera, plus the shake)	verified
+7E1A89	7E1A8B	var	w_7E1A89	3	verified	24	13	7E1A8A camera_goal_x		
+7E1A8C	7E1A8C	buf	clear_only_1a8c	1	verified	0	4		cleared by C00032 / C01D24 only, never read in the replays	verified
+7E1A8D	7E1A90	var	camera_goal_y	4	verified	14	10		camera y goal set by C1B90B	verified
+7E1A91	7E1A92	var	cam_limit_x	2	verified	3	8		camera goal x limit word (C11FE0 loads it, 00F0 set at C13A75-C13A78): used as a lower bound of camera_goal_x when cam_limit_flag is positive and as an upper bound when it is negative ( re-read of C11FE0-C11FF9)	verified
+7E1A93	7E1A94	var	cam_limit_flag	2	verified	3	10		camera limit mode word for cam_limit_x: 0 = off; positive (1, set with cam_limit_x = 00F0 at C13A7B) = camera_goal_x is raised to the limit when below it (C11FE6-C11FF9 CMP, BRA store); negative (8000) = camera_goal_x is lowered to the limit when above it; cleared by the match parent C111D6 / C11E35 unless a wrestler is in state 32-40 ( re-read)	verified
+7E1A95	7E1A96	var	throw_flag	2	verified	6	22		set to 80 when a throw is applied to the target (C19724), cleared at its deferred step and by the throw setup; read by the camera C1B90B (C1BB43: nonzero runs the alternate smoothing C1BC60, zero runs C1BB53)	verified
+7E1A97	7E1A97	var	hit_damage	1	verified	17	11		damage of the current hit	verified
+7E1A98	7E1A98	var	attack_b3	1	verified	11	5		byte 3 of the attack record (guard counter step C0:C235[it & 3]); read by C1AF63 (C1B14D: a value of 3 or more jumps to the strike chain C1B154) and C1979B (C19846: the sign bit decides whether the deferred throw step runs)	verified
+7E1A99	7E1A99	var	reaction_category	1	verified	3	10		body category of the hit (reaction)	verified
+7E1A9A	7E1A9B	var	guard_category	2	verified	4	12		body category of the hit (guard)	verified
+7E1A9C	7E1A9D	buf	team_pair_words	2	verified	1	5			
+7E1A9E	7E1AAB	buf	team_pair_words_2	14	verified	2	8			
+7E1AAC	7E1AAF	buf	fx_target_ptr	4	verified	2	6			
+7E1AB0	7E1AB1	var	rank_specials	2	verified	2	6		+1 per human entry into a special-move body	verified
+7E1AB2	7E1AB3	var	rank_throws	2	verified	2	6		+1 per human throw release	verified
+7E1AB4	7E1AB4	var	rank	1	verified	3	10		the CPU rank (saturating; `$1B63` = rank >> 3); read by C06C58 (C06D0D: ADC rank, 255 on carry) and C06D67 (C06D67: compared with rank_floor)	verified
+7E1AB5	7E1AB6	var	tally_obj	2	verified	4	7			
+7E1AB7	7E1AB8	var	tally_obj_2	2	verified	4	5			
+7E1AB9	7E1AB9	buf	tally_num_a_low	1	verified	1	4		low byte of the 3-byte BCD number shown by the score tally (c0_numtext C0530A reads ($00),Y for Y = 2..0 from the pointer Y = 1AB9, C05336); never written after the clears (C00032 / C01D24 / C026B2 / C026C0), so the displayed numbers end in 00; the other two bytes are tally_bcd $1ABA	verified
+7E1ABA	7E1ABB	var	tally_bcd	2	verified	5	13		score-tally screen accumulator, decimal (SED) add of C052B5 into byte `$1ABA`[`$3C`]; cleared before each line, 0100 at C04E38	verified
+7E1ABC	7E1ABD	buf	tally_num_b_low	2	verified	1	4			
+7E1ABE	7E1ABF	var	tally_bcd_b	2	verified	5	10		word $1ABE cleared with tally_bcd $1ABA at C04EE4-C04EE7 and C04F31-C04F34 (score tally C04CED), the number text source Y = $1ABD at C04ED2; five readers	verified
+7E1AC0	7E1AC1	buf	tally_num_c_low	2	verified	1	4			
+7E1AC2	7E1AC2	buf	tally_remaining	1	verified	3	7			
+7E1AC3	7E1AC8	buf	tally_remaining_1	6	verified	5	9			
+7E1AC9	7E1AC9	var	match_running	1	verified	2	6		incremented at match start, cleared at its end; the AI driver returns while it is 0	verified
+7E1ACA	7E1ACB	var	sound_hold	2	verified	2	17		FF while paused / at the result; C00D56 sends only when it is 0	verified
+7E1ACC	7E1ACC	var	draw_game	1	verified	7	8		draw game (then TIE BREAK); first draw	verified
+7E1ACD	7E1ACD	buf	shape_points	1	verified	3	9			
+7E1ACE	7E1ACE	buf	shape_points_1	1	verified	3	9			
+7E1ACF	7E1B11	buf	shape_points_2	67	verified	5	9			
+7E1B12	7E1B12	var	proj_origin_x	1	verified	1	5		projection origin: screen x added to the projected x of a point (+07 = proj(+11) + `$1B12`); the count-field init writes B3	verified
+7E1B13	7E1B13	var	proj_origin_y	1	verified	1	5		projection origin: screen y added to the projected y (+09 = proj(+12) + `$1B13`); the count-field init writes 70	verified
+7E1B14	7E1B14	var	proj_depth	1	verified	5	11		depth z of the projected object: picks the scale word C0:CC44 / CC76 and the size class; the count-field init writes 60, its tick moves it by -2 / +4	verified
+7E1B15	7E1B15	var	rot_angle_a	1	verified	5	8		rotation angle (0-FF) applied to +11 / +12 of every point of the object; 0 skips the rotation	verified
+7E1B16	7E1B16	var	rot_angle_b	1	verified	5	9		rotation angle applied to +13 / +12; 0 skips the rotation	verified
+7E1B17	7E1B17	var	rot_angle_c	1	verified	3	9		rotation angle that updates +11 from +13 only; 0 skips the rotation	verified
+7E1B18	7E1B18	var	rot_step	1	verified	1	8			
+7E1B19	7E1B19	var	rot_step_1	1	verified	1	9			
+7E1B1A	7E1B1A	var	rot_step_2	1	verified	1	9			
+7E1B1B	7E1B1B	var	shape_count	1	verified	4	7		component-group count of the shape; read by C056A6 (C056BE: X = count of the loop) and C20BC0 (C20BC2: CMP)	verified
+7E1B1C	7E1B1D	var	shape_index	2	verified	11	13		digit / shape-table index of the count fields; read by C056A6 (C056AF: x 2 indexes the table C0:CA20), C0573E, C0563B, C054C0 (DEC, ADC) and C1F1D6 (C1F218: LDY, indexes the table C1:C7C4 subtracted from the step timer)	verified
+7E1B1E	7E1B1E	var	shape_phase	1	verified	2	9		phase counter of the count fields (special values 41 / 62); read by C054C0 (C055DA INC, C055DD: compared with 41 and 62)	verified
+7E1B1F	7E1B1F	var	shape_strike_delay	1	verified	2	6		strike delay of the count fields; read by C054C0 (C0555E: zero skips to C055C9; C05563 DEC, reaching 0 goes to C0556B)	verified
+7E1B20	7E1B20	var	shape_done	1	verified	1	5		success / exit flag of the count fields	verified
+7E1B21	7E1B21	var	shape_exhausted	1	verified	2	5		count fields: exhausted-count flag; read by C054C0 (C054D9, C0550D)	verified
+7E1B22	7E1B22	var	shape_audio_y	1	verified	1	5		count fields: audio-Y accumulator, advanced by four at a strike; read by C054C0 (C05586)	verified
+7E1B23	7E1B23	var	ending_phase	1	verified	0	4		ending sub-state index: C07014 `JMP ($701A,X)` selects the champion / CONGRATULATIONS ceremony step by it (11 entries; C03C63 writes it)	verified
+7E1B24	7E1B31	buf	clear_only_1b24	14	verified	0	3			
+7E1B32	7E1B33	var	ending_caption	2	verified	0	4		base of an ending caption string index (read at C07259 / C07295 / C072AD / C072D8: LDA $1B32 before JSR C02D11, not by C0725F); written by C04D45	verified
+7E1B34	7E1B3E	buf	clear_only_1b34	11	verified	0	3			
+7E1B3F	7E1B3F	var	dlg_screen_variant	1	verified	1	3		selects the dialogue VRAM base (0 = 5000, else 4C00); incremented by the C0743A / C07B40 screens; read by C02E47 (C02E57: zero takes the first VRAM base)	verified
+7E1B40	7E1B62	buf	clear_only_1b40	35	verified	0	3			
+7E1B63	7E1B63	var	cpu_level	1	verified	5	3		CPU damage level (+7A of CPU wrestlers) = rank >> 3	verified
+7E1B64	7E1B64	var	rank_saved	1	verified	3	5		copy of the rank (`$1AB4`) kept for the next match start: written by the rank update C06C15, +1E saturating at the singles match start (C06C0B), reloaded into `$1AB4` (rom_c0_rank / rom_match_setup)	verified
+7E1B65	7E1B66	var	press_count	2	verified	3	5		word: the human's attack presses of the match (INC only in C10EC5); the next match start turns 100 / 200 / 300 / 400 of it into rank points	verified
+7E1B67	7E1B68	buf	clear_only_1b67	2	verified	0	2		cleared by C00032 / C01D24 only, never read in the replays	verified
+7E1B69	7E1B6A	var	rank_term_b	2	verified	1	3		word: running term of the rank, stepped at 31 / 101 / 131 / 201 by C06C7F (C0:ABA9), written back; only that writer	verified
+7E1B6B	7E1B6C	buf	clear_only_1b6b	2	verified	0	2		cleared by C00032 / C01D24 only, never read in the replays	verified
+7E1B6D	7E1B6E	var	human_attacks	2	verified	4	5		human attack attempts (accuracy divisor)	verified
+7E1B6F	7E1B70	var	human_hits	2	verified	5	4		human hits that connected	verified
+7E1B71	7E1B72	buf	clear_only_1b71	2	verified	0	2		cleared by C00032 / C01D24 only, never read in the replays	verified
+7E1B73	7E1B73	var	rank_term_c	1	verified	1	3		running term of the rank stepped at 33 / 65 / 97 / C9 by C06CA9 (C0:ABAE), written back; only that writer	verified
+7E1B74	7E1B74	var	continues_used	1	verified	1	4		continues taken (from `$1BB2..` per pad, C01E66 / C01EA2: the pad's or the largest); subtracts C0:ABB3[min(it, 10)] from the rank at the next start, then cleared	verified
+7E1B75	7E1B75	buf	clear_only_1b75	1	verified	0	2		cleared by C00032 / C01D24 only, never read in the replays	verified
+7E1B76	7E1B76	var	teamrank_cell	1	verified	2	5		team rank cell selector of C06E73 (jump table C0:6E81); C06FDB sets 0 / 2 / 2 x human_count in versus	verified
+7E1B77	7E1B77	var	rank_floor	1	verified	2	3		rank floor: the rank is raised to at least it (C06D67); first venue sets it to C0:ABA1[`$03B0`]	verified
+7E1B78	7E1B78	var	teamrank_obj_00	1	verified	0	3			
+7E1B79	7E1B79	var	teamrank_obj_00_1	1	verified	1	3			
+7E1B7A	7E1B7A	var	teamrank_obj_00_2	1	verified	2	3			
+7E1B7B	7E1B7B	var	teamrank_obj_00_3	1	verified	0	3			
+7E1B7C	7E1B7C	var	teamrank_event_cell	1	verified	1	3		team rank: second cell index (JMP (C06EF7 + it) in C06EF1); a change of an object sets 4	verified
+7E1B7D	7E1B7D	var	teamrank_countdown	1	verified	1	4		team rank: decremented when human_hits changed (C06FF7); at 0 the rank gains 1 and it reloads 0F	verified
+7E1B7E	7E1B7F	var	human_hits_seen	2	verified	1	3		word: value of human_hits (`$1B6F`) at the last team rank step (C06FF7 compares)	verified
+7E1B80	7E1B80	var	rank_tick	1	verified	2	6		counter decremented once per match second (C06219), 9 at match setup, reloaded with 6 at 0 (C06D3A); 0 adds 1 to the rank (verified rank update); what the 9 / 6 period models is open	verified
+7E1B81	7E1B81	var	rematch_pad	1	verified	2	5		versus rematch: pad + 1 of the player who kept the same character (C03E80); its wrestler starts one damage level higher, then cleared (C06BF7)	verified
+7E1B82	7E1B83	var	stage	2	verified	46	9	7E1B83 stage_loop	stage (venue) number	verified
+7E1B84	7E1B85	var	opponent_variant	2	verified	17	23		opponent order variant C0:A3A9[frame & 0F]	verified
+7E1B86	7E1B89	var	pad_slot	4	verified	45	15		four bytes `$1B86`..`$1B89`: slot choice of each pad on the selection screen (80 = pad not in mode_pads); the pick step adds +/-1 wrapping 0..9; read by C02ED2 (C02EE0: a negative byte is skipped, else compared with the slot being searched), C03CD6 (C03D39: ADC pad_slot,X) and C209D3 (C20A1A: LDY pad_slot,X indexes the table C0:C9F1)	verified
+7E1B8A	7E1B8B	var	opponent_id	2	verified	5	9	7E1B8B opponent_id_2	first opponent id picked for the match (word `$1B8A` / `$1B8B` = the first two picks of the stage row); equals the stage model in `rom_stages.py --check`	verified
+7E1B8C	7E1B8D	var	select_char_ptr	2	verified	1	8		pointer word into the character record table C0:A3B9 chosen by C0417C (also kept in `$00`); read by C030BC (C030ED: LDX, the pointer into the record table)	verified
+7E1B8E	7E1B8E	var	select_debounce	1	verified	9	15		mode-select debounce counter (C030BC)	verified
+7E1B8F	7E1B8F	var	select_debounce_pads	1	verified	3	11			
+7E1B90	7E1B90	var	select_debounce_pads_1	1	verified	3	11			
+7E1B91	7E1B91	var	select_debounce_pads_2	1	verified	3	11			
+7E1B92	7E1B93	var	select_timer	2	verified	15	25		selection / continue countdown word (BCD digits shown by the pool object); read by C01EAD (C01EC0: 0168 queues a sound), C20ACC (C20AD7: below B4 changes the colour request) and C21277 (C2128F: the digit object shows it)	verified
+7E1B94	7E1B94	var	select_frames	1	verified	4	19		frame counter of the mode-select tick (3C frames per BCD second of select_timer); read by C030BC (C030D3 DEC; on 0 reload 3C and one BCD step of select_timer), C03876 (C03C6E DEC) and C03298 (C0329F: compared with 4E)	verified
+7E1B95	7E1B95	buf	clear_only_1b95	1	verified	0	8		byte $1B95 inside the selection state block: written only by the clears (boot clear C00032, C01D24) and by the selection resets that zero the whole block with STZ ,X (C033D6 stage,X for X = 1C..0, C03400 / C0343A select_debounce,X, C0354A, C035F3 / C03694 select_char_ptr,X); readers in the replays: 0 (readers column of docs/ram-map.tsv)	verified
+7E1B96	7E1B96	var	select_busy	1	verified	5	10		selection committed (`$1B96` + 1 by C03B94 / C03DAD with `$1B94` = B4): the parents C03876 / C03CC2 then run the busy-mode path C03C63 and the stage blink object C20B71 runs only while it is nonzero	verified
+7E1B97	7E1B97	var	vs_left_index	1	verified	5	11		VS setup C04456: character index of the left portrait, translated through C0:A661 to object +01	verified
+7E1B98	7E1B98	var	vs_right_index	1	verified	5	11		VS setup C04456: character index of the right portrait (from `$1B8A` or a second pad's selection)	verified
+7E1B99	7E1B99	var	partner_mode	1	verified	16	10		1 = versus-style pairing (Player Select shows two cursors for one pad), 0 = cooperation (both humans on one team); read by C03905 (C0394F / C03919: nonzero adds 3 to the table index), C03876 (C03B97: copied to team_pairing), C20A42 (C20A8D: nonzero adds 3 to X), C037E2, C03ACE and C03823 (INC at C0385A)	verified
+7E1B9A	7E1B9A	var	partner_mask_a	1	verified	14	23		partner-selection pad mask A (set by C03823 from `$7A`, `$1BA4`, `$1BA0`)	verified
+7E1B9B	7E1B9B	var	partner_mask_b	1	verified	8	10		partner-selection pad mask B; read by C03876 (C0389C: copied to partner_mask_a), C20A42 (C20A87: BIT), C035E3 (AND) and C037E2	verified
+7E1B9C	7E1B9C	var	select_phase	1	verified	6	11		phase of the team / partner selection: 0 = first phase (pick the human side, `$1B99` toggled), incremented to 1 by C0385D / C0387F / C03ABD for the second phase (the partner pick, confirmation mask D0F0)	verified
+7E1B9D	7E1B9D	var	select_entered	1	verified	13	19		selection screen entered once: set to 1 by the entry (C034B8 / C037D7; the reset arm C033F8 / C03499 / C03583 / C03665 / C03799 / C03B72 first adds 1), cleared at the exits (C038AE / C03B89 / C03CB1); nonzero on a re-entry makes the entry load sound set 26 / 2A (C00D90) and the refresh arms (C03876, C03926, C039B6, C03C90, C03D0D) take their redraw path; see the report	verified
+7E1B9E	7E1B9E	var	select_last_pad	1	verified	3	14		slot / pad last handled by the selection input step (C03A58 stores X; FF = none, C038AB); C05445 / C05636 store 32 / 34 and C20CC5 copies it to +06 of a pool object	verified
+7E1B9F	7E1BA1	var	match_number	3	verified	191	18	7E1BA0 mode_pads	low byte of the word at `$1B9F`: BCD number counted up to 99, its two digits patch the string writer; the high byte is mode_pads; also stored by C01D2A (main task init, value 1; )	verified
+7E1BA2	7E1BA3	var	opp_pool_mask	2	verified	5	6		word: bit mask of opponents already taken / beaten (copy of beaten `$1BC9` at C03422), used by the opponent pick against the word table C0:8008; read by C03EC3 (C03ECA: BIT against the table C0:8008), C03EF2, C04152 (C0416E) and updated (TRB / TSB) by C04908	verified
+7E1BA4	7E1BA4	var	human_count	1	verified	31	6		number of human pads; read by C02029 (C02038: copied to humans_at_start), C01DE8 (C03051: below 3 starts the mode-select timer) and C033B9 (C034AB: 1 human picks song 26, more picks 2A)	verified
+7E1BA5	7E1BA5	var	pad_status_base	1	verified	2	4		byte before pad_status: `$1BA5`[player number 1..4] is the same cell as pad_status[pad]; read directly by the label state code; read by C0295B (C0295C: added to human_count, then cleared) and incremented by C02833 (C027A1)	verified
+7E1BA6	7E1BA9	buf	pad_status	4	verified	6	9			
+7E1BAA	7E1BAA	var	pad_join_pending	1	verified	2	6		byte $1BAA: pad slot number + 1 of a pad that has just joined (C027A6 STA after pad_status[Y] = 08 and pad_played[Y] = 1); the pad-slot loop C026E8 / C0273F tests it, C02722 / C02751 / C0317A clear it	verified
+7E1BAB	7E1BAB	var	clear_only_1bab	1	verified	0	3		byte $1BAB: cleared only by the selection reset C033DC; no reader	verified
+7E1BAC	7E1BAD	var	select_arm_flag	2	verified	9	5	7E1BAD continue_pad	cleared by the selection reset (C033D1) and C03C9D, set by C0495E; with `$1B82` = 9 it chooses the extra-arm selection (C03422)	verified
+7E1BAE	7E1BAF	var	pad_played	2	verified	7	10			
+7E1BB0	7E1BB1	var	pad_played_2	2	verified	5	9			
+7E1BB2	7E1BB2	var	pad_continues	1	verified	4	4			
+7E1BB3	7E1BB3	var	pad_continues_1	1	verified	5	4			
+7E1BB4	7E1BB4	var	pad_continues_2	1	verified	5	3			
+7E1BB5	7E1BB5	var	pad_continues_3	1	verified	4	3			
+7E1BB6	7E1BB7	var	pending_pad	2	verified	19	6		per pad (4 bytes `$1BB6`..): 1 once a Start press joined a pad (C02833); all zero = no pending pad	verified
+7E1BB8	7E1BB9	var	pending_pad_hi	2	verified	18	6		pads 2 and 3 of pending_pad (`$1BB6..$1BB9`), tested as words with `$1BB6` at C023B8 / C03593	verified
+7E1BBA	7E1BBA	var	first_pad_bit	1	verified	0	3		index (0..3) of the lowest set bit of mode_pads: C03411-C0341C scans the bits with BIT $8000,X (table C0:8000 = 1, 2, 4, 8) and stores X; the singles selection setup C033FE then jumps to C0349C; read at C01E60 (LDX $1BBA); C03411-C0341C only writes it	verified
+7E1BBB	7E1BBC	var	versus	2	verified	22	8		versus play (no rank update); read by C02868 (C02877: nonzero takes the C02893 branch) and by C100C4 (C1948E: with versus = 0 and +77 set, INC human_attacks)	verified
+7E1BBD	7E1BBD	var	match_played	1	verified	4	5		nonzero once a match was played: the selection reset C033B9 adds 1 to the pad counters `$1BAE..` of the pads in `$1BA0` and clears it	verified
+7E1BBE	7E1BBE	var	mode_redraw_req	1	verified	3	5		set to 1 at C02364 (game_state = 2 branch) and C023CB when the team bit of mode_pads is set; the mode-select screen reads it (C03016 / C030A9: no brightness 0F while set) and C030BC clears it after redoing the background setup C00506	verified
+7E1BBF	7E1BBF	var	continue_active	1	verified	1	4		set to 1 at C031DE when the continue screen starts (with the four continue digits = 9 and $1E1F = 9), cleared at C03288; C028A1 (start-press predicate) tests it before sound 04	verified
+7E1BC0	7E1BC0	var	mode_snapshot	1	verified	3	7		mode_pads value of the selection start (match_number+2 stored at C03679 / C03553 / C03790, cleared C02167 / C03C3F); ANDed with the team mask table C0:A1F6 in C03C13 / C03C28 and read by C041AF	verified
+7E1BC1	7E1BC2	var	prev_pad_slot	2	verified	1	4			
+7E1BC3	7E1BC4	var	prev_pad_slot_2	2	verified	0	4			
+7E1BC5	7E1BC6	var	pad_object	2	verified	4	9			
+7E1BC7	7E1BC8	var	pad_object_2	2	verified	2	8			
+7E1BC9	7E1BCA	var	beaten	2	verified	3	3		bits of the beaten opponents (9 bits); read by C03C8D (C03DE4: the word is shifted out bit by bit; C03E31: BIT test) and OR-ed (TSB) by C04908	verified
+7E1BCB	7E1BCC	var	cpu_pick_ids	2	verified	3	3			
+7E1BCD	7E1BCD	var	mode_change_count	1	verified	1	4		counter: C03681 increments it when mode_pads differs from the selection-start value match_number+2 (saved to $1BC0 by C03679), cleared with $1C85 at C03C5A / C03C5D; the note lists $1BCD in the cpu_pick_ids array (1BCB..1BCD), which is wrong, cpu_pick_ids is now 1BCB..1BCC	verified
+7E1BCE	7E1BCE	var	no_time_limit	1	verified	6	3		no time limit (the clock draws an infinity sign and never stops the match); read by C02114 (C02117: nonzero skips the clock check), the clock drawer C0620D (C0624A, C06251) and the banner code C10000 (C10052)	verified
+7E1BCF	7E1BCF	var	select_lock	1	verified	2	3		nonzero: the selection pick step exits without moving the cursor (C03B3B)	verified
+7E1BD0	7E1BDF	buf	clear_only_1bd0	16	verified	0	2			
+7E1BE0	7E1BE0	var	hud_blink_timer	1	verified	1	4		HUD blink clock (reset to 0x14 = 20; )	verified
+7E1BE1	7E1BE1	var	hud_blink_phase	1	verified	5	4		HUD blink phase (low nibble) and change bit 7	verified
+7E1BE2	7E1BE2	var	hud_save_slots	1	verified	1	3			
+7E1BE3	7E1BE3	var	hud_save_slots_1	1	verified	1	3			
+7E1BE4	7E1BE4	var	hud_save_slots_2	1	verified	1	3			
+7E1BE5	7E1BE5	var	hud_save_slots_3	1	verified	1	3			
+7E1BE6	7E1BE6	var	hud_save_slots_4	1	verified	1	3			
+7E1BE7	7E1BE7	var	hud_save_slots_5	1	verified	1	3			
+7E1BE8	7E1BE8	var	hud_save_slots_6	1	verified	1	3			
+7E1BE9	7E1BE9	var	hud_save_slots_7	1	verified	1	3			
+7E1BEA	7E1BF1	buf	clear_only_1bea	8	verified	0	2			
+7E1BF2	7E1C71	buf	hud_field_save	128	verified	1	3			
+7E1C72	7E1C73	var	hud_slot_offset	2	verified	5	4			
+7E1C74	7E1C75	var	hud_slot_offset_2	2	verified	5	4			
+7E1C76	7E1C77	var	hud_slot_offset_4	2	verified	5	4			
+7E1C78	7E1C79	var	hud_slot_offset_6	2	verified	5	4			
+7E1C7A	7E1C7A	var	hud_numbers	1	verified	2	3			
+7E1C7B	7E1C7B	var	hud_numbers_1	1	verified	2	3			
+7E1C7C	7E1C7C	var	hud_numbers_2	1	verified	2	3			
+7E1C7D	7E1C7D	var	hud_numbers_3	1	verified	2	3			
+7E1C7E	7E1C7E	var	hud_numbers_old	1	verified	1	3			
+7E1C7F	7E1C7F	var	hud_numbers_old_1	1	verified	1	3			
+7E1C80	7E1C80	var	hud_numbers_old_2	1	verified	1	3			
+7E1C81	7E1C81	var	hud_numbers_old_3	1	verified	1	3			
+7E1C82	7E1C82	var	count_pad_bits	1	verified	5	6		pad bits taking part in the count fields: collects the pads whose `$1BA6 + pad` = 0C; the exhausted-count path removes the bits when the status becomes 0E; set (TSB) by C053DD (C05457) and read / cleared (BIT, TRB) by C054C0 (C0551C, C05516, C05528)	verified
+7E1C83	7E1C83	var	mode_latch	1	verified	3	4		copy of mode_pads taken at C022E3 (continue flow end) and C01D74 (demo pick); bit 6 (team) is tested by C02B9B / C02C38 (profile_index 0300 / 0358) and by the fixed pool body C20DD3 ($28 = 0300 / 0358)	verified
+7E1C84	7E1C84	buf	clear_only_1c84	1	verified	0	2		cleared by C00032 / C01D24 only, never read in the replays	verified
+7E1C85	7E1C85	var	pad_bonus_flags	1	verified	1	4		bit 0 set (TSB C0297E) when the pad bonus C02972 adds 1 to the score, cleared by the selection commit C03C5A	verified
+7E1C86	7E1C87	var	ending_flag	2	verified	11	6		0 in normal play; FE / FF while the ending (game states 26 / 28, C07014 sub-states) runs: C07044 sets FF, C023E8 compares with FE, C110A1 skips the pin-input clear when it is 0 and `$1A61` is nonzero	verified
+7E1C88	7E1C88	var	team_pairing	1	verified	26	3		team pairing (0800+0C00 / 0A00+0E00 when set); read by C10688 (C10A12: nonzero branches to C10A36), C189BC (C18A02: sets bit 04 of the start-position code) and C0650E (C0651C: with multitap_flags 0 selects X = 16)	verified
+7E1C89	7E1C89	var	team_winner	1	verified	12	5		1 if team B won	verified
+7E1C8A	7E1C8A	var	opponent_flag_1c8a	1	verified	1	2		flag $1C8A read at C04AA3 (layers_result C04908) and cleared by C04AA8; one reader	verified
+7E1C8B	7E1C8C	var	cpu_pick_backup	2	verified	0	3			
+7E1C8D	7E1C8F	var	winner	3	verified	28	8	7E1C8E frame_counter, 7E1C8F bgmode_index	singles winner, 1 = 0800, 2 = 0A00	verified
+7E1C90	7E1C90	var	demo	1	verified	5	3		attract demo match flag; read (LDA) by C01D66 (C01D66: nonzero loads mode_pads from the table C0:A0B9), C06C15, C06E73 (nonzero skips the team rank step) and C10A59 (C10AA3)	verified
+7E1C91	7E1C91	var	intro_mode	1	verified	12	7		walk-in / intro mode: 0 normal, negative (FF set at C05773 / C047E0) restarts the walk-in script in C1F1F9 and offsets the intro objects (matchup, corner, ring post bodies); C054EC adds 1, C0546A / C0471A / C1F241 clear it	verified
+7E1C92	7E1C92	var	intro_msg_count	1	verified	6	13		count of running title / intro message objects, set when they spawn (FF by the burst object), decremented as each ends; the intro steps poll for a negative value; read by the message objects C20D02 and C20E52 (DEC), C20E12 (C20E2E: negative = the burst object is running) and the intro steps C01681 / C016A5 / C01712	verified
+7E1C93	7E1C94	var	dlg_vram_dest	2	verified	1	2		word: VRAM destination of the dialogue row, ($1B3F ? 4C00 : 5000) + row x 20 (command 0A)	verified
+7E1C95	7E1C96	var	dlg_vram_len	2	verified	1	2		word: transfer length of the dialogue row, count x 40 bytes (command 0A)	verified
+7E1C97	7E1C97	var	dlg_sound_on	1	verified	2	5		dialogue: nonzero lets a non-space character make a sound (C00B42 with 14); FF command clears it	verified
+7E1C98	7E1C98	var	dlg_char_count	1	verified	1	2		dialogue: character counter advanced per printed character	verified
+7E1C99	7E1C9B	var	dlg_offset	3	verified	3	15	7E1C9A vram_src	dialogue: byte offset selecting the inline cursor table (command 0E); result quotes set 2 x slot; read by C02E92 (C02E9F: added to the base in Y to index the inline cursor table)	verified
+7E1C9C	7E1C9D	var	dlg_saved_cursor	2	verified	0	3		word: cursor saved by dialogue command 0C (low byte restored into dlg_cursor `$8B`); read once, at C02DB6 (R-campaign-c)	verified
+7E1C9E	7E1C9E	buf	hud_buf	1	verified	0	4			
+7E1C9F	7E1C9F	buf	hud_buf_1	1	verified	0	4			
+7E1CA0	7E1CDD	buf	hud_buf_2	62	verified	0	10			
+7E1CDE	7E1CDF	buf	hud_buf_40	2	verified	0	3			
+7E1CE0	7E1D1D	buf	hud_buf_42	62	verified	0	14			
+7E1D1E	7E1D1F	buf	hud_buf_80	2	verified	0	3			
+7E1D20	7E1D21	buf	hud_buf_82	2	verified	0	3			
+7E1D22	7E1D2B	buf	hud_buf_84	10	verified	0	9			
+7E1D2C	7E1D35	buf	hud_buf_8E	10	verified	0	11			
+7E1D36	7E1D5D	buf	hud_buf_98	40	verified	0	12			
+7E1D5E	7E1D5F	buf	hud_buf_C0	2	verified	0	4			
+7E1D60	7E1D63	buf	hud_buf_C2	4	verified	0	4			
+7E1D64	7E1D65	buf	hud_buf_C6	2	verified	0	5			
+7E1D66	7E1D67	buf	hud_buf_C8	2	verified	0	5			
+7E1D68	7E1D69	buf	hud_buf_CA	2	verified	0	3			
+7E1D6A	7E1D9C	buf	hud_buf_CC	51	verified	0	10			
+7E1D9D	7E1DB9	buf	hud_buf_FF	29	verified	0	3			
+7E1DBA	7E1DBA	var	hud_buf_11C	1	verified	0	3			
+7E1DBB	7E1DBB	buf	hud_buf_11D	1	verified	0	2			
+7E1DBC	7E1DBC	var	hud_buf_11E	1	verified	0	3			
+7E1DBD	7E1DBD	buf	hud_buf_11F	1	verified	0	2			
+7E1DBE	7E1DBE	var	hud_buf_120	1	verified	0	3			
+7E1DBF	7E1DBF	buf	hud_buf_121	1	verified	0	2			
+7E1DC0	7E1DC0	var	hud_buf_122	1	verified	0	3			
+7E1DC1	7E1DF9	buf	hud_buf_123	57	verified	0	2			
+7E1DFA	7E1DFA	var	hud_buf_15C	1	verified	0	3			
+7E1DFB	7E1DFB	buf	hud_buf_15D	1	verified	0	2			
+7E1DFC	7E1DFC	var	hud_buf_15E	1	verified	0	3			
+7E1DFD	7E1DFD	buf	hud_buf_15F	1	verified	0	2			
+7E1DFE	7E1DFE	var	hud_buf_160	1	verified	0	3			
+7E1DFF	7E1DFF	buf	hud_buf_161	1	verified	0	2			
+7E1E00	7E1E00	var	hud_buf_162	1	verified	0	3			
+7E1E01	7E1E1D	buf	hud_buf_163	29	verified	0	2			
+7E1E1E	7E1E1E	var	hud_redraw	1	verified	4	4		redraw the whole HUD	verified
+7E1E1F	7E1E1F	var	continue_digit_init	1	verified	1	4		9 stored at C031D9 with the four continue digits (obj0..3_continue_digit), cleared at C03253 / C05C34; C063DC reads it to branch around the per-slot continue timer decrement	verified
+7E1E20	7E1E3F	buf	tile_queue_a	32	verified	1	2			
+7E1E40	7E1E5F	buf	tile_ring_b	32	verified	1	2			
+7E1E60	7E1E60	var	idle_timer	1	verified	1	3		frames the pads have been held (low nibble of `$B0..$B8`), 1E starts the idle task C00208 A = 6AA0 (when idle_enable)	plausible
+7E1E61	7E1FFF	buf	clear_only_1e61	415	verified	0	1			
+7E2000	7E2000	buf	bg_map_buf	1	verified	0	5			
+7E2001	7E2001	buf	bg_map_buf_1	1	verified	0	5			
+7E2002	7E2002	buf	bg_map_buf_2	1	verified	0	8			
+7E2003	7E2015	buf	bg_map_buf_3	19	verified	0	16			
+7E2016	7E203F	buf	bg_map_buf_16	42	verified	0	20			
+7E2040	7E2040	buf	bg_map_buf_40	1	verified	0	4			
+7E2041	7E21A3	buf	bg_map_buf_41	355	verified	0	22			
+7E21A4	7E2220	buf	bg_map_buf_1A4	125	verified	0	23			
+7E2221	7E2221	var	bg_map_buf_221	1	verified	0	7			
+7E2222	7E2222	buf	bg_map_buf_222	1	verified	0	7			
+7E2223	7E2223	var	bg_map_buf_223	1	verified	0	8			
+7E2224	7E2224	buf	bg_map_buf_224	1	verified	0	7			
+7E2225	7E2225	var	bg_map_buf_225	1	verified	0	8			
+7E2226	7E2232	buf	bg_map_buf_226	13	verified	0	12			
+7E2233	7E2233	var	bg_map_buf_233	1	verified	0	11			
+7E2234	7E2234	buf	bg_map_buf_234	1	verified	0	9			
+7E2235	7E2235	var	bg_map_buf_235	1	verified	0	10			
+7E2236	7E2236	buf	bg_map_buf_236	1	verified	0	8			
+7E2237	7E2237	var	bg_map_buf_237	1	verified	0	9			
+7E2238	7E2599	buf	bg_map_buf_238	866	verified	0	22			
+7E259A	7E2619	buf	bg_map_buf_59A	128	verified	0	14			
+7E261A	7E261A	var	bg_map_buf_61A	1	verified	0	4			
+7E261B	7E261B	var	bg_map_buf_61B	1	verified	0	4			
+7E261C	7E261C	var	bg_map_buf_61C	1	verified	0	5			
+7E261D	7E261D	var	bg_map_buf_61D	1	verified	0	5			
+7E261E	7E2FFF	buf	bg_map_buf_61E	2530	verified	0	9			
+7E3000	7E3001	var	cgram_shadow	2	verified	1	3			
+7E3020	7E303F	buf	cgram_shadow_20	32	verified	1	2			
+7E3040	7E30CF	buf	cgram_shadow_40	144	verified	2	4			
+7E30D0	7E30D1	var	cgram_shadow_D0	2	verified	1	3			
+7E30D2	7E30D7	buf	cgram_shadow_D2	6	verified	0	3			
+7E30D8	7E30D9	var	cgram_shadow_D8	2	verified	1	3			
+7E30DA	7E30DF	buf	cgram_shadow_DA	6	verified	0	3			
+7E30E0	7E30FF	buf	cgram_shadow_E0	32	verified	0	4			
+7E3100	7E3103	buf	cgram_shadow_100	4	verified	1	3			
+7E3104	7E3105	buf	cgram_shadow_104	2	verified	2	4			
+7E3106	7E312B	buf	cgram_shadow_106	38	verified	2	5			
+7E312C	7E3133	buf	cgram_shadow_12C	8	verified	1	5			
+7E3134	7E3135	var	cgram_shadow_134	2	verified	1	6			
+7E3136	7E3137	var	cgram_shadow_136	2	verified	1	6			
+7E3138	7E313F	buf	cgram_shadow_138	8	verified	1	5			
+7E3140	7E315F	buf	cgram_shadow_140	32	verified	1	3			
+7E3160	7E317F	buf	cgram_shadow_160	32	verified	1	3			
+7E3180	7E31FF	buf	cgram_shadow_180	128	verified	0	3			
+7E3201	7E3201	buf	oam_low_1	1	verified	0	2			
+7E3205	7E3205	buf	oam_low_5	1	verified	0	2			
+7E3209	7E3209	buf	oam_low_9	1	verified	0	2			
+7E320D	7E320D	buf	oam_low_D	1	verified	0	2			
+7E3211	7E3211	buf	oam_low_11	1	verified	0	2			
+7E3215	7E3215	buf	oam_low_15	1	verified	0	2			
+7E3219	7E3219	buf	oam_low_19	1	verified	0	2			
+7E321D	7E321D	buf	oam_low_1D	1	verified	0	2			
+7E3221	7E3221	buf	oam_low_21	1	verified	0	2			
+7E3225	7E3225	buf	oam_low_25	1	verified	0	2			
+7E3229	7E3229	buf	oam_low_29	1	verified	0	2			
+7E322D	7E322D	buf	oam_low_2D	1	verified	0	2			
+7E3231	7E3231	buf	oam_low_31	1	verified	0	2			
+7E3235	7E3235	buf	oam_low_35	1	verified	0	2			
+7E3239	7E3239	buf	oam_low_39	1	verified	0	2			
+7E323D	7E323D	buf	oam_low_3D	1	verified	0	2			
+7E3241	7E3241	buf	oam_low_41	1	verified	0	2			
+7E3245	7E3245	buf	oam_low_45	1	verified	0	2			
+7E3249	7E3249	buf	oam_low_49	1	verified	0	2			
+7E324D	7E324D	buf	oam_low_4D	1	verified	0	2			
+7E3251	7E3251	buf	oam_low_51	1	verified	0	2			
+7E3255	7E3255	buf	oam_low_55	1	verified	0	2			
+7E3259	7E3259	buf	oam_low_59	1	verified	0	2			
+7E325D	7E325D	buf	oam_low_5D	1	verified	0	2			
+7E3261	7E3261	buf	oam_low_61	1	verified	0	2			
+7E3265	7E3265	buf	oam_low_65	1	verified	0	2			
+7E3269	7E3269	buf	oam_low_69	1	verified	0	2			
+7E326D	7E326D	buf	oam_low_6D	1	verified	0	2			
+7E3271	7E3271	buf	oam_low_71	1	verified	0	2			
+7E3275	7E3275	buf	oam_low_75	1	verified	0	2			
+7E3279	7E3279	buf	oam_low_79	1	verified	0	2			
+7E327D	7E327D	buf	oam_low_7D	1	verified	0	2			
+7E3281	7E3281	buf	oam_low_81	1	verified	0	2			
+7E3285	7E3285	buf	oam_low_85	1	verified	0	2			
+7E3289	7E3289	buf	oam_low_89	1	verified	0	2			
+7E328D	7E328D	buf	oam_low_8D	1	verified	0	2			
+7E3291	7E3291	buf	oam_low_91	1	verified	0	2			
+7E3295	7E3295	buf	oam_low_95	1	verified	0	2			
+7E3299	7E3299	buf	oam_low_99	1	verified	0	2			
+7E329D	7E329D	buf	oam_low_9D	1	verified	0	2			
+7E32A1	7E32A1	buf	oam_low_A1	1	verified	0	2			
+7E32A5	7E32A5	buf	oam_low_A5	1	verified	0	2			
+7E32A9	7E32A9	buf	oam_low_A9	1	verified	0	2			
+7E32AD	7E32AD	buf	oam_low_AD	1	verified	0	2			
+7E32B1	7E32B1	buf	oam_low_B1	1	verified	0	2			
+7E32B5	7E32B5	buf	oam_low_B5	1	verified	0	2			
+7E32B9	7E32B9	buf	oam_low_B9	1	verified	0	2			
+7E32BD	7E32BD	buf	oam_low_BD	1	verified	0	2			
+7E32C1	7E32C1	buf	oam_low_C1	1	verified	0	2			
+7E32C5	7E32C5	buf	oam_low_C5	1	verified	0	2			
+7E32C9	7E32C9	buf	oam_low_C9	1	verified	0	2			
+7E32CD	7E32CD	buf	oam_low_CD	1	verified	0	2			
+7E32D1	7E32D1	buf	oam_low_D1	1	verified	0	2			
+7E32D5	7E32D5	buf	oam_low_D5	1	verified	0	2			
+7E32D9	7E32D9	buf	oam_low_D9	1	verified	0	2			
+7E32DD	7E32DD	buf	oam_low_DD	1	verified	0	2			
+7E32E1	7E32E1	buf	oam_low_E1	1	verified	0	2			
+7E32E5	7E32E5	buf	oam_low_E5	1	verified	0	2			
+7E32E9	7E32E9	buf	oam_low_E9	1	verified	0	2			
+7E32ED	7E32ED	buf	oam_low_ED	1	verified	0	2			
+7E32F1	7E32F1	buf	oam_low_F1	1	verified	0	2			
+7E32F5	7E32F5	buf	oam_low_F5	1	verified	0	2			
+7E32F9	7E32F9	buf	oam_low_F9	1	verified	0	2			
+7E32FD	7E32FD	buf	oam_low_FD	1	verified	0	2			
+7E3301	7E3301	buf	oam_low_101	1	verified	0	2			
+7E3305	7E3305	buf	oam_low_105	1	verified	0	2			
+7E3309	7E3309	buf	oam_low_109	1	verified	0	2			
+7E330D	7E330D	buf	oam_low_10D	1	verified	0	2			
+7E3311	7E3311	buf	oam_low_111	1	verified	0	2			
+7E3315	7E3315	buf	oam_low_115	1	verified	0	2			
+7E3319	7E3319	buf	oam_low_119	1	verified	0	2			
+7E331D	7E331D	buf	oam_low_11D	1	verified	0	2			
+7E3321	7E3321	buf	oam_low_121	1	verified	0	2			
+7E3325	7E3325	buf	oam_low_125	1	verified	0	2			
+7E3329	7E3329	buf	oam_low_129	1	verified	0	2			
+7E332D	7E332D	buf	oam_low_12D	1	verified	0	2			
+7E3331	7E3331	buf	oam_low_131	1	verified	0	2			
+7E3335	7E3335	buf	oam_low_135	1	verified	0	2			
+7E3339	7E3339	buf	oam_low_139	1	verified	0	2			
+7E333D	7E333D	buf	oam_low_13D	1	verified	0	2			
+7E3341	7E3341	buf	oam_low_141	1	verified	0	2			
+7E3345	7E3345	buf	oam_low_145	1	verified	0	2			
+7E3349	7E3349	buf	oam_low_149	1	verified	0	2			
+7E334D	7E334D	buf	oam_low_14D	1	verified	0	2			
+7E3351	7E3351	buf	oam_low_151	1	verified	0	2			
+7E3355	7E3355	buf	oam_low_155	1	verified	0	2			
+7E3359	7E3359	buf	oam_low_159	1	verified	0	2			
+7E335D	7E335D	buf	oam_low_15D	1	verified	0	2			
+7E3361	7E3361	buf	oam_low_161	1	verified	0	2			
+7E3365	7E3365	buf	oam_low_165	1	verified	0	2			
+7E3369	7E3369	buf	oam_low_169	1	verified	0	2			
+7E336D	7E336D	buf	oam_low_16D	1	verified	0	2			
+7E3371	7E3371	buf	oam_low_171	1	verified	0	2			
+7E3375	7E3375	buf	oam_low_175	1	verified	0	2			
+7E3379	7E3379	buf	oam_low_179	1	verified	0	2			
+7E337D	7E337D	buf	oam_low_17D	1	verified	0	2			
+7E3381	7E3381	buf	oam_low_181	1	verified	0	2			
+7E3385	7E3385	buf	oam_low_185	1	verified	0	2			
+7E3389	7E3389	buf	oam_low_189	1	verified	0	2			
+7E338D	7E338D	buf	oam_low_18D	1	verified	0	2			
+7E3391	7E3391	buf	oam_low_191	1	verified	0	2			
+7E3395	7E3395	buf	oam_low_195	1	verified	0	2			
+7E3399	7E3399	buf	oam_low_199	1	verified	0	2			
+7E339D	7E339D	buf	oam_low_19D	1	verified	0	2			
+7E33A1	7E33A1	buf	oam_low_1A1	1	verified	0	2			
+7E33A5	7E33A5	buf	oam_low_1A5	1	verified	0	2			
+7E33A9	7E33A9	buf	oam_low_1A9	1	verified	0	2			
+7E33AD	7E33AD	buf	oam_low_1AD	1	verified	0	2			
+7E33B1	7E33B1	buf	oam_low_1B1	1	verified	0	2			
+7E33B5	7E33B5	buf	oam_low_1B5	1	verified	0	2			
+7E33B9	7E33B9	buf	oam_low_1B9	1	verified	0	2			
+7E33BD	7E33BD	buf	oam_low_1BD	1	verified	0	2			
+7E33C1	7E33C1	buf	oam_low_1C1	1	verified	0	2			
+7E33C5	7E33C5	buf	oam_low_1C5	1	verified	0	2			
+7E33C9	7E33C9	buf	oam_low_1C9	1	verified	0	2			
+7E33CD	7E33CD	buf	oam_low_1CD	1	verified	0	2			
+7E33D1	7E33D1	buf	oam_low_1D1	1	verified	0	2			
+7E33D5	7E33D5	buf	oam_low_1D5	1	verified	0	2			
+7E33D9	7E33D9	buf	oam_low_1D9	1	verified	0	2			
+7E33DD	7E33DD	buf	oam_low_1DD	1	verified	0	2			
+7E33E1	7E33E1	buf	oam_low_1E1	1	verified	0	2			
+7E33E5	7E33E5	buf	oam_low_1E5	1	verified	0	2			
+7E33E9	7E33E9	buf	oam_low_1E9	1	verified	0	2			
+7E33ED	7E33ED	buf	oam_low_1ED	1	verified	0	2			
+7E33F0	7E33F0	var	oam_low_1F0	1	verified	0	1			
+7E33F1	7E33F1	var	oam_low_1F1	1	verified	0	3			
+7E33F2	7E33F2	var	oam_low_1F2	1	verified	0	1			
+7E33F3	7E33F3	var	oam_low_1F3	1	verified	0	1			
+7E33F5	7E33F5	buf	oam_low_1F5	1	verified	0	2			
+7E33F9	7E33F9	buf	oam_low_1F9	1	verified	0	2			
+7E33FC	7E33FD	var	oam_low_1FC	2	verified	0	3			
+7E33FE	7E33FF	var	oam_low_1FE	2	verified	0	1			
+7E3400	7E341E	buf	oam_hi	31	verified	0	6			
+7E341F	7E341F	var	oam_hi_1F	1	verified	0	6			
+7E4000	7E4FFF	buf	gfx_work	4096	verified	4	2			
+7E5000	7E5FFF	buf	gfx_work_b	4096	verified	1	2			
+7E6000	7E6001	var	hdma_src	2	verified	1	2			
+7E6002	7E6002	var	hdma_src_2	1	verified	0	2			
+7E6003	7E7FFF	buf	hdma_src_3	8189	verified	1	1			
+7E9000	7E9AFF	buf	char_block_src	2816	verified	1	0			

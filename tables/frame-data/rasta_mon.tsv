@@ -1,0 +1,59 @@
+state	script	input	name	kind	ends	total	box_frames	startup	hit_from	active	recovery	damage_class	damage16	level_frames	level_total	level_damage
+0100	218	Y close (within ~22 px)		strike	hold	18	6-11	6	7	6	7	2	8-8	verified	verified	verified
+0102	219	Y far		strike	hold	30	12-17	12	13	6	13	5	16-16	verified	verified	verified
+0104	182	Y as the opponent runs in		strike	other code		1-22	1	2	22		4	15-15	verified to frame 26, then other code		plausible
+0104	221	Y as the opponent runs in		strike	hold	134	1-40	1	2	40	94	4	15-15	plausible	plausible	plausible
+0106	222	F+Y as the opponent runs in		strike	hold	29	6-14	6	7	9	15	6	18-18	verified	verified	verified
+0108	192	Y at the head side of a lying opponent		other	hold	48								verified	verified	
+0108	193	Y at the head side of a lying opponent		other	hold	48								plausible	plausible	
+010A	93	A next to a lying opponent (pin)		other	hold	6								plausible	plausible	
+010C	229	Y at the feet side of a lying opponent		strike	hold	38	16-25	16	17	10	13	3	14-14	verified	verified	plausible
+010E	219			strike	hold	30	12-17	12	13	6	13	5	16-16	plausible	plausible	plausible
+0110	223	run, Y close in		strike	hold	16	1-16	1	1	16	0	5	16-16	verified	verified	verified
+0112	224	run, Y out of reach		strike	hold	22	6-15	6	7	10	7	9	24-26	verified	verified	verified
+0114	223			strike	hold	16	1-16	1	2	16	0	9	24-26	plausible	plausible	plausible
+0116	224			strike	hold	22	6-15	6	7	10	7	13	28-30	verified	verified	plausible
+0118	225	air: jump Y, opponent near, from a straight jump (state 06)		strike	landing		8-27	8	9	20		7	21-23	verified		verified
+011A	225	air: jump Y, opponent far, from a straight jump (state 06); jump Y, opponent far, from a moving jump (state 08 / 0C)		strike	landing		8-27	8	9	20		7	21-23	verified		verified
+011C	225	air: jump Y, opponent near, opponent running (04 / 10), from a straight jump (state 06)		strike	landing		8-27	8	9	20		9	24-26	verified		plausible
+011E	225	air: jump Y, opponent far, opponent running (04 / 10), from a straight jump (state 06); jump Y, opponent far, opponent running (04 / 10), from a moving jump (state 08 / 0C)		strike	landing		8-27	8	9	20		9	24-26	verified		verified
+0120	231	jump at a lying opponent, Y		strike	landing		6-12	6	7	7		6	18-18	verified		plausible
+0122	225	air: jump Y, opponent near, from a moving jump (state 08 / 0C)		strike	landing		8-27	8	9	20		7	21-23	verified		verified
+0124	225	air: jump Y, opponent near, opponent running (04 / 10), from a moving jump (state 08 / 0C)		strike	landing		8-27	8	9	20		9	24-26	verified		verified
+0126	183	run, jump, Y		strike	landing		1-7	1	2	7		7	20-20	verified		plausible
+0128	226	air: run jump (state 0A), Y, opponent far		strike	landing		6-12	6	7	7		8	24-26	verified		verified
+012A	183	air: run jump (state 0A), Y, opponent near, opponent running		strike	landing		1-7	1	2	7		9	24-26	verified		plausible
+012C	226	air: run jump (state 0A), Y, opponent far, opponent running		strike	landing		6-12	6	7	7		10	16-18	plausible		plausible
+012E	225	air: post jump with a direction the target test rejects (+A0 0C), opponent near		strike	landing		8-27	8	9	20		11	21-26	verified to frame 25		plausible
+0130	225	air: post jump with a direction the target test rejects (+A0 0C), opponent far		strike	landing		8-27	8	9	20		11	21-26	verified		plausible
+0132	225	air: post jump with a direction the target test rejects (+A0 0C), opponent near and running		strike	landing		8-27	8	9	20		13	28-33	verified		plausible
+0134	225	air: post jump with a direction the target test rejects (+A0 0C), opponent far and running		strike	landing		8-27	8	9	20		13	28-33	verified		plausible
+0136	231	air: post jump with a direction the target test rejects (+A0 0C), opponent lying (+169)		strike	landing		6-12	6	7	7		8	24-26	verified		plausible
+0138	225	air: post jump with a direction the target test rejects (+A0 0C), opponent outside the ring (+6F & 8001)		strike	landing		8-27	8	9	20		11	21-26	verified		plausible
+013A	183	post dive, Y (opponent near)		strike	landing		1-7	1	2	7		9	24-26	verified		plausible
+013C	225	post dive, Y (opponent far)		strike	landing		8-27	8	9	20		11	21-26	verified		verified
+013E	183	air: post jump aimed at the opponent (+A0 0A), opponent near and running		strike	landing		1-7	1	2	7		12	24-29	verified		plausible
+0140	225	air: post jump aimed at the opponent (+A0 0A), opponent far and running		strike	landing		8-27	8	9	20		13	28-33	verified		plausible
+0142	231	post dive at a lying opponent, Y		strike	landing		6-12	6	7	7		8	24-26	verified		verified
+0144	183	post dive at an opponent outside, Y		strike	landing		1-7	1	2	7		6	19-21	verified		plausible
+0146	190	grapple, Y		other	landing									verified		
+0148	188	grapple, U+Y		other	other code									verified to frame 53, then other code		
+014A	186	grapple, D+Y		other	other code									verified to frame 37, then other code		
+014C	188			other	hold	141								plausible	plausible	
+014E	186			other	hold	127								plausible	plausible	
+0150	187	rear grapple, Y		other	other code									verified to frame 54, then other code		
+0152	187			other	hold	138								plausible	plausible	
+0154	189			other	other code									verified to frame 31, then other code		
+0156	187			other	hold	138								plausible	plausible	
+0158	189		German Suplex	other	hold	117								plausible	plausible	
+015A	185			other	landing									verified		
+015C	185			other	hold	187								plausible	plausible	
+015E	218	post taunt, jump down, Y		strike	hold	18	6-11	6	7	6	7	2	8-8	verified	verified	plausible
+0160	219	post chain, second Y		strike	hold	30	12-17	12	13	6	13	5	16-16	plausible	plausible	plausible
+0162	218	post chain, third Y		idle stub	idle	1	6-11	6	7	6	-10	5	16-16	plausible	plausible	plausible
+0164	220	special (manual input)	Jungle Fever	strike	loop		1-8	1	1	8		6	18-18	verified		verified
+0166	191	Super Slam command, then Y	Dread Lock Drop	strike	landing		554-565,827-834,1100-1380,1646-1918	554	555	574		22	53-53	verified to frame 83		plausible
+0178	1	win pose (time up)		other	hold	68								verified	verified	
+0178	2	win pose (time up)		other	hold	98								verified	verified	
+017A	235	Y holding the ringside item		other	hold	44								verified	verified	
+017C	236	jump, Y holding the item		other	landing									verified		

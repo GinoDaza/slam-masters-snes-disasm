@@ -1,0 +1,704 @@
+entry	name	extent_level	entry_m	entry_x	callees	job	job_level
+C001B5	c0_task_wait	verified	8	8:16209,16:3	c0_objdma_C00971	task wait: task slot `$D4` word +40 = A * 100 + 40 (wait flag, A frames), +44 = S, then the scheduler runs the next task	verified
+C001CA	c0_task_yield	verified	8:1045479,16:304	8:1045501,16:282	c0_objdma_C00971	yield: task slot `$D4` word +40 = 0140 (one frame), +44 = S, then the scheduler runs the next task	verified
+C00208	c0_objtimer_C00208	verified	8:804,16:144	8:920,16:28			
+C00223	c0_slotzero_C00223	verified	8	8			
+C0036F	dma_queue_loop	verified	8	8	joy_001038		
+C00506	c0_bgsetup_C00506	verified	8	8			
+C00528	c0_fadeup_C00528	verified	8	8			
+C0052E	c0_fadeup_db	verified	8	8	c0_task_wait	fade up: `$DB` = (`$DB` + 1) & 0F every `$A6` frames (c0_task_wait) until it reads 0F; returns A = 0F	verified
+C0055D	c0_fadedown_C0055D	verified	8	8			
+C00563	c0_fadedown_db	verified	8	8	c0_task_wait	fade down: `$DB` -= 1 every `$A6` frames while its low nibble is nonzero, then `$DB` = 80 (forced blank) and a yield	verified
+C00579	c0_fadeupend	verified	8	8			verified
+C0057F	c0_fadedownend	verified	8	8			verified
+C00585	c0_fadeup_timer	verified	8	8		starts the fade task: fade delay `$A6` = 2, task slot 60 at C00579 (c0_objtimer C00208: `$A2` = 0578, `$A4` = C0:9893[0C], `$A0` = 0101) (twin of C00595, A = 057F)	verified
+C00595	c0_fadetimer_C00595	verified	8	8			
+C005A5	c0_objclrwait_C005A5	verified	8:624,16:22	8	c0_objclear_C005B1		
+C005B1	c0_objclear_C005B1	verified	8	8	c1_oam_tail		
+C005DD	c0_mapclear_req2	verified	8	8		sets the video IRQ's map-clear request bit 2 ($D6)	verified
+C005E2	bgfx_vram_list_queue	verified	8:479,16:96	8:479,16:96	bgfx_list_entry_parse (C006B2: size/dest/src, bank-end split)		
+C00643	bgfx_vram_list_load	verified	8	8:1524,16:67	bgfx_list_entry_parse (C006B2: size/dest/src, bank-end split) bgfx_unpack_16byte_blocks (C006E7: fill byte + 16-bit mask, 15 = raw)		
+C006B2	bgfx_list_entry_parse	verified	16	8			
+C006E7	bgfx_unpack_16byte_blocks	verified	8:1140,16:3967	8			
+C0075A	bgfx_wram_list_load	verified	8	8	bgfx_unpack_16byte_blocks (C006E7: fill byte + 16-bit mask, 15 = raw)		
+C007AE	layers_solid_0007ae	verified	8:29,16:12	8			
+C007EB	c1_hitB_C007EB	verified	8:166220,16:11283	8:161304,16:16199			
+C00805	c0_hexpair_C00805	verified	8	8:3489,16:1100			
+C0081F	text_string_one_row	verified	8:670,16:27	8			
+C0086A	text_string_two_rows	verified	8	8:519,16:15			
+C008D6	c0_textq_C008D6	verified	8	8			
+C00947	c0_padscan_C00947	verified	8	8:17738,16:23640			
+C00971	c0_objdma_C00971	verified	8	8	frame_chunk_lookup_enqueue (empty-list sentinel, 9-bit frame id) c0_objdma_C00A8C c0_objdma_flush		
+C00A2B	frame_chunk_lookup_enqueue	verified	8	16			
+C00A8C	c0_objdma_C00A8C	verified	8:2944,16:176076	8			
+C00AD5	c0_objdma_flush	verified	8	16		appends the OBJ tile records to the DMA queue 0400	plausible
+C00B20	c0_spc_f6	verified	8:121,16:12	8		queues SPC command F6 with the caller's Y (8 in every call seen; C00B20 does not set Y) (c0_spc_queue_y: queue 03E0 + `$FE`, `$FE` += 2 mod 20); twin of c0_spc_f0	verified
+C00B26	c0_spc_f0	verified	8	8		queues SPC command F0 with Y kept (queue 03E0 + `$FE`, `$FE` += 2 mod 20)	verified
+C00B2C	c0_spcjsl_C00B2C	verified	8	8:471,16:193			
+C00B42	c0_spcqueue_C00B42	verified	8	8			
+C00B46	c0_spc_queue_y	verified	8	8		sound queue entry with Y in ($03E0, $FE)	verified
+C00B57	c0_spclists_C00B57	verified	8	8			
+C00C00	c0_soundset_C00C00	verified	8	8	c0_spcup_C00C41 c0_soundset_C00D56		
+C00C41	c0_spcup_C00C41	verified	8	8	c0_spc_send_block		
+C00D12	c0_spc_send_block	verified	16	8:7240,16:3620		sends one upload block's data bytes through the APU ports	verified
+C00D56	c0_soundset_C00D56	verified	8	8			
+C00D90	c0_song	verified	8	8	c0_spclists_C00B57 c0_soundset_C00C00 c0_soundset_C00D56		verified
+C00DD1	c0_screenset_C00DD1	verified	8	8:334,16:27	c0_spclists_C00B57 c0_soundset_C00C00 c0_soundset_C00D56		
+C00E47	screens_palette_list_load	verified	8	8			
+C00E93	c0_bgcolor_C00E93	verified	8	8			
+C00EA5	c0_palhalf_C00EA5	verified	8	8			
+C00F30	c0_framesobj_C00F30	verified	8	8	c0_task_yield c0_objframe_C00F3C		
+C00F3C	c0_objframe_C00F3C	verified	8	8:58589,16:69	obj_pass_01f5a2 secondary_object_model_02037E		
+C00F47	c0_framesdisp_C00F47	verified	8	8	c0_task_yield c0_framedisp_C00F53		
+C00F53	c0_framedisp_C00F53	verified	8	8	referee_C10194 match_frame_singles_011001 match_frame_team_011bd3 c1frame_objects_code_012299 obj_pass_01f5a2 secondary_object_model_02037E		
+C00F81	c0_frame_C00F81	verified	8	8	hud_timer (C0620D: 60-frame second, BCD $1A70/$1A71, digits; C06283 colon or C06293 infinity) c0_rank_C06C15 c0_teamrank_C06E73 c1frame_banner_code_010000 referee_C10194 rules_team_referee (C10A55 / C10A59, D = 1A00: delay $1A1C, a team with no member left $1A16 / $1A17 ends the round C10AE5 ($1C89 = 1 team A out), no human left: $1A64 = 1, time-over gate C10C84, then the four pinner slots) match_frame_singles_011001 match_frame_team_011bd3 c1frame_objects_code_012299 contact_checked_01a90c c1_contact_root_team obj_pass_01f5a2 c2_items secondary_object_model_02037E		
+C00FD3	c0_framesmain_C00FD3	verified	8	8	c0_task_yield c0_frame_C00FDF		
+C00FDF	c0_frame_C00FDF	verified	8:9480,16:28	8:9480,16:28	c1frame_banner_code_010000 referee_C10194 match_frame_singles_011001 match_frame_team_011bd3 c1frame_objects_code_012299 obj_pass_01f5a2 c2_items secondary_object_model_02037E		
+C01019	c0_quietloop_C01019	verified	8	8	c0_task_yield c0_quiet_C01025		
+C01025	c0_quiet_C01025	verified	8	8:10466,16:20913	c1frame_objects_code_012299 c1_introloop_C1F0F7 obj_pass_01f5a2 secondary_object_model_02037E		
+C01038	joy_001038	verified	8	8:161355,16:273670			
+C0120B	c0_boot_task	verified	8	8		boot task: NTSC start, record validation / defaults, title start	plausible
+C013E0	c0_palrow_C013E0	verified	8	8			
+C013FD	c0_title_wait	verified	8	8		title wait loop: yields, exits when any pad (`$BB | $BD | $BF | $C1`) has bit 10 (start)	verified
+C01419	c0_titlestart	verified	8	8			verified
+C01426	c0_title_task	verified	8	8		title task resumed by the boot task (loop that does not return)	plausible
+C01464	c0_titlestep_C01464	verified	8	8	c0_objframe_C00F3C c0_titlesetup_C014AF c0_titlephase1_C01563 c0_titleflash_C01583 c0_introexit		
+C014AF	c0_titlesetup_C014AF	verified	8	8	c0_task_yield c0_bgsetup_C00506 c0_objclrwait_C005A5 bgfx_vram_list_load (C00643: unpack or DMA each entry now) text_string_one_row (C0081F: table C0:809B to the queue) c0_spc_f0 c0_screenset_C00DD1 screens_palette_list_load (C00E47: entries to the CGRAM shadow 7E3000 via $2180) c0_bgcolor_C00E93 dialogue_entry_dispatch (C02D11: A low byte selects the bank C2 stream) c0_dmarec_C02F04 dialogue_buffer_clear (zero 0x800 words at 7E2000) message_allocate c2_poolclear_C2013F		
+C01563	c0_titlephase1_C01563	verified	8	8			
+C01583	c0_titleflash_C01583	verified	8	8	sub_C00B20		
+C01592	c0_introexit	verified	8	8	c0_objtimer_C00208 c0_objclrwait_C005A5 c0_objdma_C00971		verified
+C015BA	c0_titlestepper_C015BA	verified	8	8	c0_introsetup_C015DA c0_titlecount_C01617 c0_fadestep c0_titlewait_C01637 c0_vramstep_C0164E c0_msgstep_C01681 c0_titlemsgwait_C016A5 c0_titleload_C016B5 c0_introrow_C016CF c0_titlemsg c0_titletimer_C01731		
+C015DA	c0_introsetup_C015DA	verified	8	8	c0_bgsetup_C00506 bgfx_vram_list_load (C00643: unpack or DMA each entry now) bgfx_wram_list_load (C0075A: unpack or copy into 7E/7F) c0_song c0_screenset_C00DD1 screens_palette_list_load (C00E47: entries to the CGRAM shadow 7E3000 via $2180) c2_poolclear_C2013F		
+C01617	c0_titlecount_C01617	verified	8	8			
+C01622	c0_fadestep	verified	8	8			verified
+C01637	c0_titlewait_C01637	verified	8	8			
+C0164E	c0_vramstep_C0164E	verified	8	8	bgfx_vram_list_queue (C005E2: direct entries into the NMI DMA queue) message_allocate		
+C01681	c0_msgstep_C01681	verified	8	8	c0_objtimer_C00208 screens_palette_list_load (C00E47: entries to the CGRAM shadow 7E3000 via $2180) message_allocate		
+C016A5	c0_titlemsgwait_C016A5	verified	8	8			
+C016B5	c0_titleload_C016B5	verified	8	8	bgfx_vram_list_queue (C005E2: direct entries into the NMI DMA queue) c0_spcqueue_C00B42 screens_palette_list_load (C00E47: entries to the CGRAM shadow 7E3000 via $2180)		
+C016CF	c0_introrow_C016CF	verified	8	8	message_allocate		
+C01712	c0_titlemsg	verified	8	8	message_allocate		verified
+C01731	c0_titletimer_C01731	verified	8	8			
+C0173E	c0_demo_C0173E	verified	8	8	sub_C00B20		
+C01786	c0_screen1786_C01786	verified	8	8	c0_bgsetup_C00506 text_string_one_row (C0081F: table C0:809B to the queue) text_string_two_rows (C0086A: table C0:85CF to the queue) screens_palette_list_load (C00E47: entries to the CGRAM shadow 7E3000 via $2180) dialogue_entry_dispatch (C02D11: A low byte selects the bank C2 stream) c0_dmarec_C02F04 dialogue_buffer_clear (zero 0x800 words at 7E2000)		
+C017D6	c0_phasestep_C017D6	verified	8	8	bgfx_vram_list_load (C00643: unpack or DMA each entry now) c2_poolclear_C2013F		
+C01807	c0_demonext_C01807	verified	8	8			
+C01830	c0_padwait_C01830	verified	8:68626,16:31003	8	c0_task_yield c1_hitB_C007EB		
+C0185D	c0_introfade	verified	8	8			verified
+C018AC	c0_options_task	verified	8	8		options task: clears the screen phase / step state, then loops JSR (C018C4 + `$46`) and a yield	plausible
+C018CA	c0_optsetup_C018CA	verified	8	8	c0_bgsetup_C00506 bgfx_vram_list_load (C00643: unpack or DMA each entry now) screens_palette_list_load (C00E47: entries to the CGRAM shadow 7E3000 via $2180) c0_bgcolor_C00E93 c0_opt_difficulty sub_C019AE sub_C01A49 c0_opt_number c0_digits_C01C1A c0_optrows_C01C44 c0_optrows_C01C83 c0_optionsmap_C01CB2		
+C01901	c0_options_exit	verified	8	8	c0_fadedown_C0055D c0_objdma_C00971	options exit: fade down (C0055D), then the next task step through C001D6 with A = 1426	plausible
+C0190C	c0_optframe_C0190C	verified	8	8	c0_difficulty_C01940 c0_modeoption_C0198A c0_optrow2_C019D7 c0_soundoption_C01A1F c0_musicoption_C01A69 c0_padmap_C01B48 c0_digits_C01C1A c0_optrows_C01C44		
+C01940	c0_difficulty_C01940	verified	8	8			
+C0196D	c0_opt_difficulty	verified	8	8		options setup: the difficulty row	plausible
+C0198A	c0_modeoption_C0198A	verified	8	8	c0_optrows_C01C83		
+C019AE	c0_opt_mode_tiles	verified	8	8		options mode row: `$03B1` nonzero: 34 into 7E2221 / 2223 / 2225 and 30 into 7E2233 / 2235 / 2237; zero: the other way round	plausible
+C019D7	c0_optrow2_C019D7	verified	8	8	sub_C01A0C c0_padedit_edit		
+C01A0C	c0_optrow_mark	verified	8	8	c0_optrow_fill	options row marker: X (34 / 38) into the 8 attribute bytes of the row C0:9EFE[2 * `$48`] through c0_optrow_fill	verified
+C01A1F	c0_soundoption_C01A1F	verified	8	8	c0_spcqueue_C00B42		
+C01A49	c0_opt_sound_text	verified	8	8		options sound row: 8 text bytes C0:A006 + 8 * (`$03BE` & 1) into 7E259A, attribute 30 after each	plausible
+C01A69	c0_musicoption_C01A69	verified	8	8			
+C01AAD	c0_opt_number	verified	8	8	c0_hexpair_C00805 c0_bcd_C01B30	options setup: draws a number (hex pair, BCD)	plausible
+C01B30	c0_bcd_C01B30	verified	8	8			
+C01B48	c0_padmap_C01B48	verified	8	8	c0_padedit_cursor		
+C01B66	c0_padedit_cursor	verified	8	8		button editor: cursor up / down of one pad	plausible
+C01B7C	c0_padedit_edit	verified	8	8		button editor: edits the assignment of the cursor row	plausible
+C01C1A	c0_digits_C01C1A	verified	8	8			
+C01C44	c0_optrows_C01C44	verified	8	8	c0_optrow_fill		
+C01C83	c0_optrows_C01C83	verified	8	8	c0_optrow_fill		
+C01CA8	c0_optrow_fill	verified	8	16		stores A into Y attribute bytes 7E2001 + X, every other byte (an options row)	verified
+C01CB2	c0_optionsmap_C01CB2	verified	8	8			
+C01D19	c0_main_task	verified	8	8		main task: clears slots and 0800..1C8E keeping `$1BA0`, then runs the game_state dispatch loop	plausible
+C01D2D	c0_gamestate_loop	verified	8:1669,16:57	8:1654,16:72		game_state dispatch loop: JSR (C0:1D36 + `$56`), forever	verified
+C01D66	c0_menupick_C01D66	verified	8	8	c0_objtimer_C00208 bgfx_wram_list_load (C0075A: unpack or copy into 7E/7F) c1_hitB_C007EB		
+C01DE8	core_mode	verified	8	8	c0_bgsetup_C00506 c0_objclrwait_C005A5 bgfx_vram_list_load (C00643: unpack or DMA each entry now) text_string_two_rows (C0086A: table C0:85CF to the queue) c0_soundset_C00C00 c0_song c0_screenset_C00DD1 screens_palette_list_load (C00E47: entries to the CGRAM shadow 7E3000 via $2180) dialogue_entry_dispatch (C02D11: A low byte selects the bank C2 stream) c0_dmarec_C02F04 sub_C03120 dialogue_buffer_clear (zero 0x800 words at 7E2000) message_allocate c2_poolclear_C2013F		
+C01DF1	c0_modestep_C01DF1	verified	8	8	c0_task_yield c0_modetick_C030BC		
+C01E1A	c0_selenter_C01E1A	verified	8	8	c0_task_yield c0_selreset_C033B9 c0_teamsetup_C03548		
+C01E32	gaps_code_001E32	verified	8	8	c0_task_yield gaps_code_0033FE (called from entry 04 of table C01D36 at C01D31 body C01E32, never executed; closed static walk) gaps_code_003589 (called from entry 04 of table C01D36 at C01D31 body C01E32, never executed; closed static walk)		
+C01E4C	c0_selstep_C01E4C	verified	8	8	c0_task_yield c0_selsetup_C03422 c0_seltask_C035E3 c0_team_C03876 core0b_single_select_003c8d		
+C01EAD	c0_selwait_C01EAD	verified	8	8	c0_task_yield c0_spc_queue_y c0_objframe_C00F3C c0_team_C03876 core0b_single_select_003c8d c0_skipwait_C03FED		
+C01EF1	c0_vswait_C01EF1	verified	8	8	c0_task_wait c0_task_yield c0_objclrwait_C005A5 text_string_one_row (C0081F: table C0:809B to the queue) c0_skipwait_C03FED layers_team_004456 c2_poolclear_C2013F		
+C01F33	c0_vsload_C01F33	verified	8	8	c0_bgsetup_C00506 sub_C00585 bgfx_vram_list_load (C00643: unpack or DMA each entry now) bgfx_wram_list_load (C0075A: unpack or copy into 7E/7F) text_string_two_rows (C0086A: table C0:85CF to the queue) c0_spcqueue_C00B42 screens_palette_list_load (C00E47: entries to the CGRAM shadow 7E3000 via $2180) c0_framesobj_C00F30 c0_venuemsg_C02610 c0_vs_message c0_palette_C02658 c0_padclr_C026AC c0_skipwait_C03FED		
+C01FA4	c0_vsenter_C01FA4	verified	8	8	c0_objclear_C005B1 c0_mapclear_req2 core_versus c2_poolclear_C2013F		
+C01FB8	c0_ringload_C01FB8	verified	8	8	c0_bgsetup_C00506 c0_objclrwait_C005A5 bgfx_vram_list_load (C00643: unpack or DMA each entry now) screens_palette_list_load (C00E47: entries to the CGRAM shadow 7E3000 via $2180) c0_portcopy_C025C9 c0_palette_C02658 c0_wramclear_C026BA		
+C02029	c0_matchsetup_C02029	verified	8	8	bgfx_vram_list_load (C00643: unpack or DMA each entry now) bgfx_wram_list_load (C0075A: unpack or copy into 7E/7F) text_string_one_row (C0081F: table C0:809B to the queue) c0_spcqueue_C00B42 c0_song c0_screenset_C00DD1 c0_framesdisp_C00F47 c0_msgrows_C02631 c0_slotsave_C05E95 c0_slotload_C05EC6 hud_player_fields (C05F32 save +1E0..+1F6 to 1BF2 + 20 k, C05F9C restore to the object with the same player number) c0_hud_number_field c0_hud_timer_init hud_player_numbers (C06579: +1DE from C0:A8DC by the human pads in $1BA0, +77 = pad number) c0_rankfirst_C06C48 c0_rankscore_C06C58 c0_rank69_C06C7F c0_rank73_C06CA9 c0_rankacc_C06CCA c0_rank74_C06D41 c0_rank8e c0_teamrank_C06D67 c0_rankstart_C06FBC c0_rankmodeidx_C06FDB c1_initobj_C10688 slots_code_0189bc c1_ringreq_C18BBF		
+C02114	core0b_live_002114	verified	8	8	c0_task_yield sub_C00B20 c0_spc_queue_y c0_frame_C00F81 c0_pause_C0253C		
+C02193	core0b_result_002193	verified	8	8	c0_task_yield c0_spcqueue_C00B42 c0_frame_C00FDF c0_countdown_C0252F c0_timer57f1_C057E6 c0_timer59b6_C059AB rules_round_end_message (C069F8 / C06A91: message list by $1A61-$1A66 / $1ACC / team bit, table C0:AB62; callees stubbed) c0_result_message_b rules_team_judge (C10D3B: the count totals $1A6B / $1A6D decide, $1C89 = 1 team B won, losers +00 = 1 by the $1C88 pairing; equal: $1ACC tie break; second draw or 0: no contest C10DB2, $1A64 = 1, all four lose) rules_team_sums (C10DD7: raw life sums; both 0: tie break / no contest at once, $1ACB = 1, no count)		
+C02260	c0_waitstep_C02260	verified	8	8	c0_task_yield c0_frame_C00FDF c0_skipwait_C03FED		
+C0229D	c0_contsetup_C0229D	verified	8	8	c0_task_wait c0_screenset_C00DD1 c0_palhalf_C00EA5 c0_skipwait_C03FED c0_tally_C04CED		
+C022C5	core0b_continue_flow_0022c5	verified	8	8	c0_task_wait c0_fadeup_C00528 c0_objclrwait_C005A5 c0_song c0_padclr_C026AC c0_skipwait_C03FED layers_result_004908 c0_wavetable_C05784		
+C0237F	c0_continueflow_C0237F	verified	8	8	c0_task_yield c0_song core0b_count_init_0053dd core0b_count_tick_0054c0		
+C023E6	c0_gameover_C023E6	verified	8	8	c0_task_wait c0_objtimer_C00208 c0_fadedown_C0055D c0_objdma_C00971 c0_contwait_C05762		
+C0252F	c0_countdown_C0252F	verified	8	8			
+C0253C	c0_pause_C0253C	verified	8	8	c0_task_wait c0_task_yield text_string_two_rows (C0086A: table C0:85CF to the queue) c0_spcqueue_C00B42 c0_song c0_screenset_C00DD1 c0_pause_scan		
+C025B2	c0_pause_scan	verified	8	8		pause scan: Y = the first of pads 3 .. 0 that is in mode_pads `$1BA0` (bit C0:8000[p]) and has Start (10) in its new-press byte `$BB` + 2p, else FF	verified
+C025C9	c0_portcopy_C025C9	verified	8	8	bgfx_wram_list_load (C0075A: unpack or copy into 7E/7F) c0_char_page_copy		
+C025FD	c0_char_page_copy	verified	8	16		256 bytes of 7E:9000 + 100h * A to the WRAM port	verified
+C02610	c0_venuemsg_C02610	verified	8	8	message_create message_allocate		
+C0262D	c0_vs_message	verified	8	8	message_allocate	VS load: allocates a message	plausible
+C02631	c0_msgrows_C02631	verified	8	8	message_allocate		
+C02658	c0_palette_C02658	verified	8	8			
+C026AC	c0_padclr_C026AC	verified	8	8			
+C026BA	c0_wramclear_C026BA	verified	8	8			
+C026C8	c0_padsetup	verified	8	8			verified
+C02779	c0_padslot_C02779	verified	8	8	c0_start_C02868 c0_padpred_C0291F c0_padpred_C02943 c0_padbonus_C02972		
+C027B6	c0_padout_C027B6	verified	8	8			
+C02808	c0_padstate_C02808	verified	8	8			
+C02833	c0_join_C02833	verified	8	8	c0_start_C02868 c0_padpred_C0291F c0_padpred_C02943 c0_padbonus_C02972		
+C02855	c0_padclear_C02855	verified	8	8			
+C02867	c0_rts_stub	verified	8	8		an RTS-only routine (no reads, no stores)	verified
+C02868	c0_start_C02868	verified	8	8			
+C0291F	c0_padpred_C0291F	verified	8	8			
+C02943	c0_padpred_C02943	verified	8	8			
+C0295B	c0_padjoin_C0295B	verified	8	8			
+C02972	c0_padbonus_C02972	verified	8	8			
+C029A8	c0_abort_parent	verified	8	8		abort parent: $79 to $7A, transition services, menu task	plausible
+C02A37	core_profile	verified	8	8	c0_bgsetup_C00506 c0_objclrwait_C005A5 c0_objclear_C005B1 bgfx_vram_list_queue (C005E2: direct entries into the NMI DMA queue) bgfx_vram_list_load (C00643: unpack or DMA each entry now) bgfx_wram_list_load (C0075A: unpack or copy into 7E/7F) text_string_two_rows (C0086A: table C0:85CF to the queue) c0_spcqueue_C00B42 screens_palette_list_load (C00E47: entries to the CGRAM shadow 7E3000 via $2180) c0_bgcolor_C00E93 c0_dmarec_C02F04 codepal_portrait_palette_writer dialogue_buffer_clear (zero 0x800 words at 7E2000) message_allocate c2_poolclear_C2013F		
+C02B69	core_logo	verified	8	8	c0_bgsetup_C00506 bgfx_vram_list_load (C00643: unpack or DMA each entry now) text_string_two_rows (C0086A: table C0:85CF to the queue) c0_song screens_palette_list_load (C00E47: entries to the CGRAM shadow 7E3000 via $2180) c0_bgcolor_C00E93 c0_objframe_C00F3C c0_scores_C02C30 layers_queue_00437b message_create		
+C02C30	c0_scores_C02C30	verified	8	8	c0_hexpair_C00805 c0_chartile_C02CD4 dialogue_buffer_clear (zero 0x800 words at 7E2000) message_allocate		
+C02CD4	c0_chartile_C02CD4	verified	8	16			
+C02D09	c0_dialoguetask	verified	8	8			verified
+C02D11	dialogue_entry_dispatch	verified	8	8	c0_spcqueue_C00B42 sub_C02DA8 dialogue_controls_flush (delay, wait, cursor, newline, destination, queue) sub_C02E04 sub_C02E13 sub_C02E2D sub_C02E47 sub_C02E7B sub_C02E92		
+C02DA8	c0_dlg_cmd10	verified	8	16		dialogue command 10 (dispatch word C0:2D4F + 10 -> C02DA8): attribute bits 2-4 of `$8D+2` = operand << 2	verified
+C02DF1	dialogue_controls_flush	verified	8	16			
+C02E04	c0_dlg_cmd0c	verified	8	16		dialogue command 0C (dispatch + 0C): cursor `$8B` and `$1C9C` = the u16 operand	verified
+C02E13	c0_dlg_cmd06	verified	8	16		dialogue command 06 (dispatch + 06): cursor `$8B` = `$8B` - `$8D` + 80 (two rows down), `$8D` = 0, Y + 1	verified
+C02E2D	c0_dlg_cmd12	verified	8	16		dialogue command 12 (dispatch + 12): cursor `$8B` = `$8B` - `$8D` + 40 (one row down), `$8D` = 0, Y + 1	verified
+C02E47	c0_dlg_cmd0a	verified	8	16		dialogue command 0A (dispatch + 0A): VRAM destination `$1C93` = (`$1B3F` ? 4C00 : 5000) + row * 20, length `$1C95` = count * 40 (row, count: the two script bytes), Y + 3	verified
+C02E7B	c0_dlg_flush_yield	verified	8	16	c0_task_wait c0_dialogue_dma	dialogue: keeps X, Y and the low byte of A; when the delay `$8E` is nonzero flushes the dialogue DMA (C02EB9) and yields `$8E` frames	verified
+C02E92	c0_dlg_cmd0e	verified	8	16		dialogue command 0E (dispatch + 0E): cursor `$8B` and `$1C9C` = the word at offset `$1C99` & FF of the inline table that follows its length byte; Y skips the table	verified
+C02EB9	c0_dialogue_dma	verified	8	8		dialogue: appends one or more 8-byte records to the DMA queue 0400 (pointer `$D7` += 8 each)	verified
+C02ED2	c0_freeval_C02ED2	verified	8	8			
+C02F04	c0_dmarec_C02F04	verified	8:64,16:153	8			
+C02F46	c0_wipe_task	verified	8	8		wipe task: clears `$9F`, then loops JSR (C02F51 + 2*`$9F`) (the wipe phase table)	verified
+C02F59	c0_winregs_C02F59	verified	8	8			
+C02F75	c0_window_wh23	verified	8	8		writes the window positions WH2 / WH3	verified
+C02F8C	c0_palload_C02F8C	verified	8	8			
+C02FB6	c0_wipe_C02FB6	verified	8	8	c0_task_yield c0_objdma_C00971		
+C030BC	c0_modetick_C030BC	verified	8	8	c0_task_wait c0_task_yield c0_bgsetup_C00506 c0_objclrwait_C005A5 bgfx_vram_list_load (C00643: unpack or DMA each entry now) bgfx_wram_list_load (C0075A: unpack or copy into 7E/7F) text_string_two_rows (C0086A: table C0:85CF to the queue) c0_spcqueue_C00B42 screens_palette_list_load (C00E47: entries to the CGRAM shadow 7E3000 via $2180) c0_objframe_C00F3C sub_C03120 sub_C03298 c0_mode4p_C032DB sub_C0332E c0_mode_bg_dma layers_queue_00437b dialogue_buffer_clear (zero 0x800 words at 7E2000) c2_poolclear_C2013F		
+C03120	c0_select_frame	verified	8	8	screens_palette_list_load (C00E47: entries to the CGRAM shadow 7E3000 via $2180) c0_bgcolor_C00E93	selection screen frame: `$1B8E` countdown, palette list 0E / 10 by mode_pads bit 6, background colour C00E93, object frame C00F3C	verified
+C03298	sub_C03298	verified	8	8	c0_padscan_C00947		
+C032DB	c0_mode4p_C032DB	verified	8	8	c0_modetick_C03309 sub_C03323 c0_mode4p_C03328		
+C03309	c0_modetick_C03309	verified	8	8	c0_celldraw_C03363		
+C03323	c0_cell_draw_y4	verified	8	8		per-player cell arm: Y = 4, tail into the cell draw C03363	plausible
+C03328	c0_mode4p_C03328	verified	8	8			
+C0332E	c0_select_ring	verified	8	8	c2_sound_ring	selection screen: sound 4B + select_timer through c2_sound_ring	plausible
+C03339	c0_mode_bg_dma	verified	8	8		mode screen: queues 7E2000 (02C0 bytes) to VRAM 9C40	verified
+C03363	c0_celldraw_C03363	verified	8	8			
+C033B9	c0_selreset_C033B9	verified	8	8	text_string_one_row (C0081F: table C0:809B to the queue) c0_song c0_padorder_C034ED c0_padslots_C03528 c0_selobjects_C03F35 c0_selrows_C0407B		
+C033FE	gaps_code_0033FE	verified	8	8	text_string_one_row (C0081F: table C0:809B to the queue) c0_song c0_padorder_C034ED c0_selobjects_C03F35 c0_selrows_C0407B		
+C03422	c0_selsetup_C03422	verified	8	8	text_string_one_row (C0081F: table C0:809B to the queue) c0_song c0_padorder_C034ED c0_slotpick_C03B06 c0_selobjects_C03F35 c0_selrows_C0407B		
+C034ED	c0_padorder_C034ED	verified	8	8			
+C03528	c0_padslots_C03528	verified	8	8			
+C03548	c0_teamsetup_C03548	verified	8	8	c0_song c0_padslots_C03528 core0b_partners_003823 c0_selobjects_C03F35 c0_selrows_C0407B		
+C03589	gaps_code_003589	verified	8	8			
+C035E3	c0_seltask_C035E3	verified	8	8	c0_song c0_maskfix_C037E2 core0b_partners_003823 c0_slotpick_C03B06 c0_selobjects_C03F35 c0_selrows_C0407B		
+C037E2	c0_maskfix_C037E2	verified	8	8			
+C03823	core0b_partners_003823	verified	8	8			
+C03876	c0_team_C03876	verified	8	8	c0_task_yield c0_padscan_C00947 c0_objframe_C00F3C core0b_portraits_003905 c0_venuetitle_C03E3E c0_cursorpads_C03EF2 c0_selrow_C04109 c0_paltype_C04145		
+C03905	core0b_portraits_003905	verified	8	8	bgfx_vram_list_queue (C005E2: direct entries into the NMI DMA queue) core0b_select_input_003a12 text_name_tag (C04005: 8-letter name, two rows, to the queue) codepal_portrait_setup c0_rowclear_C04342		
+C03A12	core0b_select_input_003a12	verified	8	8	c0_spcqueue_C00B42 c0_slotclear_C03ACE sub_C03B25		
+C03ACE	c0_slotclear_C03ACE	verified	8	8			
+C03B06	c0_slotpick_C03B06	verified	8	8			
+C03B25	c0_slot_step_wrap	verified	8	8		adds Y to the pad slot `$1B86`,X, wrapping -1 to 9 and 10 to 0, then the slot pick C03B06	verified
+C03B3B	c0_slotstep_C03B3B	verified	8	8			
+C03C8D	core0b_single_select_003c8d	verified	8	8	c0_padscan_C00947 core0b_single_draw_003cd6 c0_cursorall_C03EC3 c0_cursorpads_C03EF2 c0_selrow_C04109 c0_paltype_C04145		
+C03CD6	core0b_single_draw_003cd6	verified	8	8	text_string_one_row (C0081F: table C0:809B to the queue) c0_selectinput_C03E55 text_name_tag (C04005: 8-letter name, two rows, to the queue) codepal_portrait_setup layers_queue_00437b		
+C03E3E	c0_venuetitle_C03E3E	verified	8	8	c0_task_wait text_string_one_row (C0081F: table C0:809B to the queue) c0_objframe_C00F3C		
+C03E55	c0_selectinput_C03E55	verified	8	8	c0_spcqueue_C00B42 c0_slotstep_C03B3B		
+C03EC3	c0_cursorall_C03EC3	verified	8	8			
+C03EF2	c0_cursorpads_C03EF2	verified	8	8			
+C03F35	c0_selobjects_C03F35	verified	8	8	c0_bgsetup_C00506 c0_objclrwait_C005A5 bgfx_vram_list_load (C00643: unpack or DMA each entry now) bgfx_wram_list_load (C0075A: unpack or copy into 7E/7F) text_string_two_rows (C0086A: table C0:85CF to the queue) c0_screenset_C00DD1 screens_palette_list_load (C00E47: entries to the CGRAM shadow 7E3000 via $2180) c0_bgcolor_C00E93 dialogue_buffer_clear (zero 0x800 words at 7E2000) message_allocate c2_poolclear_C2013F		
+C03FED	c0_skipwait_C03FED	verified	8	8	c0_task_yield c0_fadetimer_C00595 c0_padscan_C00947		
+C04005	text_name_tag	verified	8	8			
+C0407B	c0_selrows_C0407B	verified	8	8			
+C04109	c0_selrow_C04109	verified	8	8			
+C04145	c0_paltype_C04145	verified	8	8			
+C04152	c0_selptr_C04152	verified	8	8	sub_C0417C		
+C0417C	c0_select_char_ptr	verified	8	8		selection: first pad slot of mode_pads bit set, pointer C0:A3B9 + (slot value * 4 + opponent_variant & 3) * 8 into `$00` / `$1B8C`	verified
+C041AD	c0_opponents_C041AD	verified	8	8			
+C04244	codepal_portrait_setup	verified	8	8	codepal_portrait_palette_writer layers_upload_0043fe		
+C04342	c0_rowclear_C04342	verified	8	8			
+C0437B	layers_queue_00437b	verified	8	8			
+C043A5	codepal_portrait_palette_writer	verified	8	8			
+C043FE	layers_upload_0043fe	verified	8	8	bgfx_wram_list_load (C0075A: unpack or copy into 7E/7F)		
+C04441	dialogue_buffer_clear	verified	8	8			
+C04456	layers_team_004456	verified	8	8	c0_task_yield bgfx_vram_list_load (C00643: unpack or DMA each entry now) text_string_two_rows (C0086A: table C0:85CF to the queue) c0_soundset_C00C00 c0_song screens_palette_list_load (C00E47: entries to the CGRAM shadow 7E3000 via $2180) c0_bgcolor_C00E93 dialogue_entry_dispatch (C02D11: A low byte selects the bank C2 stream) c0_freeval_C02ED2 c0_dmarec_C02F04 text_name_tag (C04005: 8-letter name, two rows, to the queue) c0_selptr_C04152 c0_opponents_C041AD codepal_portrait_setup layers_queue_00437b codepal_portrait_palette_writer layers_upload_0043fe dialogue_buffer_clear (zero 0x800 words at 7E2000) layers_fill_0046a6 message_allocate c2_poolclear_C2013F		
+C046A6	layers_fill_0046a6	verified	8	8	layers_repeat_0046ea		
+C046EA	layers_repeat_0046ea	verified	16	8			
+C046F1	core_versus	verified	8	8	c0_task_wait c0_task_yield c0_objclear_C005B1 bgfx_vram_list_queue (C005E2: direct entries into the NMI DMA queue) bgfx_vram_list_load (C00643: unpack or DMA each entry now) bgfx_wram_list_load (C0075A: unpack or copy into 7E/7F) sub_C00B20 c0_spc_f0 c0_song screens_palette_list_load (C00E47: entries to the CGRAM shadow 7E3000 via $2180) c0_quietscan_C04859 c0_players_C04866 core_iris c0_window_C0698C c2_poolclear_C2013F		
+C04859	c0_quietscan_C04859	verified	8	8:2574,16:20913	c0_task_yield c0_quiet_C01025		
+C04866	c0_players_C04866	verified	8	8	bgfx_vram_list_queue (C005E2: direct entries into the NMI DMA queue) c0_spcqueue_C00B42 message_allocate		
+C04908	layers_result_004908	verified	8	8	c0_task_yield c0_bgsetup_C00506 c0_objclrwait_C005A5 bgfx_vram_list_load (C00643: unpack or DMA each entry now) bgfx_wram_list_load (C0075A: unpack or copy into 7E/7F) text_string_two_rows (C0086A: table C0:85CF to the queue) screens_palette_list_load (C00E47: entries to the CGRAM shadow 7E3000 via $2180) c0_bgcolor_C00E93 dialogue_entry_dispatch (C02D11: A low byte selects the bank C2 stream) c0_freeval_C02ED2 c0_dmarec_C02F04 codepal_portrait_setup layers_queue_00437b dialogue_buffer_clear (zero 0x800 words at 7E2000) layers_sparse_004caa message_allocate c2_poolclear_C2013F		
+C04CAA	layers_sparse_004caa	verified	8	8			
+C04CED	c0_tally_C04CED	verified	8	8	text_string_one_row (C0081F: table C0:809B to the queue) c0_padscan_C00947 c0_spcqueue_C00B42 c0_scorerow_C051D8 c0_tallybonus_C051FF c0_objsum_C0523E c0_tallydec_C052C2 c0_numtext_C0530A c0_wait_C0537D c0_tally_wait c0_bcdadd_C05390 c0_beep_C053CD		
+C051D8	c0_scorerow_C051D8	verified	8	16	c0_bcdconv_C053A6		
+C051FF	c0_tallybonus_C051FF	verified	8	16			
+C0523E	c0_objsum_C0523E	verified	16	16	sub_C052B5 c0_bcdconv_C053A6		
+C052B5	c0_tally_bcd_add	verified	16	16		tally: decimal add (SED, CLC) of Y into the word `$1ABA` + `$3C`	verified
+C052C2	c0_tallydec_C052C2	verified	8	16			
+C0530A	c0_numtext_C0530A	verified	8	16	c0_hexpair_C00805 sub_C05354		
+C05354	c0_tally_glyph	verified	8	8		"tally: stores a glyph tile g (C0:8018[A], 0 for ""0"" with V set) and g + 1 (0 when g = 0) into 7E0500 / 7E0510 at X, attribute 20 after each, X += 2"	verified
+C0537D	c0_wait_C0537D	verified	8	8	c0_spcqueue_C00B42		
+C05384	c0_tally_wait	verified	8	8	c0_task_yield c0_padscan_C00947	score-tally wait	plausible
+C05390	c0_bcdadd_C05390	verified	8	16			
+C053A6	c0_bcdconv_C053A6	verified	8:8,16:32	16			
+C053CD	c0_beep_C053CD	verified	8	8	c0_task_yield		
+C053DD	core0b_count_init_0053dd	verified	8	8	c0_bgsetup_C00506 c0_objclrwait_C005A5 bgfx_vram_list_load (C00643: unpack or DMA each entry now) bgfx_wram_list_load (C0075A: unpack or copy into 7E/7F) c0_soundset_C00C00 c0_screenset_C00DD1 screens_palette_list_load (C00E47: entries to the CGRAM shadow 7E3000 via $2180) c0_bgcolor_C00E93 message_allocate c2_poolclear_C2013F		
+C054C0	core0b_count_tick_0054c0	verified	8	8	c0_task_wait c0_spcqueue_C00B42 c0_spc_queue_y c0_quietloop_C01019 c0_quiet_C01025 sub_C0563B core0b_count_shape_0056a6 c0_textcopy_C0573E		
+C0563B	sub_C0563B	verified	8	8	c0_spcqueue_C00B42 c0_quiet_C01025 core0b_count_shape_0056a6 c0_textcopy_C0573E		
+C056A6	core0b_count_shape_0056a6	verified	8	8			
+C0573E	c0_textcopy_C0573E	verified	8	8			
+C05762	c0_contwait_C05762	verified	8	8	c0_task_yield c0_spcqueue_C00B42 c0_song c0_quiet_C01025 message_create		
+C05784	c0_wavetable_C05784	verified	8	8			
+C057E6	c0_timer57f1_C057E6	verified	8	8			
+C057F1	c0_matchend	verified	8	8			verified
+C05858	sub_C05858	verified	8	16			
+C0594B	c0_result_text_pair	verified	8	16	c0_textq_C008D6	result screen: two text queue calls (c0_textq C008D6) with the pointer words C0:A79C[2A] and C0:A7B0[2A]	verified
+C05973	c0_matchend_C05973	verified	8	16			
+C05979	c0_text_pair_80	verified	8	16	text_string_two_rows (C0086A: table C0:85CF to the queue) sub_C0598B	calls sub_C0598B then a two-row text string with Y = 80	plausible
+C05982	c0_text_pair_82	verified	8	16	text_string_two_rows (C0086A: table C0:85CF to the queue) sub_C0598B	calls sub_C0598B then a two-row text string with Y = 82	plausible
+C0598B	sub_C0598B	verified	8	16	text_string_two_rows (C0086A: table C0:85CF to the queue) c0_textq_C008D6		
+C059AB	c0_timer59b6_C059AB	verified	8	8			
+C059B6	c0_resulttask	verified	8	8			verified
+C05A0F	rules_team_count_setup	verified	16	16	text_string_two_rows (C0086A: table C0:85CF to the queue) c0_spcqueue_C00B42 c0_soundset_C00C00 c0_resultsep_C05AC5 c0_resultname_C05AE0 c0_resultrec_C05AFA		
+C05AC5	c0_resultsep_C05AC5	verified	8	8			
+C05AE0	c0_resultname_C05AE0	verified	8	8			
+C05AFA	c0_resultrec_C05AFA	verified	8:2,16:401	8:2,16:401			
+C05B27	rules_team_count_step	verified	8:2,16:232	16	c0_resultrec_C05AFA c0_resultbar_C05B78		
+C05B78	c0_resultbar_C05B78	verified	16	16			
+C05BF3	c0_resultbars_C05BF3	verified	8	8	c0_resultrec_C05AFA c0_resultbar0_C05C0D		
+C05C0D	c0_resultbar0_C05C0D	verified	16	16			
+C05C19	c0_hudstart	verified	8	8			verified
+C05C51	c0_hudtask_C05C51	verified	8	8	c0_hud_player_job		
+C05C84	c0_hud_player_job	verified	8	16	c0_hudtask_C05CB7 c0_hud_job_score c0_hud_job_bar c0_hud_job_bar_label c0_hud_job_label	runs the per-player HUD job by +1F0 (table C05C9B)	verified
+C05CB7	c0_hudtask_C05CB7	verified	8	8			
+C05CB8	c0_hud_job_score	verified	8	8	c0_hud_score	HUD job: score	verified
+C05CBB	c0_hud_job_bar	verified	8	8	hud_life_bar (C0607D: shown life +1DB toward C0:9693/9793[+79])	HUD job: life bar	verified
+C05CBF	c0_hud_job_bar_label	verified	8	8	hud_life_bar (C0607D: shown life +1DB toward C0:9693/9793[+79]) hud_labels (C063C1: player state labels, C0:A926 strings; C06632 branch not modelled)	HUD job: life bar and label	verified
+C05CC8	c0_hud_job_label	verified	8	8	hud_labels (C063C1: player state labels, C0:A926 strings; C06632 branch not modelled)	HUD job label: `$9E` = (Y - 1) * 4 OR 20 (Y = +1DE), then the shared tail C05CC2 (`$9C` = 0)	verified
+C05CE2	hud_setup_dispatch	verified	8	8	hud_clear (C05E04: buffer 1C9E-1E1D = 20) hud_jobs (C05E1D: +1F0 = 2 human / 6 COM; objects 2-3 = 4 or 8 without a HUD of their own) hud_player_fields (C05F32 save +1E0..+1F6 to 1BF2 + 20 k, C05F9C restore to the object with the same player number) c0_hud_number_field hud_tags (C05FF6: 1P/2P or COM tag per player) hud_team_tiles (C0604D: team-mode tiles at slot + C6) sub_C061B3 hud_wins_score (C062B5 wins +1ED, C0631B score +1E4-7, C06380 BCD digits) hud_slot_setup (C0650E / C06536: $1C72 from C0:A8BE, by layout or by player number) c0_hud_slots hud_player_numbers (C06579: +1DE from C0:A8DC by the human pads in $1BA0, +77 = pad number)		
+C05E04	hud_clear	verified	8	8			
+C05E1D	hud_jobs	verified	8	8:278,16:28	c0_hud_job_life		
+C05E63	c0_hud_job_life	verified	8	16		HUD job 2 (human) or 6 (COM) for the objects in play (0-1; 0-3 in the multitap team replays)	verified
+C05E73	hud_blink	verified	8	8			
+C05E95	c0_slotsave_C05E95	verified	8	8			
+C05EC6	c0_slotload_C05EC6	verified	8	8			
+C05EF7	c0_hudclear_C05EF7	verified	8	8	c0_hud_clear_b		
+C05F13	c0_hud_clear_b	verified	16	8		clears the 23 HUD bytes at DB:01E4 through D+28	verified
+C05F32	hud_player_fields	verified	8	8			
+C05F9C	c0_hud_number_field	verified	8	8	sub_C05FE6	player-number fields: old numbers $1C7A.. to $1C7E.., new +1DE	plausible
+C05FE6	c0_hud_copy23	verified	16	8		copies 23 bytes from ($00) to ($04) with `$04` = A (HUD slot template copy)	verified
+C05FF6	hud_tags	verified	8	8	sub_C06030		
+C06030	c0_hud_team_digit	verified	16	8		HUD: two tile words into 7E1D5E / 7E1D60 at X: 2130 / 2131 (blank, Z set by the caller), else 2030 OR A / 2050	verified
+C0604D	hud_team_tiles	verified	8	8			
+C0607D	hud_life_bar	verified	8	8	c0_hud_bar_team		
+C06138	c0_hud_bar_team	verified	8	16		team life bar (a falling bar with +D1 empties first)	plausible
+C061B3	c0_hud_cell_tiles	verified	8	16		HUD: four tiles into 7E1CDE..1D20 at the player cell, base C0:A8D6 chosen by $BC / $BD / $D1 flags, order by the screen half	plausible
+C0620D	hud_timer	verified	8	8			
+C06283	c0_hud_timer_init	verified	8	8		draws the match clock once at match start (infinity sign with $1BCE)	verified
+C062B5	hud_wins_score	verified	8	8	sub_C06304		
+C06304	c0_hud_digit_pair	verified	8	16		HUD: tile pair 203D / 203E into the HUD source buffer at Y + `$97`, then c0_hud_digits with A = 1	verified
+C0631B	c0_hud_score	verified	8	8	c0_hud_digits	HUD score of slot `$99` (when +77 is set): when +1DA or `$1E1E` is set, clears +1DA, raises the upload request and draws the BCD score (C06380)	verified
+C06380	c0_hud_digits	verified	8	16		score digits: A BCD bytes from X downwards as tiles 30 + d at 7E1C9E + Y + 4i (high digit) / 7E1CA0 + Y + 4i (low digit); leading zeros blank (0); all zero: one 30 in the last place	verified
+C063C1	hud_labels	verified	8	8	c0_hiscore_rank		
+C0650E	hud_slot_setup	verified	8	8			
+C06536	c0_hud_slots	verified	8	8	sub_C06570	HUD slots by player number	plausible
+C06570	c0_hud_slot_ptr	verified	8	16		HUD: Y = C0:A8C4[2 * byte 01DE,X]	verified
+C06579	hud_player_numbers	verified	8	8			
+C0683C	c0_rank_tile_base	verified	16	16		returns 0358 when the word 01F6,Y has bit 0040, else 0300	verified
+C0684C	c0_hiscore_rank	verified	16	16	sub_C0683C	rank of the saved score against the table rows	plausible
+C068AC	core_iris	verified	8	8			
+C0698C	c0_window_C0698C	verified	8	16			
+C069CB	message_create	verified	8	8	message_allocate		
+C069F8	rules_round_end_message	verified	8	8	c0_task_yield bgfx_vram_list_queue (C005E2: direct entries into the NMI DMA queue) c0_spcqueue_C00B42 c0_soundset_C00C00 c0_screenset_C00DD1 screens_palette_list_load (C00E47: entries to the CGRAM shadow 7E3000 via $2180) c0_framesmain_C00FD3 c0_frame_C00FDF message_create		
+C06A91	c0_result_message_b	verified	8	8	c0_spcqueue_C00B42 c0_soundset_C00C00 c0_framesmain_C00FD3 c0_frame_C00FDF message_create	result message without setup: no contest 6, draw 7	plausible
+C06C15	c0_rank_C06C15	verified	8	8	c0_rank_specials c0_rank_throws c0_rank_term c0_teamrank_C06D67		
+C06C48	c0_rankfirst_C06C48	verified	8	8			
+C06C58	c0_rankscore_C06C58	verified	8	8			
+C06C7F	c0_rank69_C06C7F	verified	8	8			
+C06CA9	c0_rank73_C06CA9	verified	8	8			
+C06CCA	c0_rankacc_C06CCA	verified	8	8	c1_divide_C1A10C		
+C06D18	c0_rank_specials	verified	8	8		rank term: rank `$1AB4` += 4 * rank_specials `$1AB0` (saturating at FF), rank_specials = 0	verified
+C06D26	c0_rank_throws	verified	8	8		rank term: rank `$1AB4` += 2 * rank_throws `$1AB2` (saturating at FF), rank_throws = 0	verified
+C06D33	c0_rank_term	verified	8	8		rank tick: when `$1B80` is 0, `$1B80` = 6 and rank `$1AB4` += 1 (saturating at FF)	verified
+C06D41	c0_rank74_C06D41	verified	8	8			
+C06D5C	c0_rank8e	verified	8	8			verified
+C06D67	c0_teamrank_C06D67	verified	8	8			
+C06E73	c0_teamrank_C06E73	verified	8	8	c0_teamrank_member c0_objowner_C06ECD c0_ownercheck_C06EF1 c0_ownercheck_C06F3F		
+C06E9A	c0_teamrank_member	verified	8	8	c0_rank_specials c0_rank_throws c0_rank_term c0_teamrank_C06D67 c0_teamrank_C06FF7	team rank of one member: the three terms, cpu_level	plausible
+C06ECD	c0_objowner_C06ECD	verified	8	8			
+C06EF1	c0_ownercheck_C06EF1	verified	8	8			
+C06F3F	c0_ownercheck_C06F3F	verified	8	8			
+C06FBC	c0_rankstart_C06FBC	verified	8	8			
+C06FDB	c0_rankmodeidx_C06FDB	verified	8	8			
+C06FF7	c0_teamrank_C06FF7	verified	8	8			
+C0FFA0	c0_boot_C0FFA0	verified			c0_objtimer_C00208 c0_bgsetup_C00506		
+C0FFF0	irq_jml	verified			joy_001038	native IRQ vector target: JML C0023A	verified
+C10000	c1frame_banner_code_010000	verified	16	8	c2_sound_ring		
+C100C4	states_entry_contract_0100C4	verified	8	16	c1_hitB_C007EB c0_spcjsl_C00B2C states_entry_contract_0124EC states_ground_C12883 (bounded helper contracts) c1_spawnlist_C13E58 states_entry_contract_01413A states_entry4_142D3_0144B8 states_entry3_14553_014511 c1arm_5177_C15177 c1_proximity_C15695 states_ground_C18D22 (bounded helper contracts) throws_checked_019409 c1_unconfirmed_C19438 c1_unconfirmed_C19458 c1_unconfirmed_C19549 c1_throw_setup_b c1_hold_setup sub_C19B29 c1arm_9cb5_C19CB5 states_entry_contract_019CFC sub_C19DE8 states_entry_contract_019DF2 sub_C19F92 rope_dive_out_test (C19FA8: down at the front edge, opponent outside front; 6E) side_outside_test (C1A07F: opponent +70 bit 7, subject inside; 68/6A/6C) rebound_attack_test (C1A0AA: up, opponent in 96/98, close) c1_divide_C1A10C c1_special_C1A18A states_entry4_14977_01A252 states_ground_C1A3B6 (bounded helper contracts) states_entry4_14CE6_01A44D states_ground_C1A457 (bounded helper contracts) states_entry3_14E10_01A463 c1_reset_tail c1_aerial_C1A49D states_entry_contract_01A55D states_entry3_14337_01A569 states_down_C1A631 (bounded helper contracts) states_entry3_14337_01A63A states_entry3_1A6FF_01A6FF c1_eject_attach c1_throw_score sub_C1B02F c1_strike_chain c1_hitstop hit_life_loss (modifiers, life -= damage) c1_guard_C1B7AF c1_status_effects states_entry3_1F0B1_01F0B1 c1_spc_queue message_allocate script_select_restart (entry fragment, shared tail C20193)		
+C10194	referee_C10194	verified	8:116343,16:19	8:116343,16:19	c1_ref_grapple_watch c1_ref_outside_watch referee_C10321 c1_ref_thrown c1_ref_walk_target c1_ref_walk_post c1_ref_walk_depth c1_ref_pin_count sub_C10415 c1_ref_state0e sub_C10424 c1_ref_outside_count c1_ref_signal sub_C104D5 c1_ref_step_layer		
+C101F0	c1_ref_grapple_watch	verified	16	16	c0_spcjsl_C00B2C message_allocate	referee: grapple watcher	verified
+C102BE	c1_ref_outside_watch	verified	8	8:116352,16:7		referee: outside watcher (+152 of the wrestlers)	verified
+C10321	referee_C10321	verified	8	8	sub_C1051B c1_ref_target_clamp c1_ref_post_x c1_ref_idle_depth c1_ref_step_layer		
+C10334	c1_ref_thrown	verified	8	8		referee state 26: thrown, the step layer runs alone (RTS)	verified
+C10369	c1_ref_walk_target	verified	8	8	sub_C1051B c1_ref_target_clamp sub_C1055A c1_ref_post_x c1_ref_idle_depth c1_ref_step_layer	referee state 02: walk to the target +D0	verified
+C103AD	c1_ref_walk_post	verified	8	8	sub_C1051B sub_C1055A sub_C105CA c1_ref_idle_depth c1_ref_step_layer	referee state 06: walk to a post x from C0:ACD4	verified
+C103D9	c1_ref_walk_depth	verified	8	8	sub_C1051B	referee state 08: depth walk to 138 / 168	verified
+C103E7	c1_ref_pin_count	verified	8	8	c0_spcjsl_C00B2C	referee: the pin count	verified
+C10415	sub_C10415	verified	8	8			
+C10423	c1_ref_state0e	verified	8	8		referee state 0E (RTS)	verified
+C10424	sub_C10424	verified	8	8	c0_spcjsl_C00B2C		
+C1045B	c1_ref_outside_count	verified	8	8	referee_C15BC0	referee state 12: outside count	verified
+C104D3	c1_ref_signal	verified	8	8		referee state 1A: signal	verified
+C104D5	sub_C104D5	verified	8	8			
+C1051B	c1_ref_facing	verified	8	8:51320,16:28709		referee: copies the facing byte, sets it to 0 or 40 by +CA against +13	verified
+C1052E	c1_ref_target_clamp	verified	8	8:2096,16:122		referee: keeps +CA in [B8 + t, 1C8 - t]	verified
+C1055A	c1_ref_dir_code	verified	8:28587,16:122	8:122,16:28587		referee: +D7 = 10, or 14 when +13 >= +D0	verified
+C1056B	c1_ref_post_x	verified	8	16		referee: post x by the camera	verified
+C105CA	c1_ref_dir_adjust	verified	8	16		referee: +D7 = A, + 4 when the sign of +1D (vx) opposes the direction (A = 18: vx >= 0; else vx < 0)	verified
+C105E8	c1_ref_idle_depth	verified	8	8:28908,16:44711		referee: idle across the ring from the pair (+1B against +CC)	verified
+C105FF	sub_C105FF	verified	8	8			
+C10688	c1_initobj_C10688	verified	8	8	c1_char_install codepal_character_palette_writer script_select_restart (entry fragment, shared tail C20193)		
+C106DE	c1_ref_step_layer	verified	8:101417,16:44569	8:91104,16:54882	c0_spcjsl_C00B2C sub_C105FF referee_C1076C c1_ref_count_step sub_C10919 c1_ref_reach script_select_restart (entry fragment, shared tail C20193)	referee step layer (table C10702, +D7)	verified
+C1076C	referee_C1076C	verified	8	8			
+C1078D	c1_ref_count_step	verified	8	8	script_select_keep_phase (entry fragment, shared tail C20197)	referee step: reach test and count	verified
+C10919	c1_ref_clamp_x	verified	16	8:5022,16:35517	states_entry_contract_018CC0	referee: k = max(0170 - +1B, 0) / 2 into +2C; clamps +13 to 00AC + k (below 0140) / 01D4 - k (from 0140), the clamped value also into +D0	verified
+C109C3	c1_ref_reach	verified	8	8		referee reach test	verified
+C10A55	rules_team_referee	verified	8	8:88073,16:1964	c1_team_pin_slots		
+C10A59	c1_team_pin_slots	verified	8	8:88073,16:1964	rules_team_pin (pinner +D0 -> slot $1A04+k, counter $1A00+j / timer $1A02+j, 60 frames a count; broken: slot cleared; count 3: pinned out (+D1 = +00 = 1, +79 = 0), $1A1A+team - 1, at 0 $1A61 = 1 / $1A6A; count 4: released, $1A16+team - 1) c1_team_pin_step rules_team_referee_gate (C10C84 time-over carry; C10C9D count / pinner copies $1A24+j / $1A20+2j) sub_C10C9D c1_tiledraw_C10EAF	team pin slots at D = 1A00	plausible
+C10B2C	rules_team_pin	verified	8	16	c0_spcjsl_C00B2C		
+C10B7B	c1_team_pin_step	verified	8	16	c1_pin_count_sound	team pin step: round_decided, team_human_pinned, team_members	plausible
+C10C1D	c1_pin_count_sound	verified	8	8:57,16:18	c0_spcjsl_C00B2C	pin count sound 1E + 2 count + j	plausible
+C10C84	rules_team_referee_gate	verified	8	16			
+C10C9D	c1_team_pin_link	verified	8	16		team pin slot link: for the slot at w_7E003C, when its word +04 is positive, copies the byte at +00 of the index byte +08 into +24 and stores `$28` at that index * 2 + 20 (360108 calls)	plausible
+C10D3B	rules_team_judge	verified	8	8			
+C10DD7	rules_team_sums	verified	8	8	rules_team_raw_sums (C10E6E: 9-bit +79 sums per team, pairing $1C88, into $1A6B-$1A6E)		
+C10E6E	rules_team_raw_sums	verified	8	16			
+C10EAF	c1_tiledraw_C10EAF	verified	8	8:118,16:478	c0_textq_C008D6		
+C10EC5	match_frame_actor_010ec5	verified	8:315181,16:267176	8:413121,16:169236	states_entry_contract_0100C4 c1arm_2405_C12405 c1_state_table_a codepal_character_palette_writer states_ground_C18D22 (bounded helper contracts) core1_proximity_0190bb match_frame_commands_01a26a state_preamble_frame_scorpion state_preamble_frame_rasta_mon state_preamble_frame_oni state_preamble_frame_haggar state_preamble_frame_jumbo state_preamble_frame_stingray state_preamble_frame_biff_gunloc state_preamble_frame_alexander state_preamble_frame_titanic_tim		
+C11001	match_frame_singles_011001	verified	8:109716,16:6643	8:109716,16:6643	match_frame_actor_010ec5 core1_pad_0110cb pair_geometry_01148b c1_pair_blocked c1_pair_lateral_x c1_pair_lateral_y c1_body_overlap c1_ring_limit_a c1_ring_limit_b c1_pair_split_x c1_pair_split_depth states_entry_contract_0124EC c1_aiwrap_5de3_C15DE3 states_entry_contract_01A19B match_frame_commands_01a26a match_frame_camera_01b90b		
+C110CB	core1_pad_0110cb	verified	16	8			
+C1148B	pair_geometry_01148b	verified	16	16			
+C114BE	c1_pair_blocked	verified	16	16		pair response when blocked	verified
+C114F1	c1_pair_lateral_x	verified	8	16	sub_C11596	lateral pair response (X +184 bit 2)	verified
+C11502	c1_pair_lateral_y	verified	8:61,16:69	16	c1_pair_release_9 c1_pair_release_12 sub_C115F7 states_entry4_14CE6_01A44D c1_eject_attach c1_spc_queue script_select_restart (entry fragment, shared tail C20193)	lateral pair response (Y +184 bit 2)	verified
+C11591	c1_pair_release_9	verified	16	16	states_entry4_14CE6_01A44D c1_eject_attach c1_spc_queue script_select_restart (entry fragment, shared tail C20193)	pair response: release with timer 9	verified
+C11596	sub_C11596	verified	16	16	states_entry4_14CE6_01A44D c1_eject_attach c1_spc_queue script_select_restart (entry fragment, shared tail C20193)		
+C115A0	c1_pair_release_12	verified	16	16	states_entry4_14CE6_01A44D c1_eject_attach c1_spc_queue script_select_restart (entry fragment, shared tail C20193)	pair response: release with timer 12	verified
+C115F7	c1_eject_start	verified	16	16	states_entry4_14CE6_01A44D c1_eject_attach script_select_restart (entry fragment, shared tail C20193)	pair response: sets eject speeds (vz 04F3, vx 0133, sign by facing), selects script 53 / 54 by relative x and character state offset 74 / 7A	plausible
+C1168E	c1_body_overlap	verified	8	16		body overlap test of two wrestlers	verified
+C1176A	c1_ring_limit_a	verified	16	16		ring-header limit reader ((+5D),Y)	plausible
+C11860	c1_ring_limit_b	verified	16	16		ring-header limit reader ((+5D),Y)	plausible
+C118C5	c1_pair_split_x	verified	16	16		pair split: corrects both x against screen margins 10 / F0	plausible
+C11AB3	c1_pair_split_depth	verified	16	16		pair split of the depth pair	plausible
+C11BC2	ai_policy_checked_code_011bc2	verified	16	16			
+C11BD3	match_frame_team_011bd3	verified	8:97395,16:9	8:7358,16:90046	core1_pad_0110cb c1_slot_visit match_frame_pair_012037 states_entry_contract_0124EC match_frame_commands_01a26a core1_smoothing_01bb53		
+C11D77	c1_slot_visit	verified	16	8	match_frame_team_01222f c1_aiwrap_5de3_C15DE3	visits the slots with nonzero +76	plausible
+C12037	match_frame_pair_012037	verified	16	16	pair_geometry_01148b c1_pair_blocked c1_pair_lateral_x c1_pair_lateral_y c1_body_overlap c1_ring_limit_a c1_ring_limit_b c1_pair_split_x c1_pair_split_depth		
+C1222F	match_frame_team_01222f	verified	16	16			
+C12299	c1frame_objects_code_012299	verified	8:193426,16:51716	8:231347,16:13795	c1_objloop_piece script_interpreter (C2017E tick: DEC $27, 4-byte steps, 8-bit offsets, one control follow; rom_scripts.py --check-forced)		
+C1234A	c1_objloop_piece	verified	16	8	c1_depth_insert	object loop: piece record, frame pointer, projection	verified
+C123BD	c1_depth_insert	verified	16	8		inserts D into a depth list by key $20	verified
+C12405	c1arm_2405_C12405	verified	8	16	c1_hitB_C007EB c0_spcjsl_C00B2C states_entry_contract_0124EC states_ground_C12883 (bounded helper contracts) states_ground_C12E47 (bounded helper contracts) sub_C13AF2 states_entry2_013BC8 c1_spawnlist_C13E58 sub_C13F28 states_entry_contract_01413A states_entry4_1557F_01414B states_entry_contract_014224 states_entry4_142D3_0144B8 states_entry3_14553_014511 states_entry_contract_014D9C states_entry_contract_014DD6 states_entry_contract_014EFD c1arm_5177_C15177 c1_displacement c1_proximity_C15695 codepal_character_palette_writer states_entry_contract_018CC0 states_ground_C18D22 (bounded helper contracts) sub_C18FCF c1_arm_reset grapple_command_recognizer (entry through final RTS) throws_checked_019409 c1_unconfirmed_C19438 c1_unconfirmed_C19458 c1_unconfirmed_C19549 c1_throw_setup_b sub_C19886 c1_hold_setup sub_C19B29 states_entry_contract_019C74 c1arm_9ca6_C19CA6 c1arm_9cb5_C19CB5 states_entry_contract_019CFC next_state_decoder_far_near (base +2, opponent flags +4, +8) states_ground_C19D17 (bounded helper contracts) states_ground_C19DB7 (bounded helper contracts) states_ground_C19DDE (bounded helper contracts) sub_C19DE8 states_entry_contract_019DF2 sub_C19F92 rope_dive_out_test (C19FA8: down at the front edge, opponent outside front; 6E) side_outside_test (C1A07F: opponent +70 bit 7, subject inside; 68/6A/6C) rebound_attack_test (C1A0AA: up, opponent in 96/98, close) c1_divide_C1A10C c1_special_C1A18A states_entry_contract_01A19B states_entry4_14977_01A252 states_ground_C1A3B6 (bounded helper contracts) states_entry4_14CE6_01A44D states_ground_C1A457 (bounded helper contracts) states_entry4_1557F_01A45D states_entry3_14E10_01A463 c1_reset_tail c1_aerial_C1A49D states_entry_contract_01A55D states_entry3_14337_01A569 sub_C1A594 states_down_C1A631 (bounded helper contracts) states_entry3_14337_01A63A states_entry3_1A6FF_01A6FF c1_eject_attach c1_throw_score sub_C1B02F c1_strike_chain c1_hitstop hit_life_loss (modifiers, life -= damage) c1_guard_C1B7AF c1_status_effects states_entry3_1F0B1_01F0B1 c1_spc_queue message_allocate script_select_restart (entry fragment, shared tail C20193)		
+C124EC	states_entry_contract_0124EC	verified	8:6161,16:116036	16			
+C12883	states_ground_C12883	verified	8:180177,16:7668	8:179971,16:7874			
+C12E47	states_ground_C12E47	verified	8:6,16:5	16			
+C13AF2	c1_step_displace	verified	16	16		at step timer 1 applies the three-word record of the step table ($28),Y to x / y / depth (+13 -= when +86 is set, else +=; +17, +1B +=), the words also into +34 / +3C / +44	verified
+C13BC8	states_entry2_013BC8	verified	8	8	states_ground_C1A457 (bounded helper contracts)		
+C13E58	c1_spawnlist_C13E58	verified	8	8:11,16:3	message_allocate		
+C13F28	c1_step_flag_7c	verified	8	8		sets +7C = 0 or 38 when the step equals C0:B030[character * 4 + A] (A bit 0 picks 38)	verified
+C13F50	c1_state_table_a	verified	8:183,16:2160	8:1612,16:731	c1_hitB_C007EB c0_spcjsl_C00B2C states_entry_contract_0124EC states_ground_C12883 (bounded helper contracts) c1_spawnlist_C13E58 states_entry_contract_01413A states_entry4_142D3_0144B8 states_entry3_14553_014511 c1arm_5177_C15177 c1_proximity_C15695 states_ground_C18D22 (bounded helper contracts) throws_checked_019409 c1_unconfirmed_C19438 c1_unconfirmed_C19458 c1_unconfirmed_C19549 c1_throw_setup_b c1_hold_setup sub_C19B29 c1arm_9cb5_C19CB5 states_entry_contract_019CFC sub_C19DE8 states_entry_contract_019DF2 sub_C19F92 rope_dive_out_test (C19FA8: down at the front edge, opponent outside front; 6E) side_outside_test (C1A07F: opponent +70 bit 7, subject inside; 68/6A/6C) rebound_attack_test (C1A0AA: up, opponent in 96/98, close) c1_divide_C1A10C c1_special_C1A18A states_entry4_14977_01A252 states_ground_C1A3B6 (bounded helper contracts) states_entry4_14CE6_01A44D states_ground_C1A457 (bounded helper contracts) states_entry3_14E10_01A463 c1_reset_tail c1_aerial_C1A49D states_entry_contract_01A55D states_entry3_14337_01A569 states_down_C1A631 (bounded helper contracts) states_entry3_14337_01A63A states_entry3_1A6FF_01A6FF c1_eject_attach c1_throw_score sub_C1B02F c1_strike_chain c1_hitstop hit_life_loss (modifiers, life -= damage) c1_guard_C1B7AF c1_status_effects states_entry3_1F0B1_01F0B1 c1_spc_queue message_allocate script_select_restart (entry fragment, shared tail C20193)	character state entry, table A	plausible
+C1413A	states_entry_contract_01413A	verified	16	16	states_ground_C1A457 (bounded helper contracts) script_select_restart (entry fragment, shared tail C20193)		
+C1414B	states_entry4_1557F_01414B	verified	16	16	states_entry4_1557F_01A6D7 states_entry4_1557F_01A722		
+C14224	states_entry_contract_014224	verified	8	16	script_select_restart (entry fragment, shared tail C20193)		
+C14488	c1_ret_zero	verified	16	16		returns A = 0 (no reads, no stores)	verified
+C1448C	c1_near_opponent	verified	16	16		A = 2 when the target `$A7` is within 0180 in x (+13) and 1C in y (+1B), else 0	verified
+C144B8	states_entry4_142D3_0144B8	verified	16	16	states_entry4_1557F_01A6D7 states_entry4_1557F_01A722		
+C14511	states_entry3_14553_014511	verified	16	16	states_entry4_1557F_01A6D7 states_entry3_1A74B_01A74B		
+C14D9C	states_entry_contract_014D9C	verified	8	16	script_select_restart (entry fragment, shared tail C20193)		
+C14DD6	states_entry_contract_014DD6	verified	8	16	script_select_restart (entry fragment, shared tail C20193)		
+C14EFD	states_entry_contract_014EFD	verified	16	16	script_select_restart (entry fragment, shared tail C20193)		
+C15177	c1arm_5177_C15177	verified	16	16	states_ground_C1A457 (bounded helper contracts) script_select_restart (entry fragment, shared tail C20193)		
+C15330	c1_displacement	verified	8	8:311,16:47		consumes a displacement record of three signed bytes at C0:(+AE): +72 = byte 0 (negated when +0B is 0), +74 = byte 1, +62 = byte 2 + +1B; +AE += 3	verified
+C15695	c1_proximity_C15695	verified	16	16			
+C15A19	ai_policy_checked_code_015a19	verified	16	16	sub_C15A81 sub_C15AD8		
+C15A81	c1_ai_dist_two	verified	16	16		AI: slot `$38`'s targets +A7 / +A9 into `$28` / `$30`, distance measures abs(dx) / 4 + abs(dy) to each into `$2C` / `$34`, carry = `$34` >= `$2C`	verified
+C15AD8	c1_ai_cmp_79	verified	16	16		AI: `$28` / `$30` = the targets `$A7` / `$A9`; A = byte +79 of the first, carry = it is >= byte +79 of the second	verified
+C15AEB	c1_ai_rng_level	verified	8:13798,16:92	16	c1_hitB_C007EB	AI RNG roll against C0:B7B7[+7A]	verified
+C15AFD	c1_ai_class_79	verified	16	16		AI: A = (byte $79 >> 6) & 3	verified
+C15B09	c1_ai_threat	verified	16	8:700,16:29	sub_C15B6D	AI threat test	plausible
+C15B6D	c1_ai_reach_test	verified	16	16		AI reach test of the target t = `$30`: A = 1 when the side flags t+6F / +6F differ in being zero; else depth gap g (t y - own y; own y above: own - t - 7, at least 0) into +44, A = 1 when g > t+40 + +34, else A = 1 when abs(dx) - +3C > t+38, else 0	verified
+C15BC0	referee_C15BC0	verified	8:20659,16:77991	8:20667,16:77983			
+C15C38	core1_steering_015c38	verified	16	8:8,16:56392			
+C15DE3	c1_aiwrap_5de3_C15DE3	verified	8:263823,16:12615	8:83179,16:193259	ai_policy_checked_code_015de9		
+C15DE9	ai_policy_checked_code_015de9	verified	8:263823,16:12615	8:83179,16:193259	c1_hitB_C007EB c1_ai_rng_level sub_C15AFD c1_ai_threat sub_C15B6D referee_C15BC0 c1_ai_near c1_ai_rng_level2 c1_ai_team_partner c1_ai_cell_reset c1_ai_cell_choice ai_stream_selector (C166C1, original RTS) c1_ai_target_switch c1_ai_stream_enter ai_instruction_search (C16847 read, original RTS) c1_ai_difficulty c1_ai_phase_clear c1_ai_goal_offsets c1_ai_steer_step c1_ai_steer_class c1_ai_goal_rel c1_ai_face_target c1_ai_move sub_C17090 sub_C170BD sub_C17160 c1_ai_goal_near c1_ai_op12_init c1_ai_walk18 c1_ai_walk1c c1_ai_op20_frame ai_policy_checked_code_017795 c1_ai_op32_frame ai_rest_state_window ai_policy_checked_code_017b48 ai_policy_checked_code_017e3c ai_policy_checked_code_017f50 c1_ai_approach c1_ai_target_params sub_C1829C sub_C18334 sub_C183D7 ai_policy_checked_code_01a838		
+C16418	c1_ai_near	verified	8	8		AI nearness test by the body profile	plausible
+C1644B	c1_ai_rng_level2	verified	16	8:19,16:88	c1_hitB_C007EB	AI RNG roll against C0:B853[+7A]	verified
+C1645F	c1_ai_team_partner	verified	8	16	c1_hitB_C007EB	AI team partner block	plausible
+C165FC	c1_ai_cell_reset	verified	8:5831,16:124	8:4651,16:1304		clears the AI action state, then the policy cell choice	verified
+C16600	c1_ai_cell_choice	verified	8	8:4651,16:1422	c1_hitB_C007EB c1_ai_target_switch	AI policy cell choice	plausible
+C166C1	ai_stream_selector	verified	8:4,16:6073	8:118,16:5959			
+C166F4	c1_ai_target_switch	verified	8	8:3417,16:1798	ai_policy_checked_code_011bc2 ai_policy_checked_code_015a19	AI target switch	plausible
+C1678A	c1_ai_stream_enter	verified	8:11942,16:9015	8:11162,16:9795	c1_hitB_C007EB c1_ai_cell_reset	enters the AI instruction stream	plausible
+C1683F	ai_instruction_search	verified	16	16			
+C16866	c1_ai_difficulty	verified	8	8		AI effective difficulty	plausible
+C16AD8	c1_ai_phase_clear	verified	8:198,16:15982	8:16172,16:8		clears the AI action phase	verified
+C16EC1	c1_ai_goal_offsets	verified	16	16		AI movement offsets +C8 / +CA from +DA	plausible
+C16F33	c1_ai_steer_goal	verified	16	16	c1_ai_steer_step c1_ai_goal_rel	AI steering toward the goal	plausible
+C16F43	c1_ai_steer_step	verified	16	16	c1_ai_stuck	AI steering step	plausible
+C16F6C	c1_ai_steer_class	verified	16	8:8,16:77749	core1_steering_015c38 c1_ai_face_target	AI steer class: the face-target step (C16FC2, distance class C15BC0) keeping `$2C` / `$34`, steering C15C38 when +D6 bit 0 is set, `$0034` = 0	verified
+C16F9C	c1_ai_goal_rel	verified	16	16		AI goal relative to the target `$A7`: `$2C` = target x - +C8 when target x >= own x, else target x + +C8; `$34` = target y + +CA; `$3C` / `$44` = own x / y	verified
+C16FC2	c1_ai_face_target	verified	16	8:8,16:77762	referee_C15BC0	AI arrival: after the distance class (C15BC0) into `$2C`, +91 = C0:B9B0[`$2C`]	verified
+C16FD1	c1_ai_stuck	verified	16	16		AI stuck test: `$0034` = 2 when +D4 bit 0 is clear and the position (+12 / +16 / +1A, +13 / +1B / +17) equals the saved one (+95..+9C); else the move test C16FFE	verified
+C16FFE	c1_ai_move	verified	8:70876,16:6483	8:8,16:77351		AI move helper: `$0034` = 1 when abs(+3C - +2C) < 3 and abs(+44 - +34) < 3 (signed compares), else 0	verified
+C17090	c1_ai_goal_test	verified	16	16		AI goal test with the position-unchanged check (+D4 bit 0, bytes +12 / +16 / +1A and words +13 / +1B / +17 against the saved +95..+9C) first, then the near test of C170BD	verified
+C170BD	c1_ai_goal_near_b	verified	8:51,16:1	16		AI goal test: `$0034` = 1 while abs(+3C - +2C) >= 5 or abs(+44 - +CC) >= 3 (signed compares); otherwise +CE = 1 and `$0034` = (abs(+CC - +34) >= 4)	plausible
+C17160	c1_ai_goal_test_b	verified	16	16		AI goal test, variant: +D4 bit 0 clear and +13 / +1B / +17 equal to the saved +96 / +9C / +99: `$0034` = 0; else the near test of C17177	verified
+C17177	c1_ai_goal_near	verified	16	16		AI goal test: `$0034` = 1 while abs(+3C - +CC) >= 5 or abs(+44 - +34) >= 3 (signed compares); otherwise +CE = 1 and `$0034` = (abs(+CC - +2C) >= 3)	verified
+C17263	c1_ai_op12_init	verified	16	16		AI opcodes 12 / 14 / 16 init	plausible
+C17340	c1_ai_walk18	verified	16	16	sub_C173EC	AI opcode 18 walk frame	plausible
+C173EC	c1_ai_stream_enter_set	verified	8:48,16:11	16	c1_ai_stream_enter	enters the AI instruction stream (C1678A), then `$2C` = 1	verified
+C17442	c1_ai_walk1c	verified	16	16	sub_C173EC	AI opcode 1C walk frame	plausible
+C174AC	c1_ai_op20_frame	verified	16	16		AI opcodes 20 / 22 / 40 / 42 frame	plausible
+C17795	ai_policy_checked_code_017795	verified	16	16			
+C1786D	c1_ai_op32_frame	verified	16	8:260,16:11	c1_ai_cell_reset c1_ai_stream_enter c1_ai_op32_test	AI opcode 32 frame	plausible
+C17978	c1_ai_op32_test	verified	16	16		AI opcode 32 state test	plausible
+C17A56	ai_rest_state_window	verified	16	16			
+C17B48	ai_policy_checked_code_017b48	verified	16	16			
+C17E3C	ai_policy_checked_code_017e3c	verified	16	16	c1_ai_rng_level c1_ai_steer_goal ai_policy_checked_code_017f50 ai_policy_checked_code_01a838		
+C17F50	ai_policy_checked_code_017f50	verified	16	16	c1_hitB_C007EB		
+C18204	c1_ai_approach	verified	16	16	c1_ai_steer_step	AI approach frame	plausible
+C18281	c1_ai_target_params	verified	16	16		points $30 at the target's C5 parameters	verified
+C1829C	c1_ai_goal_from_params	verified	16	16		AI: s = +18D + target +193, negated when bit 3 of the C5 parameter [$30] is clear and again when target byte +0B is set, into `$2C`; goal +C8 = target x + s, +CA = target y; `$3C` / `$44` = own x / y	verified
+C18334	c1_ai_goal_from_half	verified	16	16		AI: goal from half of the parameter width ($0193), with depth tests against the segment table ($0004 / $0006)	plausible
+C183D7	c1_ai_goal_from_half_b	verified	16	16		AI: as C18334 with the facing sign inverted, joins at C1834F	plausible
+C189BC	slots_code_0189bc	verified	8	8	c1_slot_clear c1_char_install c1_start_position codepal_character_palette_writer script_select_restart (entry fragment, shared tail C20193)		
+C18A4A	c1_slot_clear	verified	8	8		clears a wrestler slot (keeps +01)	verified
+C18A5D	c1_char_install	verified	8	8:181,16:188	message_allocate	character install into a slot	verified
+C18B2C	c1_start_position	verified	8	8		start position of a slot	verified
+C18B7D	codepal_character_palette_writer	verified	8:280,16:188	8:235,16:233			
+C18BBF	c1_ringreq_C18BBF	verified	8	8	c1_hitB_C007EB c1_setup_C18BE7 c1_ringsecond		
+C18BE7	c1_setup_C18BE7	verified	8	16	c1_hitB_C007EB		
+C18C84	c1_ringsecond	verified	8	16	c1_hitB_C007EB		verified
+C18CC0	states_entry_contract_018CC0	verified	8:206,16:74127	8:7516,16:66817			
+C18D22	states_ground_C18D22	verified	8:54218,16:474549	8:48862,16:479905			
+C18DDB	ring_clamp	verified	16	16			
+C18FCF	sub_C18FCF	verified	8:49,16:19130	8:4268,16:14911			
+C190BB	core1_proximity_0190bb	verified	16	16			
+C1929E	c1_arm_reset	verified	16	16	states_entry4_14CE6_01A44D	shared reset of C1926C / C19285: +23 += byte +26, C1A44D, then +1F = 02B3, +1D = 0133, +26 = 0, +27 = 1, +86 = 0	verified
+C192C0	grapple_command_recognizer	verified	16	16			
+C19409	throws_checked_019409	verified	8:241,16:50078	16			
+C19438	c1_unconfirmed_C19438	verified	16	16	c1_hitB_C007EB c0_spcjsl_C00B2C states_entry_contract_0124EC states_ground_C12883 (bounded helper contracts) c1_spawnlist_C13E58 states_entry_contract_01413A states_entry4_142D3_0144B8 states_entry3_14553_014511 c1arm_5177_C15177 c1_proximity_C15695 states_ground_C18D22 (bounded helper contracts) throws_checked_019409 c1_unconfirmed_C19438 c1_unconfirmed_C19458 c1_unconfirmed_C19549 c1_throw_setup_b c1_hold_setup sub_C19B29 c1arm_9cb5_C19CB5 states_entry_contract_019CFC sub_C19DE8 states_entry_contract_019DF2 sub_C19F92 rope_dive_out_test (C19FA8: down at the front edge, opponent outside front; 6E) side_outside_test (C1A07F: opponent +70 bit 7, subject inside; 68/6A/6C) rebound_attack_test (C1A0AA: up, opponent in 96/98, close) c1_divide_C1A10C c1_special_C1A18A states_entry4_14977_01A252 states_ground_C1A3B6 (bounded helper contracts) states_entry4_14CE6_01A44D states_ground_C1A457 (bounded helper contracts) states_entry3_14E10_01A463 c1_reset_tail c1_aerial_C1A49D states_entry_contract_01A55D states_entry3_14337_01A569 states_down_C1A631 (bounded helper contracts) states_entry3_14337_01A63A states_entry3_1A6FF_01A6FF c1_eject_attach c1_throw_score sub_C1B02F c1_strike_chain c1_hitstop hit_life_loss (modifiers, life -= damage) c1_guard_C1B7AF c1_status_effects states_entry3_1F0B1_01F0B1 c1_spc_queue message_allocate script_select_restart (entry fragment, shared tail C20193)		
+C19458	c1_unconfirmed_C19458	verified	8:12,16:1229	16	c1_hitB_C007EB c0_spcjsl_C00B2C states_entry_contract_0124EC states_ground_C12883 (bounded helper contracts) c1_spawnlist_C13E58 states_entry_contract_01413A states_entry4_142D3_0144B8 states_entry3_14553_014511 c1arm_5177_C15177 c1_proximity_C15695 states_ground_C18D22 (bounded helper contracts) throws_checked_019409 c1_unconfirmed_C19438 c1_unconfirmed_C19458 c1_unconfirmed_C19549 c1_throw_setup_b c1_hold_setup sub_C19B29 c1arm_9cb5_C19CB5 states_entry_contract_019CFC sub_C19DE8 states_entry_contract_019DF2 sub_C19F92 rope_dive_out_test (C19FA8: down at the front edge, opponent outside front; 6E) side_outside_test (C1A07F: opponent +70 bit 7, subject inside; 68/6A/6C) rebound_attack_test (C1A0AA: up, opponent in 96/98, close) c1_divide_C1A10C c1_special_C1A18A states_entry4_14977_01A252 states_ground_C1A3B6 (bounded helper contracts) states_entry4_14CE6_01A44D states_ground_C1A457 (bounded helper contracts) states_entry3_14E10_01A463 c1_reset_tail c1_aerial_C1A49D states_entry_contract_01A55D states_entry3_14337_01A569 states_down_C1A631 (bounded helper contracts) states_entry3_14337_01A63A states_entry3_1A6FF_01A6FF c1_eject_attach c1_throw_score sub_C1B02F c1_strike_chain c1_hitstop hit_life_loss (modifiers, life -= damage) c1_guard_C1B7AF c1_status_effects states_entry3_1F0B1_01F0B1 c1_spc_queue message_allocate script_select_restart (entry fragment, shared tail C20193)		
+C19549	c1_unconfirmed_C19549	verified	8:2,16:337	8:2,16:337	c1_hitB_C007EB c0_spcjsl_C00B2C states_entry_contract_0124EC states_ground_C12883 (bounded helper contracts) c1_spawnlist_C13E58 states_entry_contract_01413A states_entry4_142D3_0144B8 states_entry3_14553_014511 c1arm_5177_C15177 c1_proximity_C15695 states_ground_C18D22 (bounded helper contracts) throws_checked_019409 c1_unconfirmed_C19438 c1_unconfirmed_C19458 c1_unconfirmed_C19549 c1_throw_setup_b c1_hold_setup sub_C19B29 c1arm_9cb5_C19CB5 states_entry_contract_019CFC sub_C19DE8 states_entry_contract_019DF2 sub_C19F92 rope_dive_out_test (C19FA8: down at the front edge, opponent outside front; 6E) side_outside_test (C1A07F: opponent +70 bit 7, subject inside; 68/6A/6C) rebound_attack_test (C1A0AA: up, opponent in 96/98, close) c1_divide_C1A10C c1_special_C1A18A states_entry4_14977_01A252 states_ground_C1A3B6 (bounded helper contracts) states_entry4_14CE6_01A44D states_ground_C1A457 (bounded helper contracts) states_entry3_14E10_01A463 c1_reset_tail c1_aerial_C1A49D states_entry_contract_01A55D states_entry3_14337_01A569 states_down_C1A631 (bounded helper contracts) states_entry3_14337_01A63A states_entry3_1A6FF_01A6FF c1_eject_attach c1_throw_score sub_C1B02F c1_strike_chain c1_hitstop hit_life_loss (modifiers, life -= damage) c1_guard_C1B7AF c1_status_effects states_entry3_1F0B1_01F0B1 c1_spc_queue message_allocate script_select_restart (entry fragment, shared tail C20193)		
+C19724	c1_throw_setup_b	verified	8:69,16:128	16	c1_throw_setup	throw setup, copies the initiator's state to target +144	verified
+C19735	c1_throw_setup	verified	16	16	states_entry4_1557F_01A45D script_select_restart (entry fragment, shared tail C20193)	throw setup: script selector to $24	verified
+C1979B	c1_throw_deferred	verified	8:534,16:410	16	states_ground_C18D22 (bounded helper contracts) c1_linked_pose c1_status_counters c1_surface_effect states_entry_contract_019C74 c1arm_9ca6_C19CA6 states_entry_contract_01A19B c1_throw_score hit_pending_damage (modifiers, +$14F += damage) throws_checked_01b7f9 c1_spc_queue	deferred throw application	verified
+C197A3	c1_throw_apply	verified	8:2312,16:6356	8:508,16:8160	states_ground_C18D22 (bounded helper contracts) c1_linked_pose c1_status_counters c1_surface_effect states_entry_contract_019C74 c1arm_9ca6_C19CA6 states_entry_contract_01A19B c1_throw_score hit_pending_damage (modifiers, +$14F += damage) throws_checked_01b7f9 c1_spc_queue	ordinary throw application	verified
+C197AB	c1_release_C197AB	verified	8:147,16:53	8:138,16:62	states_entry_contract_01A19B		
+C19886	c1_msg_pair_spawn	verified	8	16	states_ground_C18D22 (bounded helper contracts) sub_C198E9 c1_linked_pose states_entry_contract_01A19B message_allocate	spawns two message objects (types 3C and 3E) through C198E9, then the linked-pose step and ground state	plausible
+C198E9	c1_msg_fill	verified	8	16		fills a spawned message slot: +0 += 1, +1 = A, +34 = `$71`, x / depth from Y, +3E = `$6F`	verified
+C19908	c1_held_transition	verified	16	8:136,16:434	states_ground_C18D22 (bounded helper contracts) c1_release_C197AB c1_linked_pose c1_status_counters c1_surface_effect states_entry_contract_019C74 c1arm_9ca6_C19CA6 states_entry_contract_01A19B states_entry4_1557F_01A45D c1_throw_score hit_pending_damage (modifiers, +$14F += damage) throws_checked_01b7f9 c1_spc_queue	held transition (timer byte)	verified
+C1998A	c1_held_transition_w	verified	16	16	c1_release_C197AB states_entry4_1557F_01A45D	held transition (full word)	verified
+C1999B	c1_flight	verified	16	8		flight family	verified
+C199B7	c1_flight_b7	verified	8:1523,16:287	8:758,16:1052	states_ground_C18D22 (bounded helper contracts) c1_linked_pose c1_status_counters c1_surface_effect states_entry_contract_019C74 c1arm_9ca6_C19CA6 states_entry_contract_01A19B c1_throw_score hit_pending_damage (modifiers, +$14F += damage) throws_checked_01b7f9 c1_spc_queue	C1999B family variant (Rasta Mon / Titanic Tim preambles): +2C = 01, then the shared flight code C199D5 (+42 = 0, step test C199D7)	verified
+C199BF	sub_C199BF	verified	8	16	states_ground_C18D22 (bounded helper contracts) c1_linked_pose c1_status_counters c1_surface_effect states_entry_contract_019C74 c1arm_9ca6_C19CA6 states_entry_contract_01A19B c1_throw_score hit_pending_damage (modifiers, +$14F += damage) throws_checked_01b7f9 c1_spc_queue		
+C199C9	c1_flight_c9	verified	8	16	states_ground_C18D22 (bounded helper contracts) c1_linked_pose c1_status_counters c1_surface_effect states_entry_contract_019C74 c1arm_9ca6_C19CA6 states_entry_contract_01A19B c1_throw_score hit_pending_damage (modifiers, +$14F += damage) throws_checked_01b7f9 c1_spc_queue	C1999B family variant (Biff / Gunloc preamble): +2C = 00, then the shared flight code C199D5 (+42 = 0, step test C199D7)	verified
+C199CF	c1_flight_cf	verified	8	16	states_ground_C18D22 (bounded helper contracts) c1_linked_pose c1_status_counters c1_surface_effect states_entry_contract_019C74 c1arm_9ca6_C19CA6 states_entry_contract_01A19B c1_throw_score hit_pending_damage (modifiers, +$14F += damage) throws_checked_01b7f9 c1_spc_queue	C1999B family variant (Oni preamble): +2C = FF, then the shared flight code C199D5 (+42 = 0, step test C199D7)	verified
+C19A52	c1_linked_pose	verified	8:4017,16:1801	8:3775,16:2043		linked pose of the target	verified
+C19AC1	c1_status_counters	verified	16	16		target status counters (+131 ...)	verified
+C19B10	c1_hold_setup	verified	8	16	c1_throw_setup	hold family setup	verified
+C19B29	sub_C19B29	verified	8:4,16:17	16	c1_throw_setup		
+C19B4C	c1_hold	verified	8:3904,16:604	8:3195,16:1313	states_ground_C18D22 (bounded helper contracts) c1_linked_pose c1_status_counters c1_surface_effect c1_throw_score hit_life_loss (modifiers, life -= damage) c1_status_effects c1_spc_queue	hold family step	verified
+C19C27	c1_surface_effect	verified	8	16		surface effect of low attributes	verified
+C19C2C	c1_msg_spawn_hit	verified	8:114,16:12	8:110,16:16	message_allocate	spawns one message object (type 3C) at the hit position offset by `$AB` / `$72`	plausible
+C19C74	states_entry_contract_019C74	verified	16	16			
+C19C97	c1_set_flash	verified	8:3,16:153	8:153,16:3		sets `$1A7F` = 18 and `$1A7E` = 02	verified
+C19CA6	c1arm_9ca6_C19CA6	verified	8:2,16:19	8:1,16:20			
+C19CB5	c1arm_9cb5_C19CB5	verified	16	16			
+C19CFC	states_entry_contract_019CFC	verified	8:1270,16:408	16			
+C19D13	next_state_decoder_far_near	verified	16	16			
+C19D17	states_ground_C19D17	verified	16	16			
+C19DB7	states_ground_C19DB7	verified	16	8	c1_attack_decode		
+C19DDE	states_ground_C19DDE	verified	16	16	c1_attack_decode		
+C19DE8	c1_attack_base0110	verified	8:10869,16:1620	8:10869,16:1620	c1_attack_decode	attack decoder entry with base 0110 (run + Y close in), joins the decoder at C19E8C	verified
+C19DF2	states_entry_contract_019DF2	verified	8:269084,16:8154	8:178974,16:98264	c1_attack_decode c1_contact_target		
+C19EC8	c1_attack_decode	verified	16	8:4,16:1610		attack decoder	plausible
+C19F92	c1_ground_sound	verified	8:395,16:469	8:395,16:469		landing sound: when `$6F` and `$70` are 0: `$1A7D` = 20 and sound index 0, else sound index 6; through c1_spc_queue (command C0:C75E[2 * index + +17D])	verified
+C19FA8	rope_dive_out_test	verified	8:2,16:229	16	c1_divide_C1A10C		
+C1A07F	side_outside_test	verified	8:4,16:176	16			
+C1A0AA	rebound_attack_test	verified	16	16			
+C1A10C	c1_divide_C1A10C	verified	16	8:61,16:82			
+C1A161	c1_disp_C1A161	verified	16	16			
+C1A18A	c1_special_C1A18A	verified	16	16			
+C1A19B	states_entry_contract_01A19B	verified	16	8:244,16:21831			
+C1A252	states_entry4_14977_01A252	verified	8:155,16:654	16			
+C1A26A	match_frame_commands_01a26a	verified	16	8:24032,16:588785	c1_hitB_C007EB		
+C1A3B6	states_ground_C1A3B6	verified	8:263221,16:5867	8:180286,16:88802			
+C1A44D	states_entry4_14CE6_01A44D	verified	8:135,16:4768	8:712,16:4191			
+C1A457	states_ground_C1A457	verified	8:7329,16:16349	8:12343,16:11335			
+C1A45D	states_entry4_1557F_01A45D	verified	8:59,16:24195	8:12343,16:11911			
+C1A463	states_entry3_14E10_01A463	verified	8	8:25461,16:176			
+C1A492	c1_reset_tail	verified	8:66996,16:111984	8:15551,16:163429		tail of the transient reset C1A457	verified
+C1A49D	c1_aerial_C1A49D	verified	16	8:600,16:42465	states_entry_contract_018CC0 states_ground_C18D22 (bounded helper contracts)		
+C1A55D	states_entry_contract_01A55D	verified	8:7894,16:2171	8:14,16:10051	script_select_restart (entry fragment, shared tail C20193)		
+C1A569	states_entry3_14337_01A569	verified	8:5597,16:83	16	states_entry3_14337_01A5CA script_select_restart (entry fragment, shared tail C20193)		
+C1A594	c1_script_pick_87	verified	8:2046,16:265904	16	states_entry3_14337_01A5CA script_select_keep_phase (entry fragment, shared tail C20197)	selects the script by +87 at timer +27 = 1 (+87 moves by exactly one, towards the value of C1A5CA; mode_pads bit 6: +87 = 1), through script_select_keep_phase	verified
+C1A5CA	states_entry3_14337_01A5CA	verified	8	16			
+C1A631	states_down_C1A631	verified	8:78,16:3925	16			
+C1A63A	states_entry3_14337_01A63A	verified	8:18926,16:11852	8:3960,16:26818			
+C1A6D7	states_entry4_1557F_01A6D7	verified	16	16			
+C1A6FF	states_entry3_1A6FF_01A6FF	verified	8:376,16:1	8:40,16:337			
+C1A722	states_entry4_1557F_01A722	verified	16	16			
+C1A74B	states_entry3_1A74B_01A74B	verified	8	16			
+C1A838	ai_policy_checked_code_01a838	verified	16	16	c1_contact_target		
+C1A83C	c1_contact_target	verified	16	16	c1_contact_candidates	picks the target in contact	plausible
+C1A860	c1_contact_candidates	verified	16	16	ai_policy_checked_code_01acb4	contact candidates under C1A83C (team flag)	plausible
+C1A90C	contact_checked_01a90c	verified	16	8	c1_repeat_hit contact_checked_01ae03 script_select_restart (entry fragment, shared tail C20193)		
+C1A9C7	c1_contact_root_team	verified	16	16	c1_contact_direction c1_target_swap contact_checked_01ae03 script_select_restart (entry fragment, shared tail C20193)	strike contact root, team	verified
+C1AB54	c1_contact_direction	verified	16	16	c1_attack_boxes	one attack direction of the contact root (attack-box test)	plausible
+C1AB80	c1_repeat_hit	verified	16	16		repeat-hit history gate	verified
+C1AB88	c1_attack_boxes	verified	16	16	c1_target_swap ai_policy_checked_code_01acb4 c1_aux_reaction_3 c1_aux_reaction_5	two attack boxes test	verified
+C1AC2B	contact_test	verified	16	16	c1_target_swap ai_policy_checked_code_01acb4 c1_reaction_a c1_reaction_b c1_reaction_c		
+C1AC99	c1_target_swap	verified	16	16		changes both +A7 targets to the colliding pair	verified
+C1ACB4	ai_policy_checked_code_01acb4	verified	16	16			
+C1AE03	contact_checked_01ae03	verified	16	16	states_entry4_1557F_01A6D7 states_entry3_1A6FF_01A6FF script_select_restart (entry fragment, shared tail C20193)		
+C1AF0D	c1_eject_attach	verified	16	16		ejects a +BE attachment	verified
+C1AF37	c1_reaction_sound	verified	16	16		reaction: `$38` = 78 + 2*type, +42 = 1, sound C0:C3CB[type] through c1_spc_queue	verified
+C1AF63	c1_aux_reaction_3	verified	16	16	sub_C19C97 sub_C1AF37 damage_base (record and base damage of the attacker state) c1_score_C1B00C c1_hitstop hit_life_loss (modifiers, life -= damage) c1_guard_C1B7AF c1_status_effects c1_spc_queue message_allocate	auxiliary box reaction, defender slot 3	verified
+C1AF68	c1_reaction_a	verified	16	16	sub_C19C97 damage_base (record and base damage of the attacker state) c1_score_C1B00C c1_hitstop hit_life_loss (modifiers, life -= damage) c1_guard_C1B7AF c1_status_effects c1_spc_queue message_allocate	first-hit reaction of box 1	verified
+C1AF7D	c1_reaction_b	verified	16	16	sub_C19C97 damage_base (record and base damage of the attacker state) c1_score_C1B00C c1_hitstop hit_life_loss (modifiers, life -= damage) c1_guard_C1B7AF c1_status_effects c1_spc_queue message_allocate	first-hit reaction of box 2	verified
+C1AF8D	c1_aux_reaction_5	verified	16	16	sub_C19C97 sub_C1AF37 damage_base (record and base damage of the attacker state) c1_score_C1B00C c1_hitstop hit_life_loss (modifiers, life -= damage) c1_guard_C1B7AF c1_status_effects c1_spc_queue message_allocate	auxiliary box reaction, defender slot 5	verified
+C1AF92	c1_reaction_c	verified	16	16	sub_C19C97 damage_base (record and base damage of the attacker state) c1_score_C1B00C c1_hitstop hit_life_loss (modifiers, life -= damage) c1_guard_C1B7AF c1_status_effects c1_spc_queue message_allocate	first-hit reaction of box 3	verified
+C1AFA2	c1_throw_score	verified	8:1,16:263	16	damage_base (record and base damage of the attacker state)	throw base / score preparation	verified
+C1AFAA	damage_base	verified	8:746,16:264	16			
+C1B00C	c1_score_C1B00C	verified	16	16			
+C1B02F	c1_score_add	verified	16	16		decimal add (carry in from the caller) of the word C0:C06D[Y] into the 8-digit score at `$E5`,X (X = FF: +1E4; saturates at 99999900, read from the code: not reached in the replays), word +1DA (`$DB`,X) += 1	verified
+C1B1C4	c1_strike_chain	verified	8:5,16:742	16	c1_displacement c1_throw_setup states_ground_C1A457 (bounded helper contracts) c1_eject_attach sub_C1B437 c1_spc_queue script_select_restart (entry fragment, shared tail C20193)	strike chain of the arms: human_hits, reaction_category	plausible
+C1B437	c1_throw_setup_x	verified	16	16	c1_throw_setup	throw setup (c1_throw_setup) with +7D = the word of `$B6` read before it, +7F = 0A, `$1A95` = 0	verified
+C1B44A	c1_hitstop	verified	8:710,16:1	16		hit-stop (+7B)	verified
+C1B464	hit_life_loss	verified	8:98,16:742	16	c1_hitB_C007EB		
+C1B632	hit_pending_damage	verified	16	16	c1_hitB_C007EB		
+C1B7AF	c1_guard_C1B7AF	verified	8	16			
+C1B7F9	throws_checked_01b7f9	verified	16	16	codepal_character_palette_writer message_allocate		
+C1B801	c1_status_effects	verified	16	16	codepal_character_palette_writer message_allocate	status side effects	verified
+C1B90B	match_frame_camera_01b90b	verified	16	16	match_frame_camera_x_01b94d match_frame_camera_01bba7 core1_smoothing_01bc60		
+C1B94D	match_frame_camera_x_01b94d	verified	16	16			
+C1BB53	core1_smoothing_01bb53	verified	16	16	core1_smoothing_01bc60		
+C1BBA7	match_frame_camera_01bba7	verified	16	16			
+C1BC60	core1_smoothing_01bc60	verified	16	16			
+C1BC8E	state_preamble_frame_scorpion	verified	8	8	c1_hitB_C007EB c0_spcjsl_C00B2C states_entry_contract_0124EC states_ground_C12883 (bounded helper contracts) c1_spawnlist_C13E58 states_entry_contract_01413A states_entry4_142D3_0144B8 states_entry3_14553_014511 c1arm_5177_C15177 c1_proximity_C15695 states_ground_C18D22 (bounded helper contracts) throws_checked_019409 c1_unconfirmed_C19438 c1_unconfirmed_C19458 c1_unconfirmed_C19549 c1_throw_setup_b c1_throw_apply c1_release_C197AB c1_held_transition c1_held_transition_w c1_flight c1_hold_setup sub_C19B29 c1arm_9cb5_C19CB5 states_entry_contract_019CFC sub_C19DE8 states_entry_contract_019DF2 sub_C19F92 rope_dive_out_test (C19FA8: down at the front edge, opponent outside front; 6E) side_outside_test (C1A07F: opponent +70 bit 7, subject inside; 68/6A/6C) rebound_attack_test (C1A0AA: up, opponent in 96/98, close) c1_divide_C1A10C c1_special_C1A18A states_entry_contract_01A19B states_entry4_14977_01A252 states_ground_C1A3B6 (bounded helper contracts) states_entry4_14CE6_01A44D states_ground_C1A457 (bounded helper contracts) states_entry3_14E10_01A463 c1_reset_tail c1_aerial_C1A49D states_entry_contract_01A55D states_entry3_14337_01A569 states_down_C1A631 (bounded helper contracts) states_entry3_14337_01A63A states_entry3_1A6FF_01A6FF c1_eject_attach c1_throw_score sub_C1B02F c1_strike_chain c1_hitstop hit_life_loss (modifiers, life -= damage) c1_guard_C1B7AF c1_status_effects boss_bdb2_C1BE77 states_entry3_1F0B1_01F0B1 c1_spc_queue message_allocate script_select_restart (entry fragment, shared tail C20193)		
+C1BE77	boss_bdb2_C1BE77	verified	8	8			
+C1C38F	state_preamble_frame_rasta_mon	verified	8	8	c1_hitB_C007EB c0_spcjsl_C00B2C states_entry_contract_0124EC states_ground_C12883 (bounded helper contracts) c1_spawnlist_C13E58 states_entry_contract_01413A states_entry4_142D3_0144B8 states_entry3_14553_014511 c1arm_5177_C15177 c1_proximity_C15695 states_ground_C18D22 (bounded helper contracts) throws_checked_019409 c1_unconfirmed_C19438 c1_unconfirmed_C19458 c1_unconfirmed_C19549 c1_throw_setup_b c1_throw_apply c1_release_C197AB c1_held_transition c1_flight_b7 sub_C199BF c1_hold_setup sub_C19B29 c1_hold c1arm_9cb5_C19CB5 states_entry_contract_019CFC sub_C19DE8 states_entry_contract_019DF2 sub_C19F92 rope_dive_out_test (C19FA8: down at the front edge, opponent outside front; 6E) side_outside_test (C1A07F: opponent +70 bit 7, subject inside; 68/6A/6C) rebound_attack_test (C1A0AA: up, opponent in 96/98, close) c1_divide_C1A10C c1_special_C1A18A states_entry_contract_01A19B states_entry4_14977_01A252 states_ground_C1A3B6 (bounded helper contracts) states_entry4_14CE6_01A44D states_ground_C1A457 (bounded helper contracts) states_entry3_14E10_01A463 c1_reset_tail c1_aerial_C1A49D states_entry_contract_01A55D states_entry3_14337_01A569 states_down_C1A631 (bounded helper contracts) states_entry3_14337_01A63A states_entry3_1A6FF_01A6FF c1_eject_attach c1_throw_score sub_C1B02F c1_strike_chain c1_hitstop hit_life_loss (modifiers, life -= damage) c1_guard_C1B7AF c1_status_effects states_entry3_1F0B1_01F0B1 c1_spc_queue message_allocate script_select_restart (entry fragment, shared tail C20193)		
+C1C86D	state_preamble_frame_oni	verified	8	8	c1_hitB_C007EB c0_spcjsl_C00B2C states_entry_contract_0124EC states_ground_C12883 (bounded helper contracts) c1_spawnlist_C13E58 states_entry_contract_01413A states_entry4_142D3_0144B8 states_entry3_14553_014511 c1arm_5177_C15177 c1_proximity_C15695 states_ground_C18D22 (bounded helper contracts) throws_checked_019409 c1_unconfirmed_C19438 c1_unconfirmed_C19458 c1_unconfirmed_C19549 c1_throw_setup_b c1_throw_deferred c1_throw_apply c1_release_C197AB c1_held_transition c1_flight_cf c1_hold_setup sub_C19B29 sub_C19C2C c1arm_9cb5_C19CB5 states_entry_contract_019CFC sub_C19DE8 states_entry_contract_019DF2 sub_C19F92 rope_dive_out_test (C19FA8: down at the front edge, opponent outside front; 6E) side_outside_test (C1A07F: opponent +70 bit 7, subject inside; 68/6A/6C) rebound_attack_test (C1A0AA: up, opponent in 96/98, close) c1_divide_C1A10C c1_special_C1A18A states_entry_contract_01A19B states_entry4_14977_01A252 states_ground_C1A3B6 (bounded helper contracts) states_entry4_14CE6_01A44D states_ground_C1A457 (bounded helper contracts) states_entry3_14E10_01A463 c1_reset_tail c1_aerial_C1A49D states_entry_contract_01A55D states_entry3_14337_01A569 states_down_C1A631 (bounded helper contracts) states_entry3_14337_01A63A states_entry3_1A6FF_01A6FF c1_eject_attach c1_throw_score sub_C1B02F c1_strike_chain c1_hitstop hit_life_loss (modifiers, life -= damage) c1_guard_C1B7AF c1_status_effects states_entry3_1F0B1_01F0B1 c1_spc_queue message_allocate script_select_restart (entry fragment, shared tail C20193)		
+C1CEA1	state_preamble_frame_haggar	verified	8	8	c1_hitB_C007EB c0_spcjsl_C00B2C states_entry_contract_0124EC states_ground_C12883 (bounded helper contracts) c1_spawnlist_C13E58 states_entry_contract_01413A states_entry4_142D3_0144B8 states_entry3_14553_014511 c1arm_5177_C15177 c1_proximity_C15695 states_ground_C18D22 (bounded helper contracts) throws_checked_019409 c1_unconfirmed_C19438 c1_unconfirmed_C19458 c1_unconfirmed_C19549 c1_throw_setup_b c1_throw_apply c1_hold_setup sub_C19B29 c1_hold c1arm_9cb5_C19CB5 states_entry_contract_019CFC sub_C19DE8 states_entry_contract_019DF2 sub_C19F92 rope_dive_out_test (C19FA8: down at the front edge, opponent outside front; 6E) side_outside_test (C1A07F: opponent +70 bit 7, subject inside; 68/6A/6C) rebound_attack_test (C1A0AA: up, opponent in 96/98, close) c1_divide_C1A10C c1_special_C1A18A states_entry4_14977_01A252 states_ground_C1A3B6 (bounded helper contracts) states_entry4_14CE6_01A44D states_ground_C1A457 (bounded helper contracts) states_entry3_14E10_01A463 c1_reset_tail c1_aerial_C1A49D states_entry_contract_01A55D states_entry3_14337_01A569 states_down_C1A631 (bounded helper contracts) states_entry3_14337_01A63A states_entry3_1A6FF_01A6FF c1_eject_attach c1_throw_score sub_C1B02F c1_strike_chain c1_hitstop hit_life_loss (modifiers, life -= damage) c1_guard_C1B7AF c1_status_effects states_entry3_1F0B1_01F0B1 c1_spc_queue message_allocate script_select_restart (entry fragment, shared tail C20193)		
+C1D26D	state_preamble_frame_jumbo	verified	8	8	c1_hitB_C007EB c0_spcjsl_C00B2C states_entry_contract_0124EC states_ground_C12883 (bounded helper contracts) c1_spawnlist_C13E58 states_entry_contract_01413A states_entry4_142D3_0144B8 states_entry3_14553_014511 c1arm_5177_C15177 c1_proximity_C15695 states_ground_C18D22 (bounded helper contracts) throws_checked_019409 c1_unconfirmed_C19438 c1_unconfirmed_C19458 c1_unconfirmed_C19549 c1_throw_setup_b c1_throw_deferred c1_throw_apply c1_release_C197AB c1_hold_setup sub_C19B29 c1_hold c1arm_9cb5_C19CB5 states_entry_contract_019CFC sub_C19DE8 states_entry_contract_019DF2 sub_C19F92 rope_dive_out_test (C19FA8: down at the front edge, opponent outside front; 6E) side_outside_test (C1A07F: opponent +70 bit 7, subject inside; 68/6A/6C) rebound_attack_test (C1A0AA: up, opponent in 96/98, close) c1_divide_C1A10C c1_special_C1A18A states_entry_contract_01A19B states_entry4_14977_01A252 states_ground_C1A3B6 (bounded helper contracts) states_entry4_14CE6_01A44D states_ground_C1A457 (bounded helper contracts) states_entry3_14E10_01A463 c1_reset_tail c1_aerial_C1A49D states_entry_contract_01A55D states_entry3_14337_01A569 states_down_C1A631 (bounded helper contracts) states_entry3_14337_01A63A states_entry3_1A6FF_01A6FF c1_eject_attach c1_throw_score sub_C1B02F c1_strike_chain c1_hitstop hit_life_loss (modifiers, life -= damage) c1_guard_C1B7AF c1_status_effects states_entry3_1F0B1_01F0B1 c1_spc_queue message_allocate script_select_restart (entry fragment, shared tail C20193)		
+C1D638	state_preamble_frame_stingray	verified	8	8	c1_hitB_C007EB c0_spcjsl_C00B2C states_entry_contract_0124EC states_ground_C12883 (bounded helper contracts) c1_spawnlist_C13E58 states_entry_contract_01413A states_entry4_142D3_0144B8 states_entry3_14553_014511 c1arm_5177_C15177 c1_proximity_C15695 states_ground_C18D22 (bounded helper contracts) throws_checked_019409 c1_unconfirmed_C19438 c1_unconfirmed_C19458 c1_unconfirmed_C19549 c1_throw_setup_b c1_throw_apply c1_hold_setup sub_C19B29 sub_C19C2C c1arm_9cb5_C19CB5 states_entry_contract_019CFC sub_C19DE8 states_entry_contract_019DF2 sub_C19F92 rope_dive_out_test (C19FA8: down at the front edge, opponent outside front; 6E) side_outside_test (C1A07F: opponent +70 bit 7, subject inside; 68/6A/6C) rebound_attack_test (C1A0AA: up, opponent in 96/98, close) c1_divide_C1A10C c1_special_C1A18A states_entry4_14977_01A252 states_ground_C1A3B6 (bounded helper contracts) states_entry4_14CE6_01A44D states_ground_C1A457 (bounded helper contracts) states_entry3_14E10_01A463 c1_reset_tail c1_aerial_C1A49D states_entry_contract_01A55D states_entry3_14337_01A569 states_down_C1A631 (bounded helper contracts) states_entry3_14337_01A63A states_entry3_1A6FF_01A6FF c1_eject_attach c1_throw_score sub_C1B02F c1_strike_chain c1_hitstop hit_life_loss (modifiers, life -= damage) c1_guard_C1B7AF c1_status_effects sub_C1DD0A states_entry3_1F0B1_01F0B1 c1_spc_queue message_allocate script_select_restart (entry fragment, shared tail C20193)		
+C1DD0A	c1_vx_by_facing	verified	8	8		x speed +1D = 0399, or FC67 when +86 is set	plausible
+C1E04D	state_preamble_frame_biff_gunloc	verified	8	8	c1_hitB_C007EB c0_spcjsl_C00B2C states_entry_contract_0124EC states_ground_C12883 (bounded helper contracts) c1_spawnlist_C13E58 states_entry_contract_01413A states_entry4_142D3_0144B8 states_entry3_14553_014511 c1arm_5177_C15177 c1_proximity_C15695 states_ground_C18D22 (bounded helper contracts) throws_checked_019409 c1_unconfirmed_C19438 c1_unconfirmed_C19458 c1_unconfirmed_C19549 c1_throw_setup_b c1_throw_apply c1_release_C197AB c1_held_transition c1_flight_c9 c1_hold_setup sub_C19B29 c1arm_9cb5_C19CB5 states_entry_contract_019CFC sub_C19DE8 states_entry_contract_019DF2 sub_C19F92 rope_dive_out_test (C19FA8: down at the front edge, opponent outside front; 6E) side_outside_test (C1A07F: opponent +70 bit 7, subject inside; 68/6A/6C) rebound_attack_test (C1A0AA: up, opponent in 96/98, close) c1_divide_C1A10C c1_disp_C1A161 c1_special_C1A18A states_entry_contract_01A19B states_entry4_14977_01A252 states_ground_C1A3B6 (bounded helper contracts) states_entry4_14CE6_01A44D states_ground_C1A457 (bounded helper contracts) states_entry3_14E10_01A463 c1_reset_tail c1_aerial_C1A49D states_entry_contract_01A55D states_entry3_14337_01A569 states_down_C1A631 (bounded helper contracts) states_entry3_14337_01A63A states_entry3_1A6FF_01A6FF c1_eject_attach c1_throw_score sub_C1B02F c1_strike_chain c1_hitstop hit_life_loss (modifiers, life -= damage) c1_guard_C1B7AF c1_status_effects states_entry3_1F0B1_01F0B1 c1_spc_queue message_allocate script_select_restart (entry fragment, shared tail C20193)		
+C1E7C5	state_preamble_frame_alexander	verified	8	8	c1_hitB_C007EB c0_spcjsl_C00B2C states_entry_contract_0124EC states_ground_C12883 (bounded helper contracts) c1_spawnlist_C13E58 states_entry_contract_01413A states_entry4_142D3_0144B8 states_entry3_14553_014511 c1arm_5177_C15177 c1_proximity_C15695 states_ground_C18D22 (bounded helper contracts) throws_checked_019409 c1_unconfirmed_C19438 c1_unconfirmed_C19458 c1_unconfirmed_C19549 c1_throw_setup_b c1_throw_deferred c1_throw_apply c1_release_C197AB c1_held_transition_w c1_hold_setup sub_C19B29 c1_hold c1arm_9cb5_C19CB5 states_entry_contract_019CFC sub_C19DE8 states_entry_contract_019DF2 sub_C19F92 rope_dive_out_test (C19FA8: down at the front edge, opponent outside front; 6E) side_outside_test (C1A07F: opponent +70 bit 7, subject inside; 68/6A/6C) rebound_attack_test (C1A0AA: up, opponent in 96/98, close) c1_divide_C1A10C c1_special_C1A18A states_entry_contract_01A19B states_entry4_14977_01A252 states_ground_C1A3B6 (bounded helper contracts) states_entry4_14CE6_01A44D states_ground_C1A457 (bounded helper contracts) states_entry3_14E10_01A463 c1_reset_tail c1_aerial_C1A49D states_entry_contract_01A55D states_entry3_14337_01A569 states_down_C1A631 (bounded helper contracts) states_entry3_14337_01A63A states_entry3_1A6FF_01A6FF c1_eject_attach c1_throw_score sub_C1B02F c1_strike_chain c1_hitstop hit_life_loss (modifiers, life -= damage) c1_guard_C1B7AF c1_status_effects states_entry3_1F0B1_01F0B1 c1_spc_queue message_allocate script_select_restart (entry fragment, shared tail C20193)		
+C1EC67	state_preamble_frame_titanic_tim	verified	8	8	c1_hitB_C007EB c0_spcjsl_C00B2C states_entry_contract_0124EC states_ground_C12883 (bounded helper contracts) c1_spawnlist_C13E58 states_entry_contract_01413A states_entry4_142D3_0144B8 states_entry3_14553_014511 c1arm_5177_C15177 c1_proximity_C15695 states_ground_C18D22 (bounded helper contracts) throws_checked_019409 c1_unconfirmed_C19438 c1_unconfirmed_C19458 c1_unconfirmed_C19549 c1_throw_setup_b c1_throw_deferred c1_throw_apply c1_release_C197AB c1_flight_b7 c1_hold_setup sub_C19B29 c1_hold c1arm_9cb5_C19CB5 states_entry_contract_019CFC sub_C19DE8 states_entry_contract_019DF2 sub_C19F92 rope_dive_out_test (C19FA8: down at the front edge, opponent outside front; 6E) side_outside_test (C1A07F: opponent +70 bit 7, subject inside; 68/6A/6C) rebound_attack_test (C1A0AA: up, opponent in 96/98, close) c1_divide_C1A10C c1_special_C1A18A states_entry_contract_01A19B states_entry4_14977_01A252 states_ground_C1A3B6 (bounded helper contracts) states_entry4_14CE6_01A44D states_ground_C1A457 (bounded helper contracts) states_entry3_14E10_01A463 c1_reset_tail c1_aerial_C1A49D states_entry_contract_01A55D states_entry3_14337_01A569 states_down_C1A631 (bounded helper contracts) states_entry3_14337_01A63A states_entry3_1A6FF_01A6FF c1_eject_attach c1_throw_score sub_C1B02F c1_strike_chain c1_hitstop hit_life_loss (modifiers, life -= damage) c1_guard_C1B7AF c1_status_effects states_entry3_1F0B1_01F0B1 c1_spc_queue message_allocate script_select_restart (entry fragment, shared tail C20193)		
+C1F0B1	states_entry3_1F0B1_01F0B1	verified	16	16			
+C1F0E8	c1_spc_queue	verified	8:3701,16:669	8:531,16:3839		writes a sound command to the SPC queue	verified
+C1F0F7	c1_introloop_C1F0F7	verified	8	8:10466,16:20913	c1_walkin_C1F120 c1_intro		
+C1F120	c1_walkin_C1F120	verified	8	8	c1_intro_C1F19D		
+C1F19D	c1_intro_C1F19D	verified	8	8	c1_char_install codepal_character_palette_writer script_select_restart (entry fragment, shared tail C20193)		
+C1F1D6	c1_intro	verified	8	8	c1_intro_C1F19D script_select_restart (entry fragment, shared tail C20193)		verified
+C1F5A2	obj_pass_01f5a2	verified	8:202934,16:100866	8	c1_objdraw_C1F6C7 c1_objdraw2_C1F74C c1_objdraw3_C1F7BB obj_pass_01f934		
+C1F6A6	c1_oam_tail	verified	8	8:243601,16:60960		OBJ pass reset tail	verified
+C1F6C7	c1_objdraw_C1F6C7	verified	8	16	c1_objdraw_C1F8D5		
+C1F74C	c1_objdraw2_C1F74C	verified	8	16	c1_objdraw_C1F8D5		
+C1F780	draw_metasprite	verified	8	8	c1_objdraw_C1F8D5		
+C1F7BB	c1_objdraw3_C1F7BB	verified	8	16	c1_post_occlude_l c1_post_occlude_r c1_objdraw_C1F8D5		
+C1F887	c1_post_occlude_l	verified	8	8		ring-post occlusion, side 0: `$30` < `$21`: A = `$2E`; else v = (`$30` - `$21`) / 2 (B in the high byte), v >= 32: carry clear; else A = `$2E` + (v below 21, else 18); A negative: carry clear, else carry = A >= `$3E`	verified
+C1F8AF	c1_post_occlude_r	verified	8	8		ring-post occlusion, side FF: `$30` < `$21`: A = `$2E`; else v = (`$30` - `$21`) / 2 (B in the high byte), v >= 32: carry set; else A = `$2E` - (v below 21, else 18); carry = A >= `$3E`	verified
+C1F8D5	c1_objdraw_C1F8D5	verified	8	8			
+C1F934	obj_pass_01f934	verified	8	8			
+C2002E	c2_sidegate_C2002E	verified	16	8:800,16:292			
+C200B8	aux_script_selected_restart	verified	8	8:25164,16:586			
+C200D4	aux_script_restart_tick_and_frame_pointer	verified	8:2404,16:8663	8:10848,16:219			
+C200EB	c2_aux_tick	verified	8:182861,16:73592	8:237114,16:19339		auxiliary script tick: +27 -= 1; at 0 the next script record ($23),+26 reloads +27 (byte / 2), advances +26 and sets the frame pointer `$0C` / `$0E`	verified
+C20128	message_allocate	verified	8:16022,16:100	8:9696,16:6426			
+C2013F	c2_poolclear_C2013F	verified	8	8			
+C2014F	script_select_keep_phase	verified	8	8:99,16:11553	c2_box_loader		
+C20168	script_select_restart	verified	8:15789,16:14443	8:6573,16:23659	c2_box_loader		
+C2017E	script_interpreter	verified	8	8	c2_box_loader		
+C201C4	c2_box_loader	verified	8	8		collision box loader	verified
+C20305	secondary_object_model_020305	verified	8	8			
+C20317	c2_sound_ring	verified	8	8	secondary_object_model_02031B	sound ring entry	verified
+C2031B	secondary_object_model_02031B	verified	8	8:176074,16:3			
+C2032D	c2_items	verified	16	16	c2_sidegate_C2002E secondary_object_model_02043B	ringside item slots 1000-1180	plausible
+C2037E	secondary_object_model_02037E	verified	8:58658,16:245142	8:303731,16:69	c2_s09b5_C209B5 c2_teamcol_C209D3 c2_tagmark_C20A42 gaps_code_020AF3 (entry 03 of table C2039B at C2038C, never executed; closed static walk) c2_stageblink_C20B71 c2_proj_C20BC0 c2_slide_C20D02 c2_slide2_C20D4E c2_fixed_a_C20DA1 c2_fixed_b_C20DC1 secondary_object_model_020E12 c2_label_C20E39 c2_fixed_c_C20E52 c2_stagename_C20E92 c2_chip_C20EB2 c2_shadow_C20F38 c2_lamp_C20FC2 c2_lamp2 c2_ringpost_C210B0 c2_corner_C21108 c2_matchup_C21177 c2_blinker_C2122B c2_digit_C21277 c2_side_C212A5 c2_crowd_C21331 c2_pinned_C21358 c2_attached_C213C6 c2_hdma6_C2145A c2_follow_C214B7 secondary_object_model_0214EB c2_pieces_C21528 c2_spawner_C2157B secondary_object_model_0215EE c2_flash_C21643 c2_follow_parent c2_s17a6_C217A6 c2_arrow_C217C4 c2_held_C21826 c2_glued_a_C2188B c2_glued_b c2_glued_c_C21937 c2_glued_d_C21973 c2_glued_e_C219B0 c2_rising_C219EB gaps_code_021AD1 (entry 2D of table C2039B at C2038C, never executed; closed static walk) gaps_code_021DA8 (entry 31 of table C2039B at C2038C, never executed; closed static walk) secondary_object_model_021E6B c2_mark_C21F84 c2_projectile_C2220C c2_bounce_C223F9 c2_debris_C22472 c2_slot0c_C224F3 c2_flicker_C22592 c2_burst_C22AD9 c2_marker_C22B49		
+C2043B	secondary_object_model_02043B	verified	8	8	secondary_object_model_0205CE c2_item_physics c2_attach_C20735 c2_wear_C20847 secondary_object_model_020911		
+C205CE	secondary_object_model_0205CE	verified	8	8			
+C205EB	c2_item_physics	verified	16	16		item x / height integration	plausible
+C20735	c2_attach_C20735	verified	8	8:368,16:290	secondary_object_model_020305		
+C20847	c2_wear_C20847	verified	8	16	c2_debris_producer_C20877 secondary_object_model_020911		
+C20877	c2_debris_producer_C20877	verified	8	16	message_allocate		
+C20911	secondary_object_model_020911	verified	8	8:42,16:2	secondary_object_model_020305		
+C209B5	c2_s09b5_C209B5	verified	8	8	aux_script_selected_restart		
+C209D3	c2_teamcol_C209D3	verified	8	8	aux_script_selected_restart c2_teamcol_C20ACC		
+C20A42	c2_tagmark_C20A42	verified	8	8	aux_script_selected_restart c2_teamcol_C20ACC		
+C20ACC	c2_teamcol_C20ACC	verified	8	8			
+C20AF3	gaps_code_020AF3	verified	8	8	aux_script_selected_restart		
+C20B71	c2_stageblink_C20B71	verified	8	8			
+C20BC0	c2_proj_C20BC0	verified	8	8	aux_script_selected_restart c2_rot_product c2_project_scale		
+C20CCD	c2_rot_product	verified	8	8		rotation product step: `$18` = X, A = the byte 7E4000 + (A & FF) / 4 * 100 + X	verified
+C20CE4	c2_project_scale	verified	8	16		projection through the PPU multiplier: M7B = A, M7A = Y (signed 16 x 8); `$14` = MPYM * 4 (low byte), A = bits 14-21 of the product	verified
+C20D02	c2_slide_C20D02	verified	8	8	aux_script_selected_restart c2_aux_tick		
+C20D4E	c2_slide2_C20D4E	verified	8	8			
+C20DA1	c2_fixed_a_C20DA1	verified	8	8	aux_script_restart_tick_and_frame_pointer		
+C20DC1	c2_fixed_b_C20DC1	verified	8	8	aux_script_selected_restart		
+C20E12	secondary_object_model_020E12	verified	8	8	aux_script_selected_restart		
+C20E39	c2_label_C20E39	verified	8	8	aux_script_selected_restart		
+C20E52	c2_fixed_c_C20E52	verified	8	8	aux_script_restart_tick_and_frame_pointer c2_aux_tick		
+C20E92	c2_stagename_C20E92	verified	8	8	aux_script_selected_restart		
+C20EB2	c2_chip_C20EB2	verified	8	8	aux_script_selected_restart		
+C20F38	c2_shadow_C20F38	verified	8	8	aux_script_selected_restart		
+C20FC2	c2_lamp_C20FC2	verified	8	8	aux_script_selected_restart secondary_object_model_020305 c2_lamp2_C21048		
+C21048	c2_lamp2_C21048	verified	8:465276,16:22370	8			
+C21065	c2_lamp2	verified	8	8	c2_lamp2_C21048		verified
+C210B0	c2_ringpost_C210B0	verified	8	8	c2_aux_tick		
+C21108	c2_corner_C21108	verified	8	8	aux_script_restart_tick_and_frame_pointer c2_aux_tick		
+C21177	c2_matchup_C21177	verified	8	8	c2_aux_tick		
+C2122B	c2_blinker_C2122B	verified	8	8			
+C21277	c2_digit_C21277	verified	8	8	aux_script_selected_restart		
+C212A5	c2_side_C212A5	verified	8	8	c1_hitB_C007EB secondary_object_model_02031B		
+C21331	c2_crowd_C21331	verified	8	8			
+C21358	c2_pinned_C21358	verified	8	8	c2_aux_tick		
+C213C6	c2_attached_C213C6	verified	8	8	aux_script_restart_tick_and_frame_pointer c2_aux_tick		
+C2145A	c2_hdma6_C2145A	verified	8	8			
+C214B7	c2_follow_C214B7	verified	8	8			
+C214EB	secondary_object_model_0214EB	verified	8	8	aux_script_restart_tick_and_frame_pointer c2_aux_tick		
+C21528	c2_pieces_C21528	verified	8	8	message_allocate		
+C2157B	c2_spawner_C2157B	verified	8	8	c0_spcjsl_C00B2C message_allocate secondary_object_model_0216CB		
+C215EE	secondary_object_model_0215EE	verified	8	8	c2_aux_tick		
+C21643	c2_flash_C21643	verified	8	8	c2_aux_tick secondary_object_model_0216CB		
+C216CB	secondary_object_model_0216CB	verified	8	8			
+C216FA	c2_follow_parent	verified	8	8	aux_script_selected_restart	type 46: follows a parent at slot +28	plausible
+C217A6	c2_s17a6_C217A6	verified	8	8			
+C217C4	c2_arrow_C217C4	verified	8	8	aux_script_selected_restart		
+C21826	c2_held_C21826	verified	8	8	c2_aux_tick secondary_object_model_02031B c2_held_C21A71		
+C2188B	c2_glued_a_C2188B	verified	8	8	aux_script_restart_tick_and_frame_pointer c2_aux_tick secondary_object_model_02031B c2_glued_e_C21A65 c2_palette_load		
+C218E1	c2_glued_b	verified	8	8	aux_script_restart_tick_and_frame_pointer c2_aux_tick secondary_object_model_02031B c2_glued_e_C21A65 c2_palette_load		verified
+C21937	c2_glued_c_C21937	verified	8	8	aux_script_restart_tick_and_frame_pointer c2_aux_tick secondary_object_model_02031B c2_glued_e_C21A65 c2_palette_load		
+C21973	c2_glued_d_C21973	verified	8	8	aux_script_restart_tick_and_frame_pointer c2_aux_tick secondary_object_model_02031B c2_glued_e_C21A65 c2_palette_load		
+C219B0	c2_glued_e_C219B0	verified	8	8	aux_script_restart_tick_and_frame_pointer c2_aux_tick secondary_object_model_02031B c2_glued_e_C21A65 c2_palette_load		
+C219EB	c2_rising_C219EB	verified	8	8	c2_aux_tick secondary_object_model_02031B c2_glued_e_C21A65		
+C21A65	c2_glued_e_C21A65	verified	8	16			
+C21A71	c2_held_C21A71	verified	8:6,16:97	8:3,16:100			
+C21A96	c2_palette_load	verified	8	16		32-byte palette from CB to 7E:3100 by Y (some calls store nothing)	verified
+C21AD1	gaps_code_021AD1	verified	8	8	aux_script_restart_tick_and_frame_pointer c2_aux_tick		
+C21DA8	gaps_code_021DA8	verified	8	8	c2_aux_tick		
+C21E6B	secondary_object_model_021E6B	verified	8	8	secondary_object_model_02031B		
+C21F84	c2_mark_C21F84	verified	8	8	aux_script_selected_restart		
+C2220C	c2_projectile_C2220C	verified	8	8	aux_script_restart_tick_and_frame_pointer c2_aux_tick secondary_object_model_02031B c2_held_C21A71 c2_physics_C222CA		
+C222CA	c2_physics_C222CA	verified	8	8			
+C223F9	c2_bounce_C223F9	verified	8	8	aux_script_restart_tick_and_frame_pointer c2_aux_tick secondary_object_model_02031B c2_held_C21A71		
+C22472	c2_debris_C22472	verified	8	8	aux_script_restart_tick_and_frame_pointer		
+C224F3	c2_slot0c_C224F3	verified	8	8	aux_script_restart_tick_and_frame_pointer		
+C22592	c2_flicker_C22592	verified	8	8			
+C22AD9	c2_burst_C22AD9	verified	8	8	c2_aux_tick message_allocate c2_s2bc1_C22BC1		
+C22B49	c2_marker_C22B49	verified	8	8	aux_script_selected_restart c2_s2bc1_C22BC1		
+C22BC1	c2_s2bc1_C22BC1	verified	8:1196,16:759	8			

@@ -1,0 +1,21 @@
+character_index	name	facing_flag	mode	descriptor_file	checkpoints	level
+0	biff	0x00	ordered	0x00BC98	up,up+left,left	verified
+0	biff	0x40	ordered	0x00BCC0	up,up+right,right	verified
+1	gunloc	0x00	ordered	0x00BC9C	up,up+left,left	verified
+1	gunloc	0x40	ordered	0x00BCC4	up,up+right,right	verified
+2	oni	0x00	rotation	0x00BC88	four cardinal directions in rotation; see notes for the paths	verified
+2	oni	0x40	rotation	0x00BC88	four cardinal directions in rotation; see notes for the paths	verified
+3	titanic_tim	0x00	ordered	0x00BCA4	down+right,down,up	verified
+3	titanic_tim	0x40	ordered	0x00BCCC	down+left,down,up	verified
+4	stingray	0x00	ordered	0x00BCA8	left,down,down+left	verified
+4	stingray	0x40	ordered	0x00BCD0	right,down,down+right	verified
+5	haggar	0x00	rotation	0x00BC88	four cardinal directions in rotation; see notes for the paths	verified
+5	haggar	0x40	rotation	0x00BC88	four cardinal directions in rotation; see notes for the paths	verified
+6	alexander	0x00	ordered	0x00BCB0	up,left	verified
+6	alexander	0x40	ordered	0x00BCD8	up,right	verified
+7	rasta_mon	0x00	ordered	0x00BCB4	down,up	verified
+7	rasta_mon	0x40	ordered	0x00BCDC	down,up	verified
+8	jumbo	0x00	ordered	0x00BCB8	up,right,left	verified
+8	jumbo	0x40	ordered	0x00BCE0	up,left,right	verified
+9	scorpion	0x00	ordered	0x00BCBC	up,down	verified
+9	scorpion	0x40	ordered	0x00BCE4	up,down	verified

@@ -1,0 +1,24 @@
+state	script	input	name	kind	ends	total	box_frames	startup	hit_from	active	recovery	damage_class	damage16	level_frames	level_total	level_damage
+0100	218	Y close (within ~22 px)		strike	hold	16	4-10	4	5	7	6	5	16-16	verified	verified	verified
+0102	219	Y far		strike	hold	27	9-18	9	10	10	9	7	20-20	verified	verified	verified
+0104	222	Y as the opponent runs in		strike	hold	25	5-12	5	6	8	13	5	16-16	verified	verified	plausible
+0106	221	F+Y as the opponent runs in		strike	hold	20	8-20	8	9	13	0	7	20-20	verified	verified	verified
+0108	202	Y at the head side of a lying opponent		other	hold	48								verified	verified	
+010C	229	Y at the feet side of a lying opponent		strike	hold	30	6-30	6	7	25	0	4	15-15	verified	verified	plausible
+0110	223	run, Y close in		strike	hold	18	12-18	12	13	7	0	10	15-15	verified	not by the script: early 1, equal 2	verified
+0112	194	run, Y out of reach		strike	hold	19	8-12	8	9	5	7	8	23-23	verified	verified	verified
+0116	194			strike	hold	19	8-12	8	9	5	7	9	24-26	verified	verified	plausible
+0118	237	air: jump Y, opponent near, from a straight jump (state 06)		strike	landing		1-11,18	1	2	12		10	15-15	verified		plausible
+011A	225	air: jump Y, opponent far, from a straight jump (state 06); jump Y, opponent far, from a moving jump (state 08 / 0C)		strike	landing		14-33	14	15	20		7	20-20	verified		verified
+011E	225	air: jump Y, opponent far, opponent running (04 / 10), from a straight jump (state 06); jump Y, opponent far, opponent running (04 / 10), from a moving jump (state 08 / 0C)		strike	landing		14-33	14	15	20		8	23-23	verified to frame 31		plausible
+0122	225	air: jump Y, opponent near, from a moving jump (state 08 / 0C)		strike	landing		14-33	14	15	20		7	20-20	verified		plausible
+0146	198	grapple, Y		other	other code									verified to frame 17, then other code		
+014A	197	grapple, D+Y		other	other code									verified to frame 43, then other code		
+014C	198			other	other code									verified to frame 17, then other code		
+014E	197			other	other code									verified to frame 43, then other code		
+0150	199	rear grapple, Y		other	other code									verified to frame 70, then other code		
+0152	196			other	other code									verified to frame 38, then other code		
+0154	195			other	other code									verified to frame 50, then other code		
+015E	231	post taunt, jump down, Y		strike	hold	24	6-15	6	7	10	9	5	16-16	verified	verified	plausible
+0166	201	Super Slam command, then Y	Pancake Toss	other	other code									verified to frame 142, then other code		
+0178	2	win pose (time up)		other	hold	16								verified	verified	

@@ -1,0 +1,22 @@
+state	script	input	name	kind	ends	total	box_frames	startup	hit_from	active	recovery	damage_class	damage16	level_frames	level_total	level_damage
+0100	218	Y close (within ~22 px)		strike	hold	20	6-12	6	7	7	8	4	15-15	verified	verified	verified
+0102	219	Y far		strike	hold	23	8-15	8	9	8	8	6	18-18	verified	verified	verified
+0106	222	F+Y as the opponent runs in		strike	hold	28	10-17	10	11	8	11	6	18-18	verified	verified	verified
+0108	216	Y at the head side of a lying opponent		other	hold	48								verified	verified	
+010C	230	Y at the feet side of a lying opponent		strike	hold	22	16-22	16	17	7	0	3	14-14	verified	verified	verified
+0110	204	run, Y close in		strike	hold	19	5-12	5	6	8	7	3	14-14	verified	verified	verified
+0112	223	run, Y out of reach		strike	hold	18	1-14	1	2	14	4	8	23-23	verified to frame 7	plausible	plausible
+011A	224	air: jump Y, opponent far, from a straight jump (state 06); jump Y, opponent far, from a moving jump (state 08 / 0C)		strike	landing		1-29	1	1	29		8	24-26	verified		plausible
+0120	231	jump at a lying opponent, Y		strike	landing		6-24	6	7	19		3	15-17	verified		plausible
+0122	224	air: jump Y, opponent near, from a moving jump (state 08 / 0C)		strike	landing		1-29	1	2	29		8	24-26	verified		plausible
+0126	225	run, jump, Y		strike	landing		8	8	9	1		10	16-18	verified		plausible
+0128	235	air: run jump (state 0A), Y, opponent far		strike	landing		6-22	6	7	17		13	28-33	verified		verified
+012A	225	air: run jump (state 0A), Y, opponent near, opponent running		strike	landing		8	8	9	1		9	24-26	verified		verified
+0146	209	grapple, Y		other	other code									verified to frame 54, then other code		
+0150	210	rear grapple, Y		other	other code									verified to frame 38, then other code		
+0154	212			other	other code									verified to frame 32, then other code		
+015A	213			other	landing									verified		
+0164	220	special (manual input)		strike	hold	69	6-54	6	7	49	15	8	23-23	verified	verified	verified
+0166	215	Super Slam command, then Y	Slam Spiral	other	landing									verified		
+0178	1	win pose (time up)		other	hold	118								verified	verified	
+0178	2	win pose (time up)		other	hold	56								verified	verified	

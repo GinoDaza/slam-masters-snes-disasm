@@ -1,0 +1,71 @@
+state	script	input	name	kind	ends	total	box_frames	startup	hit_from	active	recovery	damage_class	damage16	level_frames	level_total	level_damage
+0100	218	Y close (within ~22 px)		strike	hold	21	9-14	9	10	6	7	2	8-8	verified	verified	verified
+0102	219	Y far		strike	hold	21	10-16	10	11	7	5	5	16-16	verified	verified	verified
+0104	151	Y as the opponent runs in		strike	other code		1-22	1	2	22		5	16-16	verified to frame 26, then other code		plausible
+0104	221	Y as the opponent runs in		strike	hold	140	1-40	1	2	40	100	5	16-16	plausible	plausible	plausible
+0106	219	F+Y as the opponent runs in		strike	hold	21	10-16	10	11	7	5	7	20-20	verified	verified	verified
+0108	159	Y at the head side of a lying opponent		strike	hold	48	1-7	1	2	7	41	0	6-6	verified to frame 43	plausible	plausible
+0108	160	Y at the head side of a lying opponent		strike	hold	48	1-7	1	2	7	41	0	6-6	plausible	plausible	plausible
+010A	93	A next to a lying opponent (pin)		other	hold	6								plausible	plausible	
+010C	235	Y at the feet side of a lying opponent		strike	hold	22	12-22	12	13	11	0	1	7-7	verified	verified	verified
+010E	224			strike	landing		28	28	29	1		8	23-23	verified		verified
+0110	225	run, Y close in		strike	hold	18	8-18	8	9	11	0	6	18-18	verified	verified	verified
+0112	223	run, Y out of reach		strike	hold	30	15-24	15	16	10	6	6	18-18	verified	verified	verified
+0114	225			strike	hold	18	8-18	8	9	11	0	7	20-20	plausible	plausible	plausible
+0116	223			strike	hold	30	15-24	15	16	10	6	7	21-23	plausible	plausible	plausible
+0118	250	air: jump Y, opponent near, from a straight jump (state 06)		strike	landing		15-22	15	16	8		13	27-27	verified		verified
+011A	227	air: jump Y, opponent far, from a straight jump (state 06); jump Y, opponent far, from a moving jump (state 08 / 0C)		strike	landing		6-12	6	7	7		7	20-20	verified		verified
+011A	250	air: jump Y, opponent far, from a straight jump (state 06); jump Y, opponent far, from a moving jump (state 08 / 0C)		strike	landing		15-22	15	16	8		7	20-20	plausible		plausible
+011C	250	air: jump Y, opponent near, opponent running (04 / 10), from a straight jump (state 06)		strike	landing		15-22	15	16	8		13	27-27	verified		plausible
+011E	227	air: jump Y, opponent far, opponent running (04 / 10), from a straight jump (state 06); jump Y, opponent far, opponent running (04 / 10), from a moving jump (state 08 / 0C)		strike	landing		6-12	6	7	7		9	24-26	verified		verified
+011E	250	air: jump Y, opponent far, opponent running (04 / 10), from a straight jump (state 06); jump Y, opponent far, opponent running (04 / 10), from a moving jump (state 08 / 0C)		strike	landing		15-22	15	16	8		9	24-26	plausible		plausible
+0120	230	jump at a lying opponent, Y		strike	landing		12-24	12	13	13		11	20-20	verified		verified
+0122	227	air: jump Y, opponent near, from a moving jump (state 08 / 0C)		strike	landing		6-12	6	7	7		7	20-20	verified		verified
+0122	250	air: jump Y, opponent near, from a moving jump (state 08 / 0C)		strike	landing		15-22	15	16	8		7	20-20	plausible		plausible
+0124	227	air: jump Y, opponent near, opponent running (04 / 10), from a moving jump (state 08 / 0C)		strike	landing		6-12	6	7	7		7	20-20	verified		verified
+0124	250	air: jump Y, opponent near, opponent running (04 / 10), from a moving jump (state 08 / 0C)		strike	landing		15-22	15	16	8		7	20-20	plausible		plausible
+0126	231	run, jump, Y		strike	landing		1-20	1	1	20		10	16-18	verified		verified
+0128	231	air: run jump (state 0A), Y, opponent far		strike	landing		1-20	1	2	20		10	16-18	verified		verified
+012A	231	air: run jump (state 0A), Y, opponent near, opponent running		strike	landing		1-20	1	2	20		11	21-23	plausible		plausible
+012C	231	air: run jump (state 0A), Y, opponent far, opponent running		strike	landing		1-20	1	2	20		11	21-23	verified		verified
+012E	228	air: post jump with a direction the target test rejects (+A0 0C), opponent near		strike	landing		1-23	1	2	23		11	21-23	verified		plausible
+0130	228	air: post jump with a direction the target test rejects (+A0 0C), opponent far		strike	landing		1-23	1	2	23		11	21-23	verified		plausible
+0132	228	air: post jump with a direction the target test rejects (+A0 0C), opponent near and running		strike	landing		1-23	1	2	23		14	32-34	verified		plausible
+0134	228	air: post jump with a direction the target test rejects (+A0 0C), opponent far and running		strike	landing		1-23	1	2	23		14	32-34	verified		plausible
+0136	228	air: post jump with a direction the target test rejects (+A0 0C), opponent lying (+169)		strike	landing		1-23	1	2	23		11	21-23	verified		plausible
+0138	228	air: post jump with a direction the target test rejects (+A0 0C), opponent outside the ring (+6F & 8001)		strike	landing		1-23	1	2	23		11	21-23	verified		plausible
+013A	239	post dive, Y (opponent near)		strike	landing		4-32	4	5	29		16	35-40	verified		verified
+013C	228	post dive, Y (opponent far)		strike	landing		1-23	1	2	23		11	21-23	verified		plausible
+013E	239	air: post jump aimed at the opponent (+A0 0A), opponent near and running		strike	landing		4-32	4	5	29		17	36-41	verified		plausible
+0140	228	air: post jump aimed at the opponent (+A0 0A), opponent far and running		strike	landing		1-23	1	2	23		14	32-34	verified		plausible
+0142	237	post dive at a lying opponent, Y		strike	landing		1-30	1	2	30		15	33-33	verified		verified
+0144	239	post dive at an opponent outside, Y		strike	landing		4-32	4	5	29		15	34-36	verified		verified
+0146	152	grapple, Y		other	other code									verified to frame 74, then other code		
+0148	157	grapple, U+Y		other	other code									verified to frame 48, then other code		
+014A	155	grapple, D+Y		other	other code									verified to frame 79, then other code		
+014C	157			other	other code									verified to frame 48, then other code		
+014E	155			other	other code									verified to frame 79, then other code		
+0150	153	rear grapple, Y	Sleeper Hold	other	hold	122								plausible	plausible	
+0152	156			other	other code									verified to frame 75, then other code		
+0154	156			other	hold	194								plausible	plausible	
+0156	156			other	hold	194								plausible	plausible	
+0158	156			other	hold	194								plausible	plausible	
+015A	154			strike	landing		2498-2516	2498	2499	19		10	16-18	verified to frame 60		plausible
+015C	154			strike	wait		2498-2516	2498	2499	19		10	16-18	plausible		plausible
+015E	229	post taunt, jump down, Y		strike	hold	19	9-14	9	10	6	5	2	8-8	verified	verified	plausible
+0160	229	post chain, second Y		strike	hold	19	9-14	9	10	6	5	1	7-7	verified	verified	plausible
+0162	224	post chain, third Y		strike	landing		28	28	29	1		8	23-23	verified		plausible
+0164	220	special (manual input)	Jalapeno Comet	other	landing									verified		
+0166	148	Super Slam command, then Y	Atomic Diver	other	landing									verified		
+0168	236	run attack at an opponent outside beside the ring		strike	other code		6-393,925-934	6	7	398		6	18-18	verified to frame 14, then other code		plausible
+016A	246			strike	landing		18-30	18	19	13		17	36-38	verified		plausible
+016C	149			strike	wait		95-230,528-534	95	96	143		10	15-15	plausible		plausible
+016E	247	jump at the ropes, D+Y (opponent outside)		strike	landing		8-16	8	9	9		0	6-6	verified		verified
+0170	226			strike	landing		10-21	10	11	12		10	15-15	verified		plausible
+0172	147			other	landing									verified		
+0174	5			other	loop									plausible		
+0176	5			other	loop									plausible		
+0178	1	win pose (time up)		other	hold	60								verified	verified	
+0178	2	win pose (time up)		other	hold	113								verified	verified	
+017A	244	Y holding the ringside item		other	hold	25								verified	verified	
+017C	251	jump, Y holding the item		other	landing									verified		
