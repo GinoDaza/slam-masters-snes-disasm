@@ -19,7 +19,10 @@ disassembly listing. To use it you need your own copy of the ROM:
 - 703 routines with names, 2,204 WRAM ranges, the formats of sprites, animation, collision boxes,
   backgrounds, text, AI and sound, and frame data for every character.
 
-How the findings were checked: [VERIFICATION.md](VERIFICATION.md).
+How the findings were checked: [VERIFICATION.md](VERIFICATION.md). What is still unknown:
+[OPEN.md](OPEN.md).
+
+![ROM map: one row per bank, one cell per KB](images/rom-map.svg)
 
 ## Contents
 
