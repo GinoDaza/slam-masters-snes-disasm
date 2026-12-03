@@ -1,0 +1,10 @@
+# Game data never goes in this repository.
+*.sfc
+*.smc
+*.swc
+*.fig
+*.bin
+*.spc
+*.state
+*.mss
+*.srm
